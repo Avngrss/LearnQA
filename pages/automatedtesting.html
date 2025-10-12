@@ -17,91 +17,187 @@
       href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"
+    />
     <style>
-      .fade-in { animation: fadeIn 1s ease; }
-      @keyframes fadeIn { from { opacity: 0; transform: translateY(30px);} to { opacity: 1; transform: none; } }
+      .fade-in {
+        animation: fadeIn 1s ease;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
       .accent-block {
         background: linear-gradient(90deg, #f3f6fa 70%, #e0e7ff 100%);
         border-left: 6px solid #6c3fc5;
         border-radius: 12px;
         padding: 20px 24px;
         margin-bottom: 24px;
-        box-shadow: 0 2px 16px rgba(108,63,197,0.07);
+        box-shadow: 0 2px 16px rgba(108, 63, 197, 0.07);
       }
       .code-block {
         background: #23272f;
         color: #fff;
         border-radius: 10px;
         padding: 16px 18px;
-        font-family: 'Fira Mono', 'Consolas', monospace;
+        font-family: "Fira Mono", "Consolas", monospace;
         font-size: 1rem;
         margin-bottom: 18px;
         overflow-x: auto;
       }
-      .icon-list li { list-style: none; margin-bottom: 10px; }
-      .icon-list li i { color: #6c3fc5; margin-right: 8px; font-size: 1.2em; }
-      .big-img { width: 100%; max-width: 600px; border-radius: 18px; box-shadow: 0 6px 32px rgba(108,63,197,0.13); margin: 24px auto 32px auto; display: block; }
-      .accent-title { color: #3a2e6c; font-weight: 700; margin-bottom: 18px; font-size: 2rem; }
-      @media (max-width: 700px) { .accent-title { font-size: 1.2rem; } .big-img { max-width: 98vw; } }
+      .icon-list li {
+        list-style: none;
+        margin-bottom: 10px;
+      }
+      .icon-list li i {
+        color: #6c3fc5;
+        margin-right: 8px;
+        font-size: 1.2em;
+      }
+      .big-img {
+        width: 100%;
+        max-width: 600px;
+        border-radius: 18px;
+        box-shadow: 0 6px 32px rgba(108, 63, 197, 0.13);
+        margin: 24px auto 32px auto;
+        display: block;
+      }
+      .accent-title {
+        color: #3a2e6c;
+        font-weight: 700;
+        margin-bottom: 18px;
+        font-size: 2rem;
+      }
+      @media (max-width: 700px) {
+        .accent-title {
+          font-size: 1.2rem;
+        }
+        .big-img {
+          max-width: 98vw;
+        }
+      }
     </style>
   </head>
   <body>
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
       <div class="container-fluid">
         <a class="navbar-brand" href="../index.html">LearnQA</a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
           <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="navbarNav">
           <ul class="navbar-nav ms-auto">
-            <li class="nav-item"><a class="nav-link" href="../index.html">Главная</a></li>
-            <li class="nav-item"><a class="nav-link" href="sobesedovanie.html">Мобильное тестирование</a></li>
-            <li class="nav-item"><a class="nav-link" href="testingtypes.html">Виды тестирования</a></li>
-            <li class="nav-item"><a class="nav-link" href="documentation.html">Документация</a></li>
-            <li class="nav-item"><a class="nav-link" href="testdisain.html">Тест-дизайн</a></li>
-            <li class="nav-item"><a class="nav-link" href="web.html">Веб-тестирование</a></li>
-            <li class="nav-item"><a class="nav-link" href="sql.html">SQL</a></li>
-            <li class="nav-item"><a class="nav-link active" aria-current="page" href="automatedtesting.html">Автоматизация</a></li>
-            <li class="nav-item"><a class="nav-link" href="testdocs.html">Тестовая документация</a></li>
+            <li class="nav-item">
+              <a class="nav-link" href="../index.html">Главная</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="sobesedovanie.html"
+                >Мобильное тестирование</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="testingtypes.html">Виды тестирования</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="documentation.html">Документация</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="testdisain.html">Тест-дизайн</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="web.html">Веб-тестирование</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="sql.html">SQL</a>
+            </li>
+            <li class="nav-item">
+              <a
+                class="nav-link active"
+                aria-current="page"
+                href="automatedtesting.html"
+                >Автоматизация</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="testdocs.html">Тестовая документация</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="aqainterview.html"
+                >Playwright interview</a
+              >
+            </li>
           </ul>
         </div>
       </div>
     </nav>
     <div class="container">
-      <section class="section-block fade-in" style="background: #f3f6fa;">
-        <div class="accent-title"><i class="bi bi-robot"></i> Что такое автоматизированное тестирование?</div>
+      <section class="section-block fade-in" style="background: #f3f6fa">
+        <div class="accent-title">
+          <i class="bi bi-robot"></i> Что такое автоматизированное тестирование?
+        </div>
         <div class="accent-block mb-3">
-          <b>Автоматизированное тестирование</b> — это использование программных инструментов для автоматической проверки работы приложения. Позволяет ускорить тестирование, повысить качество и снизить влияние человеческого фактора.
+          <b>Автоматизированное тестирование</b> — это использование программных
+          инструментов для автоматической проверки работы приложения. Позволяет
+          ускорить тестирование, повысить качество и снизить влияние
+          человеческого фактора.
         </div>
         <ul class="icon-list">
-          <li><i class="bi bi-lightning-charge"></i> Быстрое выполнение повторяющихся тестов</li>
-          <li><i class="bi bi-database-check"></i> Проверка большого объёма данных</li>
+          <li>
+            <i class="bi bi-lightning-charge"></i> Быстрое выполнение
+            повторяющихся тестов
+          </li>
+          <li>
+            <i class="bi bi-database-check"></i> Проверка большого объёма данных
+          </li>
           <li><i class="bi bi-arrow-repeat"></i> Интеграция с CI/CD</li>
         </ul>
       </section>
-      <section class="section-block fade-in" style="background: #fff;">
+      <section class="section-block fade-in" style="background: #fff">
         <div class="accent-title">Плюсы автоматизации тестирования</div>
         <ul class="accent-list">
           <li>Экономия времени — тесты запускаются быстрее, чем вручную</li>
-          <li>Снижение человеческого фактора — меньше ошибок из-за усталости</li>
+          <li>
+            Снижение человеческого фактора — меньше ошибок из-за усталости
+          </li>
           <li>Повторяемость — тесты можно запускать многократно</li>
           <li>Ранняя диагностика ошибок — интеграция с CI/CD</li>
-          <li>Поддержка сложных сценариев — нагрузочные, интеграционные тесты</li>
+          <li>
+            Поддержка сложных сценариев — нагрузочные, интеграционные тесты
+          </li>
           <li>Документирование тестов — автотесты служат документацией</li>
         </ul>
       </section>
-      <section class="section-block fade-in" style="background: #f3f6fa;">
+      <section class="section-block fade-in" style="background: #f3f6fa">
         <div class="accent-title">Минусы автоматизации тестирования</div>
         <ul class="accent-list">
-          <li>Необходимость технических навыков — нужны знания программирования</li>
+          <li>
+            Необходимость технических навыков — нужны знания программирования
+          </li>
           <li>Высокие начальные затраты — настройка и обучение</li>
-          <li>Ограниченная гибкость — частые изменения требуют обновления тестов</li>
+          <li>
+            Ограниченная гибкость — частые изменения требуют обновления тестов
+          </li>
           <li>Неэффективность для одноразовых/малых изменений</li>
           <li>Необходимость периодического пересмотра тестов</li>
         </ul>
       </section>
-      <section class="section-block fade-in" style="background: #fff;">
+      <section class="section-block fade-in" style="background: #fff">
         <div class="accent-title">Направления автоматизации</div>
         <ul class="accent-list">
           <li>Тестирование веб-сервисов</li>
@@ -111,8 +207,10 @@
           <li>Тестирование десктопных приложений</li>
         </ul>
       </section>
-      <section class="section-block fade-in" style="background: #f3f6fa;">
-        <div class="accent-title">Виды тестирования, где применяется автоматизация</div>
+      <section class="section-block fade-in" style="background: #f3f6fa">
+        <div class="accent-title">
+          Виды тестирования, где применяется автоматизация
+        </div>
         <ul class="accent-list">
           <li>Тестирование производительности</li>
           <li>UI тестирование</li>
@@ -126,7 +224,7 @@
           <li>Тестирование безопасности</li>
         </ul>
       </section>
-      <section class="section-block fade-in" style="background: #fff;">
+      <section class="section-block fade-in" style="background: #fff">
         <div class="accent-title">Когда внедрять автоматизацию</div>
         <ul class="accent-list">
           <li>На ранних стадиях разработки (CI/CD)</li>
@@ -138,7 +236,7 @@
           <li>Для сложных и нестандартных сценариев</li>
         </ul>
       </section>
-      <section class="section-block fade-in" style="background: #f3f6fa;">
+      <section class="section-block fade-in" style="background: #f3f6fa">
         <div class="accent-title">Что не стоит автоматизировать</div>
         <ul class="accent-list">
           <li>Одноразовые тесты</li>
@@ -149,26 +247,29 @@
           <li>Краткосрочные, простые проекты</li>
         </ul>
       </section>
-      <section class="section-block fade-in" style="background: #fff;">
+      <section class="section-block fade-in" style="background: #fff">
         <div class="accent-title">Процесс автоматизированного тестирования</div>
         <ol class="accent-list">
-          <li>Планирование тестирования — определение целей, выбор инструментов, стратегия</li>
+          <li>
+            Планирование тестирования — определение целей, выбор инструментов,
+            стратегия
+          </li>
           <li>Анализ требований — сбор требований, определение сценариев</li>
           <li>Проектирование тестов — создание сценариев и тест-кейсов</li>
           <li>Разработка тестов — написание кода, подготовка данных</li>
         </ol>
       </section>
-      <section class="section-block fade-in" style="background: #f3f6fa;">
+      <section class="section-block fade-in" style="background: #f3f6fa">
         <div class="accent-title">Пример автотеста</div>
         <div class="code-block mb-2">
-          Тест: Проверка успешного входа в систему<br>
-          Открыть страницу входа<br>
-          Ввести логин и пароль<br>
-          Нажать "Войти"<br>
+          Тест: Проверка успешного входа в систему<br />
+          Открыть страницу входа<br />
+          Ввести логин и пароль<br />
+          Нажать "Войти"<br />
           Ожидаемый результат: Пользователь попадает на главную страницу
         </div>
       </section>
-      <section class="section-block fade-in" style="background: #fff;">
+      <section class="section-block fade-in" style="background: #fff">
         <div class="accent-title">Советы по автоматизации</div>
         <ul class="accent-list">
           <li>Автоматизируйте рутинные и часто повторяющиеся проверки</li>
@@ -176,11 +277,17 @@
           <li>Интегрируйте автотесты в CI/CD</li>
         </ul>
       </section>
-      <section class="section-block fade-in" style="background: #fff;">
-        <div class="accent-title">Непрерывная интеграция (CI) и доставка (CD)</div>
+      <section class="section-block fade-in" style="background: #fff">
+        <div class="accent-title">
+          Непрерывная интеграция (CI) и доставка (CD)
+        </div>
         <div class="accent-block mb-2">
-          <b>Continuous Integration (CI)</b> — это практика, при которой код интегрируется в общую кодовую базу несколько раз в день для раннего выявления дефектов и ускорения разработки.<br>
-          <b>Continuous Delivery (CD)</b> — это автоматизация развертывания и доставки изменений на всех этапах, чтобы обеспечить быструю и надёжную доставку ПО.
+          <b>Continuous Integration (CI)</b> — это практика, при которой код
+          интегрируется в общую кодовую базу несколько раз в день для раннего
+          выявления дефектов и ускорения разработки.<br />
+          <b>Continuous Delivery (CD)</b> — это автоматизация развертывания и
+          доставки изменений на всех этапах, чтобы обеспечить быструю и надёжную
+          доставку ПО.
         </div>
       </section>
     </div>

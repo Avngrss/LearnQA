@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"
+    />
+    <style>
+      .fade-in {
+        animation: fadeIn 1s ease;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .accent-block {
+        background: linear-gradient(90deg, #f3f6fa 70%, #e0e7ff 100%);
+        border-left: 6px solid #6c3fc5;
+        border-radius: 12px;
+        padding: 20px 24px;
+        margin-bottom: 24px;
+        box-shadow: 0 2px 16px rgba(108, 63, 197, 0.07);
+      }
+      .code-block {
+        background: #23272f;
+        color: #fff;
+        border-radius: 10px;
+        padding: 16px 18px;
+        font-family: "Fira Mono", "Consolas", monospace;
+        font-size: 1rem;
+        margin-bottom: 18px;
+        overflow-x: auto;
+      }
+      .icon-list li {
+        list-style: none;
+        margin-bottom: 10px;
+      }
+      .icon-list li i {
+        color: #6c3fc5;
+        margin-right: 8px;
+        font-size: 1.2em;
+      }
+      .big-img {
+        width: 100%;
+        max-width: 600px;
+        border-radius: 18px;
+        box-shadow: 0 6px 32px rgba(108, 63, 197, 0.13);
+        margin: 24px auto 32px auto;
+        display: block;
+      }
+      .accent-title {
+        color: #3a2e6c;
+        font-weight: 700;
+        margin-bottom: 18px;
+        font-size: 2rem;
+      }
+      @media (max-width: 700px) {
+        .accent-title {
+          font-size: 1.2rem;
+        }
+        .big-img {
+          max-width: 98vw;
+        }
+      }
+    </style>
+    <title>Playwright: 100 Вопросов и Ответов для Собеседования</title>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="../index.html">LearnQA</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="../index.html">Главная</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="../pages/sobesedovanie.html"
+                >Мобильное тестирование</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="../pages/testingtypes.html"
+                >Виды тестирования</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="../pages/documentation.html"
+                >Документация</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="../pages/testdisain.html"
+                >Тест-дизайн</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="../pages/web.html">Веб-тестирование</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="../pages/sql.html">SQL</a>
+            </li>
+            <li class="nav-item">
+              <a
+                class="nav-link active"
+                aria-current="page"
+                href="../pages/automatedtesting.html"
+                >Автоматизация</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="../pages/testdocs.html"
+                >Тестовая документация</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="../pages/testdocs.html"
+                >Playwright interview</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <div class="container">
+      <section class="section-block fade-in" style="background: #f3f6fa">
+        <div class="accent-title">
+          <i class="bi bi-robot"></i> Что такое Playwright и для чего он
+          используется?
+        </div>
+        <div class="accent-block mb-3">
+          <b>Playwright</b> — это современный open-source фреймворк для
+          автоматизации веб-браузеров, разработанный Microsoft. Он позволяет
+          писать надёжные end-to-end (e2e) тесты, автоматизировать задачи
+          (скрапинг, генерация скриншотов) и тестировать веб-приложения в
+          реальных условиях.
+        </div>
+        <ul class="icon-list">
+          <li>Поддержка Chromium, WebKit и Firefox «из коробки».</li>
+          <li>Автоматическое ожидание (auto-waiting).</li>
+          <li>Работа с несколькими страницами, iframe, вкладками.</li>
+          <li>Встроенные инструменты: трассировка, видео, скриншоты.</li>
+          <li>Поддержка мобильной эмуляции.</li>
+          <li>Возможность мокать API и перехватывать сетевые запросы</li>
+        </ul>
+      </section>
+      <section class="section-block fade-in" style="background: #f3f6fa">
+        <div class="accent-title">В чём отличие Playwright от Selenium?</div>
+        <ul class="icon-list">
+          <li>
+            <b>Архитектура</b> - Selenium использует WebDriver (HTTP-протокол),
+            Playwright использует Прямое подключение к браузеру через DevTools
+            Protocol
+          </li>
+          <li>
+            <b>Скорость</b> - Selenium Медленнее из-за HTTP-оверхеда, Playwright
+            Быстрее, прямое взаимодействие
+          </li>
+          <li>
+            <b>Auto-waiting.</b> Selenium Нет (нужно явно ждать),Playwright Есть
+            (автоматически ждёт состояния элементов)
+          </li>
+          <li>
+            <b>Поддержка современных фич</b> - Selenium Ограниченная (Shadow
+            DOM, Web Workers), Playwright - Полная поддержка
+          </li>
+          <li>
+            <b>Поддержка мобильной эмуляции</b>. Selenium - Через Appium,
+            Playwright - Встроена ( devices )
+          </li>
+          <li>
+            <b>Мульти-страничность</b> - Selenium - Сложно, Playwright - Просто
+            context.newPage()
+          </li>
+        </ul>
+      </section>
+      <section class="section-block fade-in" style="background: #f3f6fa">
+        <div class="accent-title">Что такое page в Playwright?</div>
+        <div class="accent-block mb-3">
+          <b>page</b> — это основной объект, представляющий вкладку браузера.
+          Через него выполняются все действия:
+        </div>
+        <ul class="icon-list">
+          <li>Навигация (page.goto())</li>
+          <li>Поиск элементов (page.locator())</li>
+          <li>Ввод текста, клики</li>
+          <li>Работа с сетью, cookies, localStorage</li>
+        </ul>
+        <p>Каждый тест получает свежий page через фикстуру:</p>
+        <code>
+          test('example', async ({ page }) => { <br />
+          await page.goto('https://example.com'); });
+        </code>
+      </section>
+      <section class="section-block fade-in" style="background: #f3f6fa">
+        <div class="accent-title">Как открыть новую страницу в браузере?</div>
+        <div class="accent-block mb-3">
+          Чтобы открыть новую страницу (вкладку) в браузере при тестировании с
+          Playwright, можно воспользоваться методом newPage() у контекста
+          браузера (browserContext).Но в большинстве тестов используется одна
+          страница, предоставляемая фикстурой page.
+        </div>
+        <p>В рамках одного browserContext можно создать несколько страниц:</p>
+        <code>
+          const page2 = await context.newPage(); await <br />
+          page2.goto('https://example.com');
+        </code>
+      </section>
+      <section class="section-block fade-in" style="background: #f3f6fa">
+        <div class="accent-title">Как кликнуть на элемент?</div>
+        <div class="accent-block mb-3">
+          Через локатор. Метод click() Playwright автоматически:
+          <ul class="icon-list mt-2">
+            <li>Ждёт, пока элемент станет видимым и кликабельным.</li>
+            <li>Прокручивает до элемента.</li>
+            <li>Обрабатывает задержки (например, анимации).</li>
+          </ul>
+        </div>
+      </section>
+      <section class="section-block fade-in" style="background: #f3f6fa">
+        <div class="accent-title">Как ввести текст в поле ввода?</div>
+        <div class="accent-block mb-3">
+          <b>Метод fill():</b>
+          <ul class="icon-list mt-2">
+            <li>Очищает поле перед вводом.</li>
+            <li>Ждёт, пока поле станет редактируемым.</li>
+            <li>Имитирует реальный ввод (триггерит события input, change).</li>
+          </ul>
+        </div>
+      </section>
+      <section class="section-block fade-in" style="background: #f3f6fa">
+        <div class="accent-title">Как сделать проверку, что элемент виден?</div>
+        <div class="accent-block mb-3">
+          <b>Использовать expect с матчером toBeVisible():</b>
+          <ul class="icon-list mt-2">
+            <li>Автоматически ждёт появления элемента (до таймаута).</li>
+            <li>Повторяет проверку, если элемент временно скрыт.</li>
+          </ul>
+          <code>
+            await expect(page.locator('.success-message')).toBeVisible();
+          </code>
+        </div>
+      </section>
+      <section class="section-block fade-in" style="background: #f3f6fa">
+        <div class="accent-title">Как получить текст элемента?</div>
+        <div class="accent-block mb-3">
+          <b
+            >Использовать метод <b>textContent();</b> Для нескольких элементов
+            <b>allTextContents();</b></b
+          >
+          <br />
+          <code>
+            const text = await page.locator('.title').textContent(); <br />
+            console.log(text); // "Hello World" <br />
+            const texts = await page.locator('.item').allTextContents();
+          </code>
+        </div>
+      </section>
+      <section class="section-block fade-in" style="background: #f3f6fa">
+        <div class="accent-title">Что делает метод page.goto()?</div>
+        <div class="accent-block mb-3">
+          <b>page.goto(url)</b> — переходит по указанному URL и ждёт загрузки
+          страницы (по умолчанию — до события load).
+          <code>
+            await page.goto('/dashboard', { waitUntil: 'networkidle' });
+          </code>
+        </div>
+      </section>
+      <section class="section-block fade-in" style="background: #f3f6fa">
+        <div class="accent-title">Как сделать скриншот страницы?</div>
+        <div class="accent-block mb-3">
+          <code> await page.screenshot({ path: 'screenshot.png' }); </code>
+        </div>
+        <ul class="icon-list mt-2">
+          <li>Скриншот элемента: await element.screenshot()</li>
+          <li>
+            Включить автоматические скриншоты при падении в конфиге:
+            <b>use: { screenshot: 'only-on-failure' }</b>
+          </li>
+        </ul>
+      </section>
+      <section class="section-block fade-in" style="background: #f3f6fa">
+        <div class="accent-title">
+          Что такое await и зачем он используется в Playwright тестах?
+        </div>
+        <div class="accent-block mb-3">
+          Playwright — асинхронный фреймворк. Все методы (click, fill, goto)
+          возвращают Promise. await — ключевое слово в JavaScript/TypeScript,
+          которое ожидает завершения асинхронной операции. Без await: <br />
+          <code
+            >page.click('#btn'); // Promise не дождётся выполнения → тест
+            упадёт</code
+          >
+          <br />
+          <code
+            >await page.click('#btn'); // Дождёмся клика → тест стабилен</code
+          >
+        </div>
+      </section>
+      <section class="section-block fade-in" style="background: #f3f6fa">
+        <div class="accent-title">Как закрыть браузер после теста?</div>
+        <div class="accent-block mb-3">
+          В Playwright не нужно вручную закрывать браузер. Фреймворк
+          автоматически:
+          <ul class="icon-list mt-2">
+            <li>Закрывает страницы</li>
+            <li>Уничтожает контекст</li>
+            <li>Завершает браузер после каждого теста.</li>
+          </ul>
+          Если вы управляете браузером вручную (редко нужно): <br />
+          <code> await browser.close(); </code>
+        </div>
+      </section>
+      <section class="section-block fade-in" style="background: #f3f6fa">
+        <div class="accent-title">Как задать селектор для поиска элемента?</div>
+        <div class="accent-block mb-3">
+          Playwright поддерживает несколько типов селекторов:
+          <ul class="icon-list mt-2">
+            <li>CSS - page.locator('.btn')</li>
+            <li>XPath - page.locator('//button')</li>
+            <li>Текст - page.locator('text=Submit')</li>
+            <li>
+              Семантические - page.getByRole('button', { name: 'Submit' })
+            </li>
+            <li>Placeholder - page.getByPlaceholder('Email')</li>
+            <li>Label - page.getByLabel('Username')</li>
+          </ul>
+        </div>
+      </section>
+      <section class="section-block fade-in" style="background: #f3f6fa">
+        <div class="accent-title">
+          Что предпочтительнее: XPath или CSS-селекторы в Playwright? Почему?
+        </div>
+        <div class="accent-block mb-3">
+          CSS-селекторы предпочтительнее, потому что:
+          <ul class="icon-list mt-2">
+            <li>Более читаемы.</li>
+            <li>Быстрее выполняются</li>
+            <li>Лучше поддерживаются в инструментах разработчика.</li>
+          </ul>
+          <p>
+            Но лучше всего использовать семантические методы (getByRole,
+            getByLabel), так как они:
+          </p>
+          <ul class="icon-list mt-2">
+            <li>Не зависят от тегов и классов.</li>
+            <li>Соответствуют accessibility-стандартам.</li>
+            <li>Устойчивы к рефакторингу UI.</li>
+          </ul>
+          XPath стоит использовать только в крайних случаях (например, поиск по
+          тексту внутри атрибута).
+        </div>
+      </section>
+      <section class="section-block fade-in" style="background: #f3f6fa">
+        <div class="accent-title">
+          Как дождаться загрузки элемента на странице?
+        </div>
+        <div class="accent-block mb-3">
+          Используйте <b>locator.waitFor()</b>: <br />
+          <code> await page.locator('#result').waitFor(); </code> <br />
+          <code> await expect(page.locator('#result')).toBeVisible(); </code>
+          <br />
+          Оба метода автоматически ждут до таймаута (по умолчанию 30 сек).
+        </div>
+      </section>
+      <section class="section-block fade-in" style="background: #f3f6fa">
+        <div class="accent-title">Что такое auto-waiting в Playwright?</div>
+        <div class="accent-block mb-3">
+          <b>Auto-waiting</b> — это механизм, при котором Playwright
+          автоматически ждёт нужного состояния элемента перед выполнением
+          действия. Например, при click() Playwright ждёт, пока элемент: <br />
+          <ul class="icon-list mt-2">
+            <li>Существует в DOM,</li>
+            <li>Видим</li>
+            <li>Кликабелен</li>
+            <li>Не покрыт другими элементами.</li>
+          </ul>
+          <p>
+            Это устраняет необходимость вручную писать waitFor в большинстве
+            случаев.
+          </p>
+        </div>
+      </section>
+      <section class="section-block fade-in" style="background: #f3f6fa">
+        <div class="accent-title">Что произойдет, если элемент не найден?</div>
+        <div class="accent-block mb-3">
+          Если элемент не появляется в течение таймаута (по умолчанию 30 сек),
+          Playwright выбросит ошибку: <br />
+          <code
+            >TimeoutError: page.locator('#missing').click: Timeout 30000ms
+            exceeded.</code
+          >
+          <p>
+            Это помогает выявлять баги: либо элемент действительно отсутствует,
+            либо UI изменился.
+          </p>
+        </div>
+      </section>
+      <section class="section-block fade-in" style="background: #f3f6fa">
+        <div class="accent-title">
+          Как запустить тест в headless и headed режимах?
+        </div>
+        <div class="accent-block mb-3">
+          По умолчанию Playwright запускается в headless режиме (без GUI). Чтобы
+          запустить с GUI (headed): <br />
+          <code>npx playwright test --headed</code> <br />
+          <code>use: { headless: false }</code>
+        </div>
+        <p>Для отладки также полезен:</p>
+        <code
+          >npx playwright test --debug # открывает Playwright Inspector</code
+        >
+      </section>
+      <section class="section-block fade-in" style="background: #f3f6fa">
+        <div class="accent-title">
+          Как использовать locator() и чем он лучше page.$()?
+        </div>
+        <div class="accent-block mb-3">
+          <b>page.locator()</b> — современный способ, возвращает объект Locator.
+          <br />
+          <b>page.$()</b> — устаревший (из Puppeteer/Selenium), возвращает
+          ElementHandle.
+        </div>
+        <p>Преимущества <b>locator()</b>:</p>
+        <ul class="icon-list mt-2">
+          <li>Поддержка auto-waiting.,</li>
+          <li>Ленивая оценка (элемент ищется только при действии).</li>
+          <li>Повторное использование без повторного поиска.</li>
+          <li>Встроенные матчеры (toBeVisible, toHaveText).</li>
+        </ul>
+      </section>
+      <section class="section-block fade-in" style="background: #f3f6fa">
+        <div class="accent-title">Как работать с iframe?</div>
+        <div class="accent-block mb-3">
+          Используйте <b>frameLocator()</b> <br />
+          <code>
+            const iframe = page.frameLocator('#my-iframe'); <br />
+            await iframe.locator('#btn').click();
+          </code>
+          <p>Playwright автоматически:</p>
+          <ul class="icon-list mt-2">
+            <li>Ждёт загрузки iframe.</li>
+            <li>Работает с вложенными iframe.</li>
+          </ul>
+        </div>
+      </section>
+      <section class="section-block fade-in" style="background: #f3f6fa">
+        <div class="accent-title">Как загрузить файл через Playwright?</div>
+        <div class="accent-block mb-3">
+          Используйте <b>setInputFiles()</b> <br />
+          <code>
+            await page.locator('#file-input').setInputFiles('path/to/file.pdf');
+            <br />
+            await page.locator('#file-input').setInputFiles(['1.pdf', '2.pdf']);
+          </code>
+        </div>
+      </section>
+      <section class="section-block fade-in" style="background: #f3f6fa">
+        <div class="accent-title">
+          Как в Playwright отслеживать появление нового окна (вкладки) браузера,
+          например, при клике по ссылке с target="_blank"?
+        </div>
+        <div class="accent-block mb-3">
+          В Playwright для отслеживания создания новой страницы (например, при
+          открытии ссылки в новой вкладке) используется событие 'popup' на
+          объекте page. Чтобы корректно поймать новую страницу, нужно заранее
+          подписаться на событие с помощью page.on('popup', ...), а затем
+          выполнить действие, которое вызывает открытие вкладки (например,
+          клик). <br />
+          <code>
+            // Подписываемся на событие 'popup' ДО клика <br />
+            const [newPage] = await Promise.all([ <br />
+            page.waitForEvent('popup'), <br />
+            // ждём появления новой страницы br page.click('a[target="_blank"]')
+            // действие, открывающее новую вкладку ]); <br />
+            // Теперь можно работать с новой страницей <br />
+            await newPage.waitForLoadState(); console.log(await
+            newPage.title());
+          </code>
+        </div>
+      </section>
+      <section class="section-block fade-in" style="background: #f3f6fa">
+        <div class="accent-title">
+          Как обработать всплывающее окно (alert/confirm)?
+        </div>
+        <div class="accent-block mb-3">
+          Подпишитесь на событие dialog: <br />
+          <code>
+            page.on('dialog', async dialog => { <br />
+            console.log(dialog.message()); <br />
+            await dialog.accept(); // или dialog.dismiss() }); <br />
+            await page.click('#trigger-alert');
+          </code>
+        </div>
+      </section>
+      <section class="section-block fade-in" style="background: #f3f6fa">
+        <div class="accent-title">Что делает page.waitForTimeout()?</div>
+        <div class="accent-block mb-3">
+          page.waitForTimeout(ms) — искусственная пауза на указанное время.
+          <br />
+          <code> await page.waitForTimeout(2000); // ждать 2 секунды </code>
+        </div>
+      </section>
+      <section class="section-block fade-in" style="background: #f3f6fa">
+        <div class="accent-title">
+          Почему waitForTimeout лучше не использовать?
+        </div>
+        <div class="accent-block mb-3">
+          Потому что:
+          <ul class="icon-list mt-2">
+            <li>Замедляет тесты (ждёт всегда, даже если элемент уже готов).</li>
+            <li>
+              Делает тесты хрупкими (если UI загрузится быстрее/медленнее).
+            </li>
+            <li>Нарушает принцип auto-waiting.</li>
+          </ul>
+          <p>Вместо этого ожидайте конкретные состояния:</p>
+          <code>
+            await page.locator('.loader').waitFor({ state: 'detached' });
+          </code>
+        </div>
+      </section>
+      <section class="section-block fade-in" style="background: #f3f6fa">
+        <div class="accent-title">Что такое beforeEach и afterEach?</div>
+        <div class="accent-block mb-3">
+          Это хуки для подготовки и очистки:
+          <br />
+          <b>test.beforeEach</b> — выполняется перед каждым отдельным тестом
+          (test()). Используется, например, для открытия нужной страницы,
+          авторизации, сброса состояния и т.д. <br />
+          <b>test.afterEach</b> — выполняется после каждого теста, независимо от
+          того, прошёл он успешно или упал. Подходит для очистки: закрытия
+          модальных окон, удаления временных данных, сохранения скриншотов при
+          падении и пр. <br />
+          <code>
+            test.beforeEach(async ({ page }) => { await page.goto('/login'); });
+          </code>
+        </div>
+      </section>
+      <section class="section-block fade-in" style="background: #f3f6fa">
+        <div class="accent-title">Как группировать тесты?</div>
+        <div class="accent-block mb-3">
+          тесты можно группировать с помощью блока test.describe(). Это
+          позволяет логически объединять связанные тесты, применять общие
+          настройки (например, одни и те же beforeEach/afterEach), а также
+          задавать теги, условия запуска и другие параметры для всей группы.
+          Можно создавать вложенные describe — это полезно для сложных
+          сценариев.
+          <br />
+          <code>
+            test.describe('Login tests', () => { <br />
+            test('valid credentials', async ({ page }) => { ... }); <br />
+            test('invalid credentials', async ({ page }) => { ... }); <br />
+            });
+          </code>
+        </div>
+      </section>
+      <section class="section-block fade-in" style="background: #f3f6fa">
+        <div class="accent-title">Как использовать фикстуры Playwright?</div>
+        <div class="accent-block mb-3">
+          фикстуры — это встроенные или пользовательские зависимости, которые
+          автоматически предоставляются тестам. Они упрощают работу с браузером,
+          страницей, контекстом и другими ресурсами, управляя их созданием,
+          очисткой и повторным использованием.
+          <br />
+          <ul class="icon-list mt-2">
+            <li>
+              <b>page</b> - Экземпляр страницы (вкладки) — готов к
+              использованию.
+            </li>
+            <li>
+              <b>context</b> - Контекст браузера (изолированная среда с куками,
+              localStorage и т.д.).
+            </li>
+            <li>
+              <b>browser</b> - Экземпляр браузера (Chromium, Firefox или
+              WebKit).
+            </li>
+            <li>
+              <b>request</b> - Утилита для отправки HTTP-запросов вне браузера.
+            </li>
+          </ul>
+          <p>Как это работает?</p>
+          <ul class="icon-list mt-2">
+            <li>
+              Playwright автоматически создаёт browser → context → page для
+              каждого теста (если используется фикстура page).
+            </li>
+            <li>
+              Каждый тест получает свежую, изолированную страницу, что
+              гарантирует независимость тестов.
+            </li>
+          </ul>
+        </div>
+      </section>
+      <section class="section-block fade-in" style="background: #f3f6fa">
+        <div class="accent-title">Как запустить один тест отдельно?</div>
+        <div class="accent-block mb-3">
+          Используйте test.only:
+          <br />
+          <code> test.only('this test runs alone', async ({ page }) =>) </code>
+        </div>
+      </section>
+      <section class="section-block fade-in" style="background: #f3f6fa">
+        <div class="accent-title">Что такое context в Playwright?</div>
+        <div class="accent-block mb-3">
+          <b>browserContext</b> — это изолированная среда внутри браузера,
+          аналогичная "инкогнито-режиму".
+          <br />
+          Каждый контекст имеет:
+          <ul class="icon-list mt-2">
+            <li>Свои cookies</li>
+            <li>localStorage</li>
+            <li>Сессию</li>
+            <li>Настройки (userAgent, viewport и т.д.).</li>
+          </ul>
+          <p>
+            Тесты запускаются в отдельных контекстах по умолчанию → полная
+            изоляция.
+          </p>
+        </div>
+      </section>
+      <section class="section-block fade-in" style="background: #f3f6fa">
+        <div class="accent-title">Чем context отличается от page?</div>
+        <div class="accent-block mb-3">
+          <ul class="icon-list mt-2">
+            <li>context — окружение (сессия, cookies, настройки).</li>
+            <li>page — вкладка внутри этого окружения</li>
+          </ul>
+          <p>Один context может содержать несколько page.</p>
+        </div>
+      </section>
+      <section class="section-block fade-in" style="background: #f3f6fa">
+        <div class="accent-title">
+          Как использовать несколько контекстов в одном тесте?
+        </div>
+        <code>
+          const context1 = await browser.newContext(); <br />
+          const page1 = await context1.newPage(); <br />
+          const context2 = await browser.newContext(); <br />
+          const page2 = await context2.newPage();
+        </code>
+        <p>
+          Полезно для тестирования мульти-сессий (например, два пользователя).
+        </p>
+      </section>
+      <section class="section-block fade-in" style="background: #f3f6fa">
+        <div class="accent-title">Как запускать тесты в параллель?</div>
+        <div class="accent-block mb-3">
+          Playwright запускает тесты параллельно по умолчанию. Количество
+          параллельных процессов (workers) настраивается в конфиге
+        </div>
+        <code>
+          // playwright.config.ts br export default { workers: 4 // или '50%' от
+          CPU };
+        </code>
+        <p>
+          Каждый worker использует отдельный browserContext → изоляция данных.
+        </p>
+      </section>
+      <section class="section-block fade-in" style="background: #f3f6fa">
+        <div class="accent-title">
+          Как настроить тестовый раннер Playwright?
+        </div>
+        <div class="accent-block mb-3">Через playwright.config.ts:</div>
+        <code>
+          import { defineConfig } from '@playwright/test'; <br />
+
+          export default defineConfig({ <br />
+          timeout: 30000, <br />
+          reporter: 'html', <br />
+          use: { <br />
+          baseURL: 'http://localhost:3000', <br />
+          trace: 'on-first-retry', <br />
+          }, <br />
+          projects: [ <br />
+          { name: 'chromium', use: { browserName: 'chromium' } } <br />
+          ] <br />
+          });
+        </code>
+      </section>
+      <section class="section-block fade-in" style="background: #f3f6fa">
+        <div class="accent-title">Как работать с cookies?</div>
+        <div class="accent-block mb-3">Получить cookies:</div>
+        <code> const cookies = await context.cookies(); </code>
+        <div class="accent-block mb-3">Установить cookies:</div>
+        <code>
+          await context.addCookies([ <br />
+          { name: 'token', value: 'abc', domain: 'site.com', path: '/' } <br />
+          ]);
+        </code>
+      </section>
+      <section class="section-block fade-in" style="background: #f3f6fa">
+        <div class="accent-title">
+          Как сохранить и восстановить состояние сессии?
+        </div>
+        <div class="accent-block mb-3">
+          Используйте storageState. Сохранение (в setup-тесте):
+        </div>
+        <code> await page.context().storageState({ path: 'auth.json' });</code>
+        <div class="accent-block mb-3">Восстановление (в конфиге):</div>
+        <code> use: { storageState: 'auth.json' } </code>
+        <p>
+          Позволяет авторизоваться один раз и использовать сессию во всех
+          тестах.
+        </p>
+      </section>
+      <section class="section-block fade-in" style="background: #f3f6fa">
+        <div class="accent-title">Как работать с API через Playwright?</div>
+        <div class="accent-block mb-3">
+          Playwright предоставляет request API для прямых HTTP-запросов:
+        </div>
+        <code>
+          const request = await playwright.request.newContext(); <br />
+          const response = await request.get('https://api.example.com/users');
+          <br />
+          expect(response.ok()).toBeTruthy();
+        </code>
+      </section>
+      <section class="section-block fade-in" style="background: #f3f6fa">
+        <div class="accent-title">Что делает request API?</div>
+        <div class="accent-block mb-3">
+          Prequest API — это отдельный HTTP-клиент, не связанный с браузером. Он
+          позволяет:
+        </div>
+        <ul class="icon-list mt-2">
+          <li>Отправлять GET/POST/PUT/DELETE запросы.</li>
+          <li>Управлять заголовками, телом, cookies.</li>
+          <li>Проверять статус, тело ответа.</li>
+        </ul>
+      </section>
+      <section class="section-block fade-in" style="background: #f3f6fa">
+        <div class="accent-title">Как мокать ответы от сервера?</div>
+        <div class="accent-block mb-3">Используйте page.route():</div>
+        <code>
+          await page.route('**/api/users', route => { <br />
+          route.fulfill({ <br />
+          status: 200, <br />
+          body: JSON.stringify({ name: 'Test User' }) <br />
+          }); <br />
+          });
+        </code>
+        <ul class="icon-list mt-2">
+          <li>Стабилизирует тесты.</li>
+          <li>Ускоряет выполнение.</li>
+          <li>Позволяет тестировать ошибки (500, 404).</li>
+        </ul>
+      </section>
+      <section class="section-block fade-in" style="background: #f3f6fa">
+        <div class="accent-title">
+          Как перехватить и изменить сетевой запрос?
+        </div>
+        <div class="accent-block mb-3">Через page.route() с модификацией:</div>
+        <code>
+          await page.route('**/api/data', async route => { <br />
+          const request = route.request(); <br />
+          const postData = request.postData(); <br />
+          // изменить данные <br />
+          await route.continue({ postData: modifiedData }); <br />
+          });
+        </code>
+      </section>
+      <section class="section-block fade-in" style="background: #f3f6fa">
+        <div class="accent-title">Как подменить заголовки запроса?</div>
+        <div class="accent-block mb-3">В route.continue():</div>
+        <code>
+          await page.route('**/api', route => { <br />
+          route.continue({ <br />
+          headers: { <br />
+          ...route.request().headers(), <br />
+          'X-Custom': 'test' <br />
+          } <br />
+          }); <br />
+          });
+        </code>
+      </section>
+      <section class="section-block fade-in" style="background: #f3f6fa">
+        <div class="accent-title">
+          Как проверять, что запрос отправлен корректно?
+        </div>
+        <div class="accent-block mb-3">Подпишитесь на page.on('request'):</div>
+        <code>
+          let requestSent = false; <br />
+          page.on('request', req => { <br />
+          if (req.url().includes('/api/submit')) { <br />
+          expect(req.postData()).toContain('expected-data'); <br />
+          requestSent = true; <br />
+          } <br />
+          }); <br />
+          await page.click('#submit'); <br />
+          expect(requestSent).toBe(true);
+        </code>
+      </section>
+      <section class="section-block fade-in" style="background: #f3f6fa">
+        <div class="accent-title">Как тестировать загрузку файлов?</div>
+        <code>
+          let fileUploaded = false; <br />
+          page.on('request', req => { <br />
+          if (req.url().includes('/upload') && req.postData()) { <br />
+          fileUploaded = true; <br />
+          } <br />
+          }); <br />
+          await page.locator('input[type="file"]').setInputFiles('test.pdf');
+          <br />
+          expect(fileUploaded).toBe(true);
+        </code>
+      </section>
+      <section class="section-block fade-in" style="background: #f3f6fa">
+        <div class="accent-title">Как работать с drag and drop?</div>
+        <div class="accent-block mb-3">Используйте dragTo():</div>
+        <code>
+          await page.locator('#drag').dragTo(page.locator('#drop'));
+        </code>
+      </section>
+      <section class="section-block fade-in" style="background: #f3f6fa">
+        <div class="accent-title">
+          Как измерить производительность загрузки страницы?
+        </div>
+        <div class="accent-block mb-3">Через window.performance:</div>
+        <code>
+          const perf = await page.evaluate(() =>
+          JSON.stringify(window.performance.timing)); <br />
+          console.log(JSON.parse(perf));
+        </code>
+      </section>
+      <section class="section-block fade-in" style="background: #f3f6fa">
+        <div class="accent-title">
+          Что такое tracing и как его использовать?
+        </div>
+        <div class="accent-block mb-3">
+          Tracing — запись всех действий теста для последующего воспроизведения.
+        </div>
+        <code>
+          const perf = await page.evaluate(() =>
+          JSON.stringify(window.performance.timing)); <br />
+          console.log(JSON.parse(perf));
+        </code>
+      </section>
+      <section class="section-block fade-in" style="background: #f3f6fa">
+        <div class="accent-title">
+          Как включить видео и скриншоты для отчётов?
+        </div>
+        <div class="accent-block mb-3">В конфиге:</div>
+        <code>
+          use: { <br />
+          video: 'on-first-retry', <br />
+          screenshot: 'only-on-failure' <br />
+          }
+        </code>
+        <ul class="icon-list mt-2">
+          <li>video: 'on', 'off', 'on-first-retry'.</li>
+          <li>screenshot: 'on', 'off', 'only-on-failure'</li>
+        </ul>
+      </section>
+      <section class="section-block fade-in" style="background: #f3f6fa">
+        <div class="accent-title">
+          Как использовать Page Object Model (POM)?
+        </div>
+        <div class="accent-block mb-3">
+          Page Object Model (POM) — это популярный паттерн проектирования
+          тестов, при котором каждая веб-страница (или её часть) представляется
+          в виде отдельного класса. Этот класс инкапсулирует:
+        </div>
+        <ul class="icon-list mt-2">
+          <li>локаторы элементов (кнопки, поля ввода и т.д.),</li>
+          <li>
+            методы взаимодействия с этими элементами (клики, ввод текста и
+            т.п.).'
+          </li>
+        </ul>
+      </section>
+      <section class="section-block fade-in" style="background: #f3f6fa">
+        <div class="accent-title">Какие преимущества у POM?</div>
+        <ul class="icon-list mt-2">
+          <li>Инкапсуляция логики страницы.</li>
+          <li>Переиспользование кода.</li>
+          <li>Лёгкость поддержки (селекторы в одном месте).</li>
+          <li>Читаемость тестов</li>
+        </ul>
+      </section>
+      <section class="section-block fade-in" style="background: #f3f6fa">
+        <div class="accent-title">Как параметризовать тесты?</div>
+        <div class="accent-block mb-3">Через цикл или test.step</div>
+      </section>
+      <section class="section-block fade-in" style="background: #f3f6fa">
+        <div class="accent-title">Как запускать тесты в разных браузерах?</div>
+        <div class="accent-block mb-3">Через projects в конфиге</div>
+        <code>
+          projects: [ <br />
+          { name: 'chromium', use: { browserName: 'chromium' } }, <br />
+          { name: 'firefox', use: { browserName: 'firefox' } }, <br />
+          { name: 'webkit', use: { browserName: 'webkit' } } <br />
+          ]
+        </code>
+        <code>npx playwright test --project=chromium</code>
+      </section>
+      <section class="section-block fade-in" style="background: #f3f6fa">
+        <div class="accent-title">Как использовать test.skip и test.only?</div>
+        <ul class="icon-list mt-2">
+          <li>test.skip — пропустить тест.</li>
+          <li>test.only — запустить только этот тест.</li>
+        </ul>
+      </section>
+      <section class="section-block fade-in" style="background: #f3f6fa">
+        <div class="accent-title">Что такое expect и как с ним работать?</div>
+        <div class="accent-block mb-3">
+          expect — это библиотека для утверждений (assertions).
+        </div>
+        <p>Поддерживает:</p>
+        <ul class="icon-list mt-2">
+          <li>Проверки видимости, текста, URL.</li>
+          <li>Автоматическое ожидание.</li>
+          <li>Soft assertions (expect.soft).</li>
+        </ul>
+      </section>
+      <section class="section-block fade-in" style="background: #f3f6fa">
+        <div class="accent-title">Как управлять viewport?</div>
+        <code>//В config: use: { viewport: { width: 1280, height: 720 } }</code>
+        <code>//Или через devices: use: { ...devices['Desktop HD'] }</code>
+      </section>
+      <section class="section-block fade-in" style="background: #f3f6fa">
+        <div class="accent-title">Как эмулировать устройство?</div>
+        <code
+          >import { devices } from '@playwright/test'; <br />
+          use: { ...devices['iPhone 13'] }</code
+        >
+        <p>Включает:</p>
+        <ul class="icon-list mt-2">
+          <li>Viewport</li>
+          <li>UserAgent</li>
+          <li>Touch events</li>
+          <li>Мобильный viewport.</li>
+        </ul>
+      </section>
+      <section class="section-block fade-in" style="background: #f3f6fa">
+        <div class="accent-title">
+          Как проверить наличие файла после скачивания?
+        </div>
+        <code
+          >const [download] = await Promise.all([ <br />
+          page.waitForEvent('download'), <br />
+          page.click('#download') <br />
+          ]); <br />
+          const path = await download.path(); <br />
+          expect(fs.existsSync(path!)).toBe(true);</code
+        >
+      </section>
+      <section class="section-block fade-in" style="background: #f3f6fa">
+        <div class="accent-title">Как проверить заголовки ответа сервера?</div>
+        <div class="accent-block mb-3">Подпишитесь на response:</div>
+        <code
+          >let responseHeaders; <br />
+          page.on('response', res => { <br />
+          if (res.url().includes('/api')) { <br />
+          responseHeaders = res.headers(); <br />
+          } <br />
+          }); <br />
+          await page.goto('/page'); <br />
+          expect(responseHeaders!['content-type']).toBe('application/json');</code
+        >
+      </section>
+      <section class="section-block fade-in" style="background: #f3f6fa">
+        <div class="accent-title">Что такое retries и как их настроить?</div>
+        <div class="accent-block mb-3">
+          Retries — повторные попытки при падении теста.
+        </div>
+        <code>retries: 2</code>
+      </section>
+      <section class="section-block fade-in" style="background: #f3f6fa">
+        <div class="accent-title">
+          Как построить архитектуру e2e тестов на Playwright?
+        </div>
+        <ul class="icon-list mt-2">
+          <li>POM для инкапсуляции страниц.</li>
+          <li>Кастомные фикстуры для переиспользования логики</li>
+          <li>Разделение тестов по типу (smoke, regression)</li>
+          <li>МЕдиный конфиг с проектами для браузеров</li>
+          <li>Хранение данных в .env или storageState.</li>
+          <li>Мокание API для стабильности.</li>
+          <li>Интеграция в CI/CD с артефактами (trace, video).</li>
+        </ul>
+      </section>
+      <section class="section-block fade-in" style="background: #f3f6fa">
+        <div class="accent-title">
+          Как разделить тесты по уровням (Smoke, Regression, Critical Path)?
+        </div>
+        <div class="accent-block mb-3">Через теги @:</div>
+        <code
+          >test('Critical login @smoke @critical', async ({ page }) => { ...
+          });</code
+        >
+      </section>
+      <section class="section-block fade-in" style="background: #f3f6fa">
+        <div class="accent-title">Как управлять конфигурацией окружений?</div>
+        <div class="accent-block mb-3">Через .env файлы и process.env:</div>
+        <code
+          >// .env.staging <br />
+          BASE_URL=https://staging.example.com <br />
+
+          // playwright.config.ts <br />
+          require('dotenv').config({ path: `.env.${process.env.ENV || 'local'}`
+          });</code
+        >
+      </section>
+      <section class="section-block fade-in" style="background: #f3f6fa">
+        <div class="accent-title">Как избежать флейки тестов?</div>
+        <ul class="icon-list mt-2">
+          <li>Избегать waitForTimeout.</li>
+          <li>Мокать нестабильные API.</li>
+          <li>Использовать изолированные данные (уникальные email, имена).</li>
+          <li>Использовать auto-waiting и waitFor по состоянию.</li>
+          <li>Применять retries.</li>
+          <li>Проверять не только наличие, но и состояние элементов.</li>
+        </ul>
+      </section>
+      <section class="section-block fade-in" style="background: #f3f6fa">
+        <div class="accent-title">Как дебажить нестабильный тест?</div>
+        <ul class="icon-list mt-2">
+          <li>Запустить с --debug → Playwright Inspector.</li>
+          <li>Включить tracing и просмотреть шаги.</li>
+          <li>Добавить page.pause() в проблемном месте.</li>
+          <li>Проверить логи консоли: page.on('console', ...).</li>
+        </ul>
+      </section>
+      <section class="section-block fade-in" style="background: #f3f6fa">
+        <div class="accent-title">
+          Как обрабатывать нестабильные элементы на странице?
+        </div>
+        <ul class="icon-list mt-2">
+          <li>Использовать retry через цикл (редко).</li>
+          <li>Ожидать конкретное состояние: waitFor({ state: 'visible' }).</li>
+          <li>Мокать данные, чтобы UI был предсказуем.</li>
+        </ul>
+      </section>
+      <section class="section-block fade-in" style="background: #f3f6fa">
+        <div class="accent-title">Как писать устойчивые селекторы?</div>
+        <p>Приоритет:</p>
+        <ul class="icon-list mt-2">
+          <li>getByRole (семантически правильные элементы).</li>
+          <li>getByLabel, getByPlaceholder (для форм).</li>
+          <li>data-testid (если добавлены разработчиками).</li>
+          <li>CSS-селекторы по структуре (последнее средство).</li>
+        </ul>
+        <p>Избегать:</p>
+        <ul class="icon-list mt-2">
+          <li>XPath с индексами (//div[3]).</li>
+          <li>Классов фреймворков (ng-, vue-).</li>
+          <li>Автогенерируемых ID.</li>
+        </ul>
+      </section>
+      <section class="section-block fade-in" style="background: #f3f6fa">
+        <div class="accent-title">
+          Как минимизировать использование waitForTimeout?
+        </div>
+        <p>Всегда ожидайте конкретное состояние:</p>
+        <ul class="icon-list mt-2">
+          <li>Появление элемента: locator.waitFor().</li>
+          <li>Исчезновение лоадера: loader.waitFor({ state: 'detached' }).</li>
+          <li>Изменение URL: expect(page).toHaveURL(...).</li>
+          <li>Сетевой запрос: page.waitForResponse(...).</li>
+        </ul>
+      </section>
+      <section class="section-block fade-in" style="background: #f3f6fa">
+        <div class="accent-title">Как валидировать сложные данные на UI?</div>
+        <ul class="icon-list mt-2">
+          <li>Получить данные через textContent() или evaluate().</li>
+          <li>Сравнить с ожидаемыми (из API или мока).</li>
+          <li>Использовать JSON-схемы для валидации.</li>
+        </ul>
+      </section>
+      <section class="section-block fade-in" style="background: #f3f6fa">
+        <div class="accent-title">Как работать с визуальными снапшотами?</div>
+        <p>Playwright поддерживает визуальное тестирование:</p>
+        <code>await expect(page).toHaveScreenshot('dashboard.png');</code>
+        <p>Для сравнения — используется pixelmatch.</p>
+      </section>
+      <section class="section-block fade-in" style="background: #f3f6fa">
+        <div class="accent-title">
+          Как использовать параллельный запуск без конфликтов данных?
+        </div>
+        <ul class="icon-list mt-2">
+          <li>
+            Использовать уникальные данные в каждом тесте (email с timestamp).
+          </li>
+          <li>
+            Использовать изолированные сессии (по умолчанию в Playwright).
+          </li>
+          <li>Не использовать глобальные переменные.</li>
+          <li>Очищать данные после теста (в afterEach).</li>
+        </ul>
+      </section>
+      <section class="section-block fade-in" style="background: #f3f6fa">
+        <div class="accent-title">
+          Как тестировать многошаговые бизнес-процессы?
+        </div>
+        <ul class="icon-list mt-2">
+          <li>Разбить на логические шаги с test.step.</li>
+          <li>Использовать POM для каждой страницы.</li>
+          <li>Сохранять промежуточные данные (orderId) в переменные.</li>
+          <li>Проверять состояние после каждого шага</li>
+        </ul>
+      </section>
+    </div>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+      crossorigin="anonymous"
+    ></script>
+  </body>
+</html>
