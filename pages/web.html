@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Веб тестирование</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="../style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      .big-img {
+        width: 100%;
+        max-width: 600px;
+        border-radius: 18px;
+        box-shadow: 0 6px 32px rgba(108, 63, 197, 0.13);
+        margin: 24px auto 32px auto;
+        display: block;
+      }
+      .section-block {
+        background: #fff;
+        border-radius: 18px;
+        box-shadow: 0 2px 16px rgba(108, 63, 197, 0.07);
+        padding: 32px 24px;
+        margin-bottom: 36px;
+      }
+      .accent-title {
+        color: #3a2e6c;
+        font-weight: 700;
+        margin-bottom: 18px;
+        font-size: 2rem;
+      }
+      .accent-list li {
+        font-size: 1.1rem;
+        margin-bottom: 8px;
+        color: #3a8dde;
+        font-weight: 600;
+      }
+      .accent-desc {
+        color: #444;
+        font-size: 1.08rem;
+        margin-bottom: 12px;
+      }
+      .type-block {
+        background: #f3f6fa;
+        border-left: 6px solid #6c3fc5;
+        border-radius: 10px;
+        padding: 18px 20px;
+        margin-bottom: 18px;
+      }
+      @media (max-width: 700px) {
+        .section-block {
+          padding: 16px 6px;
+        }
+        .accent-title {
+          font-size: 1.2rem;
+        }
+        .big-img {
+          max-width: 98vw;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="../index.html">LearnQA</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="../index.html">Главная</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="sobesedovanie.html"
+                >Мобильное тестирование</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="testingtypes.html">Виды тестирования</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="documentation.html">Документация</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="testdisain.html">Тест-дизайн</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="web.html"
+                >Веб-тестирование</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="sql.html">SQL</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="automatedtesting.html">Автоматизация</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="testdocs.html">Тестовая документация</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="aqainterview.html"
+                >Playwright interview</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <div class="container">
+      <header class="mb-5 text-center">
+        <h1>Веб тестирование</h1>
+        <p class="lead">
+          Всё о клиент-серверных архитектурах, HTTP, API, безопасности, логах и
+          современных веб-технологиях.
+        </p>
+      </header>
+      <section class="section-block">
+        <div class="accent-title">Клиент-серверная архитектура</div>
+        <div class="accent-desc">
+          <b>Клиент-серверная архитектура</b> — это модель распределённой
+          системы, в которой одни устройства (клиенты) отправляют запросы другим
+          устройствам (серверам) для получения информации или выполнения
+          определённых задач. Серверы принимают эти запросы, обрабатывают их и
+          возвращают результат клиентам. Во взаимодействии между клиентом и
+          сервером всегда используется сетевой протокол. На прикладном уровне
+          чаще всего применяются стандартные протоколы, такие как HTTP, HTTPS, а
+          также специализированные — например, gRPC или WebSocket. На
+          транспортном уровне используются протоколы TCP или UDP (включая более
+          современные варианты, такие как QUIC).
+        </div>
+        <img class="big-img" src="../img/Pasted-Graphic.png" alt="" />
+        <div class="type-block mb-2">
+          <b>Одноуровневая архитектура</b> — Все компоненты приложения
+          (интерфейс, бизнес-логика, данные) находятся в одном месте.Пример:
+          Простое десктоп-приложение (например, текстовый редактор), где клиент
+          и сервер физически не разделены.
+        </div>
+        <div class="type-block mb-2">
+          <b>Двухуровневая архитектура</b> — клиент и сервер разделены, клиент —
+          UI и часть логики, сервер — данные. Пример: Толстый клиент (Fat
+          Client) – клиент выполняет бизнес-логику (например, приложения на
+          Delphi, Access). Тонкий клиент (Thin Client) – клиент только
+          отображает данные (например, веб-браузер).
+        </div>
+        <div class="type-block mb-2">
+          <b>Трёхуровневая архитектура</b> — Добавляется промежуточный слой
+          помимо клиент (UI), сервер приложений (логика) добавляется сервер БД
+          (данные). Пример: Интернет-магазин(Пользовательский интерфейс (React),
+          API-сервер (Express), База данных (MySQL)).
+        </div>
+        <div class="type-block mb-2">
+          <b>Многоуровневая архитектура</b> — Расширенная версия трехуровневой
+          архитектуры с дополнительными слоями: (Микросервисы, кеш,
+          балансировщики нагрузки и т.д.). Пример: Netflix, Amazon, Google —
+          масштабируемые системы с микросервисами, балансировщиками , сервисами
+          логирования и безопасности.
+        </div>
+        <div class="type-block mb-2">
+          <b>Толстый клиент</b> — много логики на клиенте, меньше нагрузка на
+          сервер. Пример: Приложение Excel для десктопа.
+        </div>
+        <div class="type-block mb-2">
+          <b>Тонкий клиент</b> — минимум логики на клиенте, всё на сервере.
+          Пример: Google Docs, онлайн-банкинг.
+        </div>
+      </section>
+      <section class="section-block">
+        <div class="accent-title">Разница между архитектурой и технологией</div>
+        <ul>
+          <li>
+            <b>Архитектура</b> — Это структура или план системы: как её части
+            устроены, как взаимодействуют между собой. Ответ на вопрос
+            <b>"КАК организована система?"</b>
+          </li>
+          <ul>
+            <li>Структуру компонентов (клиент, сервер, БД, кэш).</li>
+            <li>Принципы их взаимодействия (запросы, события, сообщения).</li>
+            <li>Масштабируемость и надежность (монолит vs микросервисы).</li>
+          </ul>
+          <li>
+            <b>Технология</b> — Это инструменты и средства, которые применяются
+            для реализации архитектуры..Ответ на вопрос
+            <b>"ЧЕМ реализована система?"</b>
+          </li>
+          <ul>
+            <li>Языки программирования (Python, JavaScript).</li>
+            <li>Фреймворки (React, Django, Spring).</li>
+            <li>Протоколы (HTTP/3, WebSocket).</li>
+            <li>Базы данных (PostgreSQL, Redis).</li>
+          </ul>
+        </ul>
+        <div class="type-block mb-2">
+          <b>Пример:</b> Архитектура — браузер отправляет HTTP-запрос на сервер.
+          Технология — используется HTTP, сервер Nginx, данные в JSON.
+        </div>
+      </section>
+      <section class="section-block">
+        <div class="accent-title">Типы серверов</div>
+        <ul>
+          <li>
+            <b>Веб-сервер - Отдаёт веб-страницы по протоколу HTTP/HTTPS.</b>
+            (Nginx, Apache)
+          </li>
+          <li>
+            <b>Базы данных - Хранит и управляет данными.</b> (MySQL, PostgreSQL)
+          </li>
+          <li>
+            <b>Файловый сервер - Предоставляет доступ к файлам по сети.</b>
+            (FTP, SMB)
+          </li>
+          <li>
+            <b
+              >Сервер приложений - Выполняет бизнес-логику, обрабатывает запросы
+              клиентов, работает с базами данных.</b
+            >
+            (Java Spring, Node.js)
+          </li>
+          <li>
+            <b
+              >Почтовый сервер - Отвечает за отправку, получение и хранение
+              электронной почты.</b
+            >
+            (Gmail)
+          </li>
+          <li>
+            <b>DNS-сервер</b> - Преобразует доменные имена в IP-адреса.Google
+            DNS (8.8.8.8)
+          </li>
+          <li>
+            <b>Прокси-сервер - Посредник между клиентом и другими серверами.</b>
+          </li>
+          <li>
+            <b>Игровой сервер</b> - Поддерживает сетевую многопользовательскую
+            игру.
+          </li>
+        </ul>
+      </section>
+      <section class="section-block">
+        <div class="accent-title">Модели взаимодействия клиент-сервер</div>
+        <ul>
+          <li>
+            <b>Request-Response</b> — клиент отправляет запрос, сервер отвечает
+            (REST API, сайты).
+          </li>
+          <li>
+            <b>Persistent Connection</b> — постоянное соединение (WebSocket,
+            чаты).
+          </li>
+          <li>
+            <b>Server-Sent Events</b> - Односторонняя потоковая передача –
+            сервер отправляет данные клиенту, но не наоборот.(Уведомления
+            (например, статус заказа).)
+          </li>
+          <li>
+            <b>Publish-Subscribe</b> — подписка на события (Kafka, Firebase).
+          </li>
+          <li>
+            <b>Peer-to-Peer</b> — клиенты общаются напрямую (торренты,
+            криптовалюты).
+          </li>
+        </ul>
+      </section>
+      <section class="section-block">
+        <div class="accent-title">Облачные серверы (Cloud Servers)</div>
+        <div class="type-block mb-2">
+          <b> Облачные серверы</b> — эОблачные серверы — это виртуальные или
+          физические серверы, предоставляемые через облачные платформы (AWS,
+          Google Cloud, Azure и др.) и позволяют развертывать приложения без
+          покупки собственного оборудования. Ты не покупаешь "железо", а
+          арендуешь ресурсы (процессор, память, хранилище и т.д.) у облачного
+          провайдера.
+        </div>
+        <div class="type-block mb-2">
+          <b>IaaS - Инфраструктурные серверы(Infrastructure as a Service)</b> —
+          Ты арендуешь инфраструктуру — серверы, диски, сеть, операционную
+          систему. Всё остальное на тебе.Ты выбираешь ОС (Linux, Windows),
+          устанавливаешь нужные приложения,настраиваешь безопасность.(AWS EC2,
+          Google Compute Engine).
+        </div>
+        <div class="type-block mb-2">
+          <b>PaaS - Платформенные серверы(Platform as a Service)</b> — Ты
+          арендуешь платформу (среду выполнения), на которой можно просто
+          разрабатывать и запускать приложения. Инфраструктура спрятана.По факту
+          ты просто загружаешь код и настраиваешь конфигурацию приложения.
+        </div>
+        <div class="type-block mb-2">
+          <b>SaaS - Программные сервисы(Software as a Service)</b> — Готовое
+          программное обеспечение, доступное через интернет. Устанавливать
+          ничего не надо — просто работаешь. Просто используешь программу как
+          пользователь.(Gmail, Google Drive).
+        </div>
+        <div class="accent-title mt-4" style="font-size: 1.3rem">
+          Преимущества облака
+        </div>
+        <ul class="accent-list">
+          <li>Масштабируемость</li>
+          <li>Гибкость и скорость развертывания</li>
+          <li>Отказоустойчивость</li>
+          <li>Доступность и надёжность</li>
+          <li>Нет необходимости в собственном железе</li>
+        </ul>
+      </section>
+      <section class="section-block">
+        <div class="accent-title">URL</div>
+        <div class="type-block mb-2">
+          URL (Uniform Resource Locator) — адрес уникального ресурса в
+          интернете. Рекомендуется не более 2000 символов.
+        </div>
+      </section>
+      <section class="section-block">
+        <div class="accent-title">Микросервисы и монолиты</div>
+        <div class="type-block mb-2">
+          <b>Монолитная архитектура</b> — Единое приложение, где все компоненты
+          (UI, бизнес-логика, БД) работают в одном процессе и развертываются как
+          единое целое.
+        </div>
+        <ul class="accent-list">
+          <li>+ Простота разработки и развертывания</li>
+          <li>+ Производительность</li>
+          <li>+ Меньше инфраструктурных сложностей</li>
+          <li>- Сложность масштабирования</li>
+          <li>- Зависимость компонентов</li>
+          <li>- Ограниченная гибкость</li>
+        </ul>
+        <div class="type-block mb-2">
+          <b>Микросервисная архитектура</b> — Приложение разбито на множество
+          небольших независимых сервисов, каждый из которых решает свою задачу и
+          общается с другими через API (HTTP, gRPC, Message Queue).
+        </div>
+        <ul class="accent-list">
+          <li>+ Масштабируемость</li>
+          <li>+ Гибкость разработки</li>
+          <li>+ Независимость внедрения</li>
+          <li>+ Устойчивость</li>
+          <li>- Сложность управления</li>
+          <li>- Межсервисное взаимодействие</li>
+        </ul>
+      </section>
+      <section class="section-block">
+        <div class="accent-title">HTTP и HTTPS</div>
+        <div class="type-block mb-2">
+          <b>HTTP (Hypertext Transfer Protocol)</b> — это протокол прикладного
+          уровня, предназначенный для передачи гипертекстовых документов
+          (например, HTML-страниц) между клиентом (браузером) и сервером.
+        </div>
+        <div class="type-block mb-2">
+          <b>HTTPS (Hypertext Transfer Protocol Secure)</b> — это безопасная
+          версия HTTP, которая использует шифрование через SSL/TLS для защиты
+          передаваемых данных.
+        </div>
+        <div class="accent-title mt-4" style="font-size: 1.3rem">
+          Версии HTTP
+        </div>
+        <ul>
+          <li><b>HTTP/1.0</b> — заголовки, разные типы контента</li>
+          <li><b>HTTP/1.1</b> — Keep-Alive, кэширование</li>
+          <li>
+            <b>HTTP/2</b> — Разработан на основе протокола SPDY,
+            Мультиплексирование — множество запросов по одному соединению,Сжатие
+            заголовков (HPACK),Приоритезация запросов, Бинарный протокол вместо
+            текстового
+          </li>
+          <li>
+            <b>HTTP/3</b> — Разработан на основе протокола QUIC, Переход с TCP
+            на UDP — снижение задержек, Независимость потоков — ошибки в одном
+            потоке не влияют на другие, Быстрая установка соединения (0-RTT
+            handshake), мультиплексирование
+          </li>
+        </ul>
+        <div class="accent-title mt-4" style="font-size: 1.3rem">
+          HTTP-методы
+        </div>
+        <ul>
+          <li><b>GET</b> - Назначение: Получение данных с сервера.</li>
+          <li>
+            <b>POST</b> - Создание новых данных или отправка информации на
+            сервер.
+          </li>
+          <li>
+            <b>PUT</b> - Назначение: Полное обновление ресурса (замена всех
+            данных).
+          </li>
+          <li>
+            <b>PATCH</b> - Назначение: Частичное обновление ресурса (изменение
+            только указанных полей).
+          </li>
+          <li><b>DELETE</b> - Назначение: Удаление ресурса.</li>
+          <li>
+            <b>HEAD</b> - Получение метаданных (заголовков) без тела ответа (как
+            GET, но без данных).Использование: Проверка существования ресурса,
+            валидация кэша.
+          </li>
+          <li>
+            <b>OPTIONS</b> - Назначение: Получение списка поддерживаемых методов
+            для ресурса (CORS-запросы).
+          </li>
+          <li>
+            <b>TRACE</b> - Назначение: Отладка (сервер возвращает полученный
+            запрос "как есть").Использование: Проверка изменений запроса
+            прокси-серверами.
+          </li>
+          <li>
+            <b>CONNECT</b> - Назначение: Установка туннеля (например, для HTTPS
+            через прокси).Использование: В основном в прокси-серверах.
+          </li>
+        </ul>
+        <div class="type-block mb-2">
+          <b>Идемпотентные методы:</b> GET, PUT, DELETE
+        </div>
+        <div class="type-block mb-2"><b>Неидемпотентные методы:</b> POST</div>
+        <div class="type-block mb-2">
+          <b>Кешируемые методы:</b> GET, HEAD, OPTIONS
+        </div>
+        <div class="type-block mb-2">
+          <b>Безопасные методы:</b> GET, HEAD, OPTIONS
+        </div>
+        <div class="type-block mb-2">
+          <b>Небезопасные методы:</b> POST, PUT, DELETE, PATCH
+        </div>
+        <div class="accent-title mt-4" style="font-size: 1.3rem">
+          Структура HTTP-запроса
+        </div>
+        <div class="type-block mb-2">
+          GET /path HTTP/1.0<br />Host: www.example.com<br />User-Agent:
+          Mozilla/5.0<br />Accept: text/html
+        </div>
+        <div class="accent-title mt-4" style="font-size: 1.3rem">
+          Структура HTTP-ответа
+        </div>
+        <div class="type-block mb-2">
+          HTTP/1.1 200 OK<br />Content-Type: text/html<br />Content-Length:
+          123<br />Body
+        </div>
+        <div class="accent-title mt-4" style="font-size: 1.3rem">
+          HTTP-коды состояния
+        </div>
+        <ul>
+          <li><b>1xx</b> — информационные</li>
+          <li><b>2xx</b> — успешные</li>
+          <li><b>3xx</b> — перенаправления</li>
+          <li><b>4xx</b> — ошибки клиента</li>
+          <li><b>5xx</b> — ошибки сервера</li>
+        </ul>
+        <div class="accent-title mt-4" style="font-size: 1.3rem">
+          HTTP-заголовки
+        </div>
+        <ul>
+          <b
+            >Host, User-Agent, Accept, Authorization, Content-Type,
+            Cache-Control, Set-Cookie</b
+          >
+        </ul>
+      </section>
+      <section class="section-block">
+        <div class="accent-title">SSL сертификат</div>
+        <div class="type-block mb-2">
+          <b>SSL-сертификат</b> удостоверяет подлинность сайта и позволяет
+          использовать зашифрованное соединение (HTTPS).
+        </div>
+      </section>
+      <section class="section-block">
+        <div class="accent-title">Аутентификация и Авторизация</div>
+        <div class="type-block mb-2">
+          <b>Аутентификация</b> — подтверждение личности пользователя.
+        </div>
+        <div class="type-block mb-2">
+          <b>Авторизация</b> — проверка прав доступа.
+        </div>
+        <img
+          class="big-img"
+          src="../img/difference_between_authorization_and_authentication_ru.png"
+          alt="auth vs authz"
+        />
+      </section>
+      <section class="section-block">
+        <div class="accent-title">Сессия на сайте</div>
+        <div class="type-block mb-2">
+          <b>Сессия</b> — промежуток времени между входом на сайт и его
+          закрытием.
+        </div>
+      </section>
+      <section class="section-block">
+        <div class="accent-title">Токен</div>
+        <div class="type-block mb-2">
+          <b>Токен</b> — средство авторизации для каждого запроса. Генерируются
+          на сервере на основе секретного ключа.
+        </div>
+        <div class="type-block mb-2">
+          <b>Access Token</b> — для доступа к защищённым ресурсам, ограниченный
+          срок действия.
+        </div>
+        <div class="type-block mb-2">
+          <b>Refresh Token</b> — для получения новых access token без повторной
+          аутентификации.
+        </div>
+        <div class="type-block mb-2">
+          <b>JWT</b> — стандартный формат токенов (заголовок, payload, подпись).
+        </div>
+      </section>
+      <section class="section-block">
+        <div class="accent-title">Cashe и cookie</div>
+        <div class="type-block mb-2">
+          <b>Кэш</b> — это механизм хранения копий ресурсов (HTML, CSS, JS,
+          изображения и т.д.) локально в браузере или промежуточных серверах
+          (CDN), чтобы ускорить загрузку страниц.
+        </div>
+        <div class="accent-title mt-4" style="font-size: 1.3rem">Цель:</div>
+        <ul>
+          <li>Снизить нагрузку на сервер</li>
+          <li>Ускорить загрузку страниц</li>
+          <li>Уменьшить объём передаваемых данных</li>
+        </ul>
+        <div class="accent-title mt-4" style="font-size: 1.3rem">
+          Виды кэширования:
+        </div>
+        <ul>
+          <li>
+            <b>Browser cache</b> - Хранится в браузере. Самый распространённый
+            тип.
+          </li>
+          <li>
+            <b>Memory cache</b> - Хранится в оперативной памяти. Быстрее, но
+            очищается при перезагрузке.
+          </li>
+          <li>
+            <b>Disk cache</b> - Хранится на диске. Медленнее, но сохраняется
+            между сессиями.
+          </li>
+          <li>
+            <b>Service Worker cache</b> - Управляемый JS-скриптом. Используется
+            в PWA.
+          </li>
+          <li>
+            <b>CDN cache</b> - Кэшируется на серверах Content Delivery Network.
+          </li>
+        </ul>
+        <div class="type-block mb-2">
+          <b>Cookie</b> — это небольшие фрагменты данных, которые сервер
+          отправляет клиенту (браузеру) с помощью HTTP-заголовка Set-Cookie.
+          Браузер сохраняет эти данные и отправляет их обратно на сервер при
+          последующих запросах.
+        </div>
+        <div class="accent-title mt-4" style="font-size: 1.3rem">
+          Основные цели использования:
+        </div>
+        <ul>
+          <li>Идентификация пользователя</li>
+          <li>Управление сессией (логин/выход)</li>
+          <li>Персонализация содержимого</li>
+          <li>Трекинг активности</li>
+        </ul>
+        <div class="accent-title mt-4" style="font-size: 1.3rem">
+          Виды куков
+        </div>
+        <ul>
+          <li>
+            <b>Сессионные куки</b> - Хранятся только во время сеанса браузера.
+            Они удаляются автоматически при закрытии браузера.
+          </li>
+          <li>
+            <b>Перманентные куки</b> - это куки, которые сохраняются на
+            устройстве пользователя даже после закрытия браузера . Они удаляются
+            только по истечении срока действия, указанного в параметрах Expires
+            или Max-Age.
+          </li>
+          <li>
+            <b>Первичные куки</b> - это куки, которые устанавливаются тем
+            сайтом, который вы просматриваете прямо сейчас . То есть домен в
+            адресной строке совпадает с доменом, устанавливающим куку.
+          </li>
+        </ul>
+        <div class="accent-title mt-4" style="font-size: 1.3rem">
+          Заголовки безопасности кук:
+        </div>
+        <ul>
+          <li><b>Secure:</b> передавать только по HTTPS</li>
+          <li><b>HttpOnly:</b> недоступны из JavaScript</li>
+          <li><b>SameSite=Strict/Lax/None:</b> защита от CSRF</li>
+        </ul>
+      </section>
+      <section class="section-block">
+        <div class="accent-title">API</div>
+        <div class="type-block mb-2">
+          <b>API (Application Programming Interface)</b> — это набор правил и
+          методов , с помощью которых одно программное обеспечение может
+          взаимодействовать с другим.
+        </div>
+        <div class="accent-title mt-4" style="font-size: 1.3rem">
+          Общая схема взаимодействия
+        </div>
+        <ul>
+          <li>
+            Клиент (браузер, мобильное приложение, сервер) отправляет запрос к
+            API.
+          </li>
+          <li>Сервер получает запрос, обрабатывает его.</li>
+          <li>Сервер формирует ответ (обычно в формате JSON или XML).</li>
+          <li>Ответ отправляется обратно клиенту.</li>
+        </ul>
+        <div class="accent-title mt-4" style="font-size: 1.3rem">
+          Основные компоненты API
+        </div>
+        <ul>
+          <li>
+            <b>Endpoint</b> - URL, по которому доступен определённый ресурс.
+            Например:/api/users
+          </li>
+          <li>
+            <b>Методы HTTP</b> - GET, POST, PUT, DELETE и др. Определяют тип
+            операции
+          </li>
+          <li>
+            <b>Заголовки (Headers)</b> - Содержат метаданные: авторизацию, тип
+            данных и т.д.
+          </li>
+          <li>
+            <b>Параметры</b> - Данные, передаваемые в запросе(query
+            parameters,path parameters, body)
+          </li>
+          <li>
+            <b>Тело запроса/ответа (Body)</b> - Данные, передаваемые в
+            запросе/ответе.Содержит данные, например, JSON или XML
+          </li>
+        </ul>
+      </section>
+      <section class="section-block">
+        <div class="accent-title">Виды API</div>
+        <div class="type-block mb-2">
+          <b>REST API</b> — архитектурный стиль, работает через HTTP, возвращает
+          JSON или XML.
+        </div>
+        <div class="type-block mb-2">
+          <b>SOAP API</b> — использует XML, строгие стандарты, часто в
+          корпоративных приложениях.
+        </div>
+        <div class="type-block mb-2">
+          <b>GraphQL</b> — язык запросов, позволяет получать только нужные
+          данные.
+        </div>
+        <div class="type-block mb-2">
+          <b>WebSocket API</b> — двусторонняя связь, подходит для чатов и
+          онлайн-игр.
+        </div>
+        <div class="type-block mb-2">
+          <b>gRPC API</b> — Высокопроизводительный RPC-протокол, использующий
+          Protobuf
+        </div>
+      </section>
+      <section class="section-block">
+        <div class="accent-title">REST</div>
+        <div class="type-block mb-2">
+          <b>REST (Representational State Transfer)</b> — это архитектурный
+          стиль для создания API. Он основан на использовании стандартных
+          методов HTTP.
+        </div>
+        <div class="accent-title mt-4" style="font-size: 1.3rem">Плюсы</div>
+        <ul>
+          <li>Простота и легкость</li>
+          <li>Гибкость и универсальность</li>
+          <li>Совместимость с браузерами</li>
+          <li>Меньшая нагрузка на сервер</li>
+        </ul>
+        <div class="accent-title mt-4" style="font-size: 1.3rem">Минусы</div>
+        <ul>
+          <li>Ограниченная стандартная спецификация</li>
+          <li>Нет встроенных механизмов безопасности</li>
+        </ul>
+        <div class="accent-title mt-4" style="font-size: 1.3rem">
+          Основные принципы REST:
+        </div>
+        <ul>
+          <li>
+            <b>Отсутствие состояния (Stateless)</b> — Каждый HTTP-запрос от
+            клиента содержит всю необходимую информацию для его обработки.
+          </li>
+          <li>
+            <b>Единообразие интерфейса (Uniform Interface)</b> — Интерфейс
+            взаимодействия должен быть единообразным, чтобы упростить и
+            унифицировать взаимодействие между компонентами.
+            <ul>
+              <li>
+                Идентификацию ресурсов — всё представляется в виде уникальных
+                URI (/users/123).
+              </li>
+              <li>
+                Представления (Representations) — клиент и сервер обмениваются
+                данными в форматах JSON, XML и др.
+              </li>
+              <li>
+                Самодостаточные сообщения — каждый запрос содержит достаточно
+                информации для обработки.
+              </li>
+              <li>
+                Гипермедиа (HATEOAS) — ответы могут содержать ссылки на
+                связанные ресурсы (например, next_page).
+              </li>
+            </ul>
+          </li>
+          <li>
+            <b>Клиент-серверная архитектура (Client-Server)</b> — Четкое
+            разделение между клиентом (пользовательский интерфейс) и сервером
+            (обработка данных и хранение).
+            <ul>
+              <li>Клиент и сервер развиваются независимо.</li>
+            </ul>
+          </li>
+          <li>
+            <b>Кешируемость (Cacheable)</b> — ответы могут быть кэшированы.
+            <ul>
+              <li>Ответы сервера должны указывать, можно ли их кэшировать.</li>
+              <li>
+                Клиенты и промежуточные серверы (CDN, прокси) могут кэшировать
+                ответы, уменьшая нагрузку на сервер.
+              </li>
+            </ul>
+          </li>
+          <li>
+            <b> Слоистая система (Layered System)</b> — Архитектура может
+            состоять из нескольких уровней (балансировщики, серверы приложений,
+            базы данных).
+            <ul>
+              <li>
+                Каждый слой не знает о внутреннем устройстве других.Каждый
+                компонент (или слой) взаимодействует только с соседним слоем и
+                не знает, что находится «за ним».
+              </li>
+            </ul>
+          </li>
+        </ul>
+        <div class="accent-title mt-4" style="font-size: 1.3rem">
+          Авторизация в API:
+        </div>
+        <ul>
+          <li><b>API Key</b> — Простой ключ в заголовке или параметре</li>
+          <li><b>Basic Auth</b> — Логин/пароль в заголовке Authorization</li>
+          <li>
+            <b>Bearer Token</b> — Токен в заголовке: Authorization: Bearer token
+          </li>
+          <li>
+            <b>OAuth 2.0</b> — Стандарт авторизации, часто используется в
+            соцсетях
+          </li>
+          <li>
+            <b>JWT (JSON Web Token)</b> — Самостоятельный токен, содержащий
+            полезную нагрузку
+          </li>
+        </ul>
+      </section>
+      <section class="section-block">
+        <div class="accent-title">SOAP</div>
+        <div class="type-block mb-2">
+          <b>SOAP</b> — Он использует формат XML для передачи данных и может
+          работать поверх различных транспортных протоколов: HTTP, SMTP, TCP и
+          др.
+        </div>
+        <div class="accent-title mt-4" style="font-size: 1.3rem">Плюсы</div>
+        <ul>
+          <li>Строгая спецификация и стандарты</li>
+          <li>Встроенные механизмы безопасности</li>
+        </ul>
+        <div class="accent-title mt-4" style="font-size: 1.3rem">Минусы</div>
+        <ul>
+          <li>Сложность и объемность</li>
+          <li>Требовательность к ресурсам</li>
+          <li>Меньшая гибкость</li>
+          <li>Не всегда совместим с браузерами</li>
+        </ul>
+        <div class="accent-title mt-4" style="font-size: 1.3rem">
+          Как работает SOAP?
+        </div>
+        <ul>
+          <li>Клиент отправляет SOAP-запрос на сервер.</li>
+          <li>
+            Сервер получает запрос, парсит XML, выполняет нужную операцию.
+          </li>
+          <li>Сервер возвращает ответ в виде XML-документа.</li>
+          <li>Клиент получает и обрабатывает результат.</li>
+        </ul>
+        <div class="accent-title">WSDL (Web Services Description Language)</div>
+        <div class="type-block mb-2">
+          <b>WSDL</b> — это XML-документ, описывающий SOAP-сервис:
+        </div>
+        <ul>
+          <li>Какие операции доступны</li>
+          <li>Какие параметры принимают</li>
+          <li>Какие данные возвращаются</li>
+          <li>По какому URL вызывается сервис</li>
+        </ul>
+      </section>
+      <section class="section-block">
+        <div class="accent-title">Web-Service</div>
+        <div class="type-block mb-2">
+          <b>Web-Service (веб-сервис)</b> — это программная система,
+          предназначенная для взаимодействия между приложениями через интернет с
+          использованием стандартных протоколов и форматов данных.
+        </div>
+        <div class="type-block mb-2">
+          <b>Основные характеристики веб-сервисов:</b>
+        </div>
+        <ul>
+          <li>Работа через сеть – доступен по HTTP/HTTPS.</li>
+          <li>
+            Стандартизированный обмен данными – использует XML, JSON, SOAP, REST
+            и другие форматы.
+          </li>
+          <li>
+            Независимость от платформы и языка – клиент и сервер могут быть
+            написаны на разных языках (Java, Python, C# и т. д.).
+          </li>
+          <li>
+            Модульность — может быть частью более крупной системы (например,
+            микросервиса).
+          </li>
+        </ul>
+        <div class="type-block mb-2"><b>Типы веб-сервисов:</b></div>
+        <ul>
+          <li>
+            <b>SOAP (Simple Object Access Protocol)</b> - Использует XML для
+            обмена сообщениями. Жёсткие стандарты (WSDL для описания сервиса).
+          </li>
+          <li>
+            <b>REST (Representational State Transfer)</b> – Работает через HTTP
+            (GET, POST, PUT, DELETE).Использует JSON (реже XML).
+          </li>
+          <li>
+            <b>GraphQL (альтернатива REST)</b> – Позволяет клиенту запрашивать
+            только нужные данные.
+          </li>
+        </ul>
+        <div class="type-block mb-2">
+          <b>Все веб-сервисы — это API, но не все API — веб-сервисы.</b>
+        </div>
+      </section>
+      <section class="section-block">
+        <div class="accent-title">JSON</div>
+        <div class="type-block mb-2">
+          <b>JSON</b> — текстовый формат обмена данными, основанный на
+          JavaScript.
+        </div>
+      </section>
+      <section class="section-block">
+        <div class="accent-title">Снифферы трафика</div>
+        <div class="type-block mb-2">
+          <b>Снифферы</b> — это программное или аппаратное средство,
+          предназначенное для перехвата, анализа, логирования и (иногда)
+          модификации сетевого трафика, проходящего через сетевой интерфейс или
+          сегмент сети. Основная задача сниффера — увидеть, что передаётся по
+          сети «в сыром виде», включая заголовки протоколов, полезную нагрузку
+          (payload), MAC-адреса, IP-адреса, порты и т.д.
+        </div>
+        <ul>
+          <li>Перехват данных</li>
+          <li>Анализ трафика</li>
+          <li>
+            Мониторинг безопасности, Обнаружение утечек данных, Анализ
+            вредоносного трафика (C2-каналы)
+          </li>
+          <li>Диагностика сети</li>
+          <li>Отладка API</li>
+          <li>Анализ времени отклика</li>
+          <li>Проверка заголовков, кук, тела запросов</li>
+        </ul>
+        <div class="type-block mb-2">
+          Чтобы понять, как сниффер перехватывает трафик, нужно вспомнить основы
+          сетевой архитектуры. <b>Модель OSI (7 уровней)</b>
+        </div>
+        <ul>
+          <li>Физический — кабели, Wi-Fi, электрические сигналы.</li>
+          <li>Канальный — MAC-адреса, Ethernet-кадры.</li>
+          <li>Сетевой — IP-адреса, маршрутизация.</li>
+          <li>Транспортный — TCP/UDP, управление соединением.</li>
+          <li>Сеансовый — поддержка сессий.</li>
+          <li>Представления — кодирование данных.</li>
+          <li>Прикладной — HTTP, FTP, DNS (то, что видит пользователь).</li>
+        </ul>
+        <div>Передача данных</div>
+        <ul>
+          <li>Данные разбиваются на пакеты.</li>
+          <li>
+            Каждый пакет проходит через уровни, добавляются заголовки (MAC, IP,
+            TCP).
+          </li>
+          <li>
+            Пакет отправляется по сети через маршрутизаторы и коммутаторы.
+          </li>
+        </ul>
+        <div>Адресация</div>
+        <ul>
+          <li>MAC — уникальный адрес устройства (на канальном уровне).</li>
+          <li>IP — адрес в сети (на сетевом уровне).</li>
+          <li>Порт — номер сервиса (на транспортном уровне).</li>
+        </ul>
+        <div>Почему это важно для сниффинга?</div>
+        <div>Сниффер перехватывает пакеты на любом уровне, но чаще всего:</div>
+        <ul>
+          <li>Ethernet — видим MAC-адреса.</li>
+          <li>IP — видим маршруты.</li>
+          <li>TCP/UDP — видим порты и флаги.</li>
+          <li>HTTP — можем читать запросы (если не шифровано).</li>
+        </ul>
+        <div class="type-block mb-2">
+          <b> Ключевой принцип работы:</b> В обычном режиме сетевая карта
+          компьютера принимает только те пакеты, которые адресованы
+          непосредственно ей (по MAC-адресу) или являются широковещательными.
+          Сниффер переводит интерфейс в режим promiscuous mode («неразборчивый
+          режим»), при котором карта начинает принимать ВСЕ пакеты, которые она
+          физически "слышит" в сети, независимо от адреса назначения.
+        </div>
+        <b>Как работает сниффинг? Технические детали</b>
+        <div>
+          <div class="type-block mb-2"><b>A. Где возможен перехват?</b></div>
+          <br />
+          В сегменте сети на основе хаба (Hub): Хаб ретранслирует все пакеты на
+          все порты. Здесь сниффинг тривиален.
+        </div>
+        <div>
+          В сегменте сети на основе коммутатора (Switch): Сложнее. Коммутатор
+          направляет трафик только на порт, к которому подключен адресат. Для
+          перехвата используются специальные техники:
+          <ul>
+            <li>
+              ARP Spoofing/Poisoning: Сниффер отправляет ложные ARP-ответы,
+              «убеждая» целевые машины, что MAC-адрес сниффера — это MAC-адрес
+              шлюза (и наоборот). Весь трафик начинает проходить через
+              атакующего.
+            </li>
+            <li>
+              MAC Flooding: «Заваливание» коммутатора огромным числом фальшивых
+              MAC-адресов, что приводит к переполнению его CAM-таблицы и
+              переходу в режим хаба (fallback to hub mode).
+            </li>
+            <li>
+              SPAN/Mirror Port: Законный метод. Администратор настраивает
+              коммутатор на копирование всего трафика с интересующих портов на
+              один порт, к которому подключен сниффер.
+            </li>
+          </ul>
+          <div>В беспроводных сетях (Wi-Fi):</div>
+          <ul>
+            <li>Перехват всех пакетов в эфире в пределах досягаемости.</li>
+            <li>
+              Для перехвата трафика конкретной жертвы в защищенной сети (WPA2)
+              часто требуется этап деаутентификации клиента от точки доступа и
+              перехват рукопожатия (handshake) для последующего взлома пароля.
+            </li>
+          </ul>
+          <div class="type-block mb-2">
+            <b>B. Что именно можно перехватить?</b>
+          </div>
+          <div>Нешифрованный трафик (самая большая добыча):</div>
+          <ul>
+            <li>HTTP-запросы/ответы (логины, пароли, сессии, cookies).</li>
+            <li>FTP, Telnet, SMTP, POP3 пароли и данные.</li>
+            <li>DNS-запросы (история посещений).</li>
+            <li>Голосовой трафик (VoIP).</li>
+            <li>Метаданные любых протоколов.</li>
+          </ul>
+          <div>Шифрованный трафик (TLS/HTTPS, SSH, VPN):</div>
+          <ul>
+            <li>
+              Сами данные защищены, но видны метаданные: IP-адреса, порты, имена
+              серверов (SNI в TLS), объем трафика, время соединения.
+            </li>
+            <li>
+              Важное исключение: Если на машине жертвы установлен вредоносный
+              сниффер или злоумышленнику удалось внедрить свой сертификат
+              (например, через MITM-прокси в корпоративной сети), то можно
+              расшифровать и этот трафик.
+            </li>
+          </ul>
+          <div>Методы защиты от сниффинга (обнаружение и противодействие)</div>
+          <div><b>A. Противодействие перехвату:</b></div>
+          <div>Криптография — абсолютная защита содержимого:</div>
+          <ul>
+            <li>HTTPS (TLS/SSL) вместо HTTP для всего веб-трафика.</li>
+            <li>SSH вместо Telnet, FTP.</li>
+            <li>
+              VPN (IPSec, OpenVPN, WireGuard) для шифрования всего трафика до
+              выхода в публичную сеть.
+            </li>
+            <li>Защищенные протоколы (SFTP, SMTPS, IMAPS).</li>
+          </ul>
+          <div>Защита на сетевом уровне:</div>
+          <ul>
+            <li>
+              Сегментация сети: Чем меньше хостов в одном широковещательном
+              домене, тем меньше потенциальный ущерб.
+            </li>
+            <li>
+              Port Security на коммутаторах: Фиксация MAC-адресов за портами,
+              ограничение их количества.
+            </li>
+            <li>Использование IPv6 с IPSec.</li>
+          </ul>
+        </div>
+        <img class="img-fluid" src="../img/Designer.png" alt="" />
+        <div><b>Классификация снифферов</b></div>
+        <div>По среде применения:</div>
+        <ul>
+          <li>
+            Сетевые (проводные): Анализируют Ethernet, DSL и т.д. (Wireshark,
+            tcpdump).
+          </li>
+          <li>
+            Беспроводные: Специализируются на перехвате Wi-Fi трафика
+            (Aircrack-ng suite, Kismet). Работают в режиме мониторинга (monitor
+            mode).
+          </li>
+          <li>
+            Телефонные: Для анализа трафика в мобильных сетях или VoIP
+            (например, анализ SIP-протокола).
+          </li>
+        </ul>
+        <div>По способу подключения:</div>
+        <ul>
+          <li>
+            Программные: Программа, установленная на ПК (большинство популярных
+            снифферов).
+          </li>
+          <li>
+            Аппаратные: Специализированные устройства (например, от Fluke
+            Networks), часто используемые для диагностики сложных сетевых
+            проблем.
+          </li>
+          <li>
+            Пассивные: Только слушают трафик, не влияя на сеть. Сложно
+            обнаружить.
+          </li>
+          <li>
+            Активные: Могут генерировать трафик или влиять на его поток
+            (например, для инъекции пакетов или атак типа MITM).
+          </li>
+        </ul>
+      </section>
+      <section class="section-block">
+        <div class="accent-title">Брокеры сообщений (Kafka)</div>
+        <div class="type-block mb-2">
+          <b>Apache Kafka</b> — распределённая платформа для передачи, хранения
+          и анализа сообщений в реальном времени.
+        </div>
+        <ul>
+          <li>Продюсер — отправляет сообщения</li>
+          <li>Потребитель — получает сообщения</li>
+          <li>Брокер — передаёт сообщения</li>
+          <li>Топик — виртуальное хранилище сообщений</li>
+        </ul>
+        <img
+          class="big-img"
+          src="https://blog.skillfactory.ru/wp-content/uploads/2023/02/kafka-1-2083805.png"
+          alt="Kafka схема"
+        />
+        <div class="accent-title mt-4" style="font-size: 1.3rem">
+          Применение Kafka
+        </div>
+        <ul>
+          <li>Аналитика в реальном времени</li>
+          <li>Сбор логов</li>
+          <li>Интеграция микросервисов</li>
+          <li>Системы очередей</li>
+          <li>Мониторинг и алертинг</li>
+        </ul>
+      </section>
+      <section class="section-block">
+        <div class="accent-title">Модель OSI</div>
+        <div class="type-block mb-2">
+          <b>OSI</b> — семиуровневая модель взаимодействия сетевых устройств.
+        </div>
+        <img class="big-img" src="../img/OSI.jpg" alt="OSI" />
+        <div class="type-block mb-2">
+          <b>Физический уровень</b> — передача данных через среду (кабели,
+          беспроводные каналы).
+        </div>
+        <div class="type-block mb-2">
+          <b>Канальный уровень</b> — передача данных между устройствами в
+          локальной сети.
+        </div>
+        <div class="type-block mb-2">
+          <b>Сетевой уровень</b> — маршрутизация и адресация.
+        </div>
+        <div class="type-block mb-2">
+          <b>Транспортный уровень</b> — контроль передачи данных, надежность.
+        </div>
+        <div class="type-block mb-2">
+          <b>Сеансовый уровень</b> — управление сессиями связи.
+        </div>
+        <div class="type-block mb-2">
+          <b>Представительный уровень</b> — преобразование, шифрование, сжатие
+          данных.
+        </div>
+        <div class="type-block mb-2">
+          <b>Прикладной уровень</b> — доступ приложений к сети и ресурсам.
+        </div>
+      </section>
+      <section class="section-block">
+        <div class="accent-title">Модель TCP/IP</div>
+        <div class="type-block mb-2">
+          <b>Модель TCP/IP</b> — это концептуальная модель, описывающая, как
+          данные передаются через сеть. Она легла в основу интернета и
+          определяет стандарты взаимодействия сетевых устройств.
+        </div>
+        <div class="accent-title mt-4" style="font-size: 1.3rem">
+          Уровни модели TCP/IP
+        </div>
+        <ul>
+          <li>
+            <b>Прикладной уровень (Application Layer)</b> - Обеспечивает
+            взаимодействие приложений с сетью. Протоколы HTTP, HTTPS, FTP, SMTP,
+            DNS, SSH
+          </li>
+          <li>
+            <b>Транспортный уровень (Transport Layer)</b> - Передача данных
+            между хостами, контроль ошибок, потока, доставки. Протоколы TCP, UDP
+          </li>
+          <li>
+            <b>Сетевой уровень / Интернет-уровень (Internet Layer)</b> -
+            Маршрутизация пакетов между сетями (по IP-адресам). Протоколы IP,
+            ICMP, ARP, IGMP
+          </li>
+          <li>
+            <b>Канальный (Link/Network Access)</b> - Передача данных внутри
+            одной сети (по MAC-адресам). Протоколы Ethernet, Wi-Fi, PPP, MAC
+          </li>
+        </ul>
+      </section>
+      <section class="section-block">
+        <div class="accent-title">TCP и UDP</div>
+        <div class="type-block mb-2">
+          <b>TCP (Transmission Control Protocol)</b> — Надежная доставка данных
+          с установкой соединения.
+        </div>
+        <ul>
+          <li>
+            <b style="color: green">Гарантированная доставка</b> – если пакет
+            потерялся, TCP отправит его заново.
+          </li>
+          <li>
+            <b style="color: green">Контроль перегрузок</b> – автоматически
+            регулирует скорость передачи, чтобы не перегружать сеть.
+          </li>
+          <li>
+            <b style="color: green">Порядок пакетов</b> – данные приходят в том
+            же порядке, в котором были отправлены.
+          </li>
+          <li>
+            <b style="color: red">Высокие накладные расходы</b> – из-за
+            подтверждений и контроля.
+          </li>
+          <li>
+            <b style="color: red">Задержки</b> – не подходит для реального
+            времени (видеозвонки, игры).
+          </li>
+        </ul>
+        <div class="type-block mb-2">
+          <b>UDP (User Datagram Protocol)</b> — Быстрая, но ненадежная передача
+          без установки соединения.
+        </div>
+        <ul>
+          <li>
+            <b style="color: green">Минимальные задержки</b> – нет подтверждений
+            и повторных отправок.
+          </li>
+          <li>
+            <b style="color: green">Низкие накладные расходы </b>– меньше
+            служебных данных в заголовках.
+          </li>
+          <li>
+            <b style="color: red">Нет гарантии доставки </b>– потерянные пакеты
+            не восстанавливаются.
+          </li>
+          <li>
+            <b style="color: red">Нет контроля порядка</b> – пакеты могут
+            приходить в разной последовательности.
+          </li>
+        </ul>
+        <img class="big-img" src="../img/Tablitsa.png" alt="TCP vs UDP" />
+      </section>
+      <section class="section-block">
+        <div class="accent-title">QUIC</div>
+        <div class="type-block mb-2">
+          QUIC (Quick UDP Internet Connections) — Современный протокол на основе
+          UDP с улучшенной безопасностью и скоростью, обеспечивает
+          мультипоточность, приоритезацию, сквозное шифрование. Лежит в основе
+          HTTP/3.
+        </div>
+        <ul>
+          <li>
+            <b style="color: green">Быстрое установление соединения</b> – 0-RTT
+            или 1-RTT вместо 3-way handshake в TCP
+          </li>
+          <li>
+            <b style="color: green">Встроенное шифрование</b>– использует TLS
+            1.3 по умолчанию
+          </li>
+          <li>
+            <b style="color: green">Устойчивость к смене сети </b>– например,
+            при переходе с Wi-Fi на мобильный интернет
+          </li>
+          <li>
+            <b style="color: green">Мультиплексирование</b> – несколько потоков
+            данных в одном соединении (как в HTTP/2).
+          </li>
+          <li>
+            <b style="color: red">Не все сети поддерживают </b> – некоторые
+            фаерволлы блокируют QUIC
+          </li>
+        </ul>
+      </section>
+      <section class="section-block">
+        <div class="accent-title">Логи</div>
+        <div class="type-block mb-2">
+          <b>Логи</b> — записи о событиях, ошибках, действиях пользователей и
+          состоянии системы.
+        </div>
+        <div class="accent-title mt-4" style="font-size: 1.3rem">
+          Виды логов
+        </div>
+        <ul>
+          <li>Логи ошибок</li>
+          <li>Логи производительности</li>
+          <li>Логи доступа</li>
+          <li>Логи тестирования</li>
+          <li>Логи событий</li>
+        </ul>
+        <div class="accent-title mt-4" style="font-size: 1.3rem">
+          Уровни логирования
+        </div>
+        <ul>
+          <li><b>DEBUG</b> — для отладки</li>
+          <li><b>INFO</b> — обычные события</li>
+          <li><b>WARNING</b> — потенциальные проблемы</li>
+          <li><b>ERROR</b> — ошибки, не останавливающие приложение</li>
+          <li><b>CRITICAL/FATAL</b> — критические ошибки</li>
+        </ul>
+      </section>
+    </div>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+      crossorigin="anonymous"
+    ></script>
+  </body>
+</html>
