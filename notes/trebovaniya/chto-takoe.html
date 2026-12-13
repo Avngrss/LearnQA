@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Что такое требование · Full stack QA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet" />
+    <script>
+      (function () {
+        var saved = localStorage.getItem("learnqa-theme");
+        var dark =
+          saved === "dark" ||
+          (!saved && matchMedia("(prefers-color-scheme: dark)").matches);
+        if (dark) document.documentElement.classList.add("dark");
+      })();
+    </script>
+    <link rel="stylesheet" href="../../read.css" />
+  </head>
+  <body>
+    <a class="skip" href="#content">К содержанию</a>
+    <header class="site-header">
+      <div class="bar">
+        <a class="brand" href="../../?home=1">Full stack QA</a>
+        <button type="button" class="theme-toggle" data-theme-toggle>Тёмная</button>
+      </div>
+    </header>
+    <main id="content" class="page">
+      <nav class="crumbs" aria-label="Где вы находитесь">
+        <a href="../../?home=1">Full stack QA</a>
+        <span class="slash" aria-hidden="true">/</span>
+        <a href="./">Требования</a>
+      </nav>
+      <article class="note">
+        <h1>Что такое требование</h1>
+        <p>Требование — спецификация того, что должно быть реализовано. В нём описаны поведение системы и её атрибуты.</p>
+        <p><strong>Функциональное</strong> требование говорит, что система должна делать. <strong>Нефункциональное</strong> — как она должна это делать: надёжность, эффективность, сопровождаемость, переносимость и другие качества. Обычный перечень таких качеств собран в <a href="https://iso25000.com/index.php/en/iso-25000-standards/iso-25010">ISO/IEC 25010</a>.</p>
+        <p>Тестирование требований — проверка, что они полные, корректные, реализуемые и по ним можно составить тест. Дыру в документе дешевле закрыть здесь, чем после разработки.</p>
+      </article>
+      <nav class="neighbors" aria-label="Соседние заметки">
+        <p><a href="urovni.html">Уровни требований<svg class="chevron next" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></p>
+      </nav>
+    </main>
+    <script src="../../read.js"></script>
+  </body>
+</html>

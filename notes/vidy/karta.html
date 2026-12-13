@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Карта видов · Full stack QA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet" />
+    <script>
+      (function () {
+        var saved = localStorage.getItem("learnqa-theme");
+        var dark =
+          saved === "dark" ||
+          (!saved && matchMedia("(prefers-color-scheme: dark)").matches);
+        if (dark) document.documentElement.classList.add("dark");
+      })();
+    </script>
+    <link rel="stylesheet" href="../../read.css" />
+  </head>
+  <body>
+    <a class="skip" href="#content">К содержанию</a>
+    <header class="site-header">
+      <div class="bar">
+        <a class="brand" href="../../?home=1">Full stack QA</a>
+        <button type="button" class="theme-toggle" data-theme-toggle>Тёмная</button>
+      </div>
+    </header>
+    <main id="content" class="page">
+      <nav class="crumbs" aria-label="Где вы находитесь">
+        <a href="../../?home=1">Full stack QA</a>
+        <span class="slash" aria-hidden="true">/</span>
+        <a href="./">Виды тестирования</a>
+      </nav>
+      <article class="note">
+        <h1>Карта видов</h1>
+        <p>Одна и та же проверка лежит сразу на нескольких осях. Оплата заказа может быть системной, функциональной, позитивной, динамической и проверкой чёрного ящика. Название зависит от того, какую ось назвали.</p>
+        <figure>
+          <img src="../../img/types-of-testing-russian-2-min.png" alt="Карта видов тестирования: по целям, уровню, исполнению кода, знанию системы, формальности и хронологии" />
+          <figcaption>Один центр и ветки-оси. Жёлтые листья — конкретные виды на этой оси.</figcaption>
+        </figure>
+        <ul>
+          <li><strong>По целям</strong> — функциональное и нефункциональное.</li>
+          <li><strong>По уровню</strong> — модульное, интеграционное, системное.</li>
+          <li><strong>По исполнению кода</strong> — статическое и динамическое.</li>
+          <li><strong>По знанию системы</strong> — белый, серый и чёрный ящик.</li>
+          <li><strong>По позитивности</strong> — позитивное и негативное.</li>
+          <li><strong>По формальности</strong> — по тестам, исследовательское, свободное.</li>
+          <li><strong>По хронологии</strong> — комплексное, приёмочное, входное, основное, повторное, регрессионное.</li>
+          <li><strong>По исполнителям</strong> — альфа и бета.</li>
+          <li><strong>По автоматизации</strong> — ручное и автоматизированное.</li>
+          <li><strong>По источнику сценария</strong> — требования, варианты использования, модель.</li>
+        </ul>
+      </article>
+      <nav class="neighbors" aria-label="Соседние заметки">
+        <p><a href="urovni.html">Уровни<svg class="chevron next" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></p>
+      </nav>
+    </main>
+    <script src="../../read.js"></script>
+  </body>
+</html>

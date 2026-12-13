@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ещё вопросы с собеседований · Full stack QA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet" />
+    <script>
+      (function () {
+        var saved = localStorage.getItem("learnqa-theme");
+        var dark =
+          saved === "dark" ||
+          (!saved && matchMedia("(prefers-color-scheme: dark)").matches);
+        if (dark) document.documentElement.classList.add("dark");
+      })();
+    </script>
+    <link rel="stylesheet" href="../../read.css" />
+  </head>
+  <body>
+    <a class="skip" href="#content">К содержанию</a>
+    <header class="site-header">
+      <div class="bar">
+        <a class="brand" href="../../?home=1">Full stack QA</a>
+        <button type="button" class="theme-toggle" data-theme-toggle>Тёмная</button>
+      </div>
+    </header>
+    <main id="content" class="page">
+      <nav class="crumbs" aria-label="Где вы находитесь">
+        <a href="../../?home=1">Full stack QA</a>
+        <span class="slash" aria-hidden="true">/</span>
+        <a href="./">Собеседование</a>
+      </nav>
+      <article class="note">
+        <h1>Ещё вопросы с собеседований</h1>
+        <p>Дополнительные вопросы с собеседований. В исходном списке их не было.</p>
+        <p class="q"><strong>Чем нативное приложение отличается от веб и гибрида?</strong></p>
+        <p>Нативное пишут под одну платформу и получают камеру, GPS, офлайн и плавность. Веб работает в браузере без установки и обновляется вместе с сайтом. Гибрид совмещает веб-технологии с нативными функциями устройства.</p>
+        <p class="q"><strong>Когда хватает эмулятора?</strong></p>
+        <p>Эмулятор Android и симулятор iOS берут вёрстку, версии ОС и быстрый смоук. Телефон берёт батарею, сенсоры, жесты, пуши, сеть оператора и оболочку производителя. Релизный прогон идёт на телефонах.</p>
+        <p class="q"><strong>Что такое холодный запуск?</strong></p>
+        <p>Холодный — процесса в памяти нет, система создаёт его с нуля. Тёплый — процесс жив, экран уже уничтожен. Горячий — и процесс, и экран в памяти, приложение просто снова видно. После звонка или убийства процесса черновик и экран должны остаться теми, какими их оставили, а повторной отправки быть не должно.</p>
+        <p class="q"><strong>Что такое сдвиг влево и вправо?</strong></p>
+        <p>Влево — проверки раньше кода: ревью требований, статический анализ, тесты рядом с разработкой. Вправо — наблюдение за уже выпущенным продуктом: мониторинг, canary, A/B, проверка на бою.</p>
+      </article>
+      <nav class="neighbors" aria-label="Соседние заметки">
+        <p><a href="situacionnye.html"><svg class="chevron prev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg>Ситуационные вопросы</a></p>
+        
+      </nav>
+    </main>
+    <script src="../../read.js"></script>
+  </body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HTTP · Full stack QA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet" />
+    <script>
+      (function () {
+        var saved = localStorage.getItem("learnqa-theme");
+        var dark =
+          saved === "dark" ||
+          (!saved && matchMedia("(prefers-color-scheme: dark)").matches);
+        if (dark) document.documentElement.classList.add("dark");
+      })();
+    </script>
+    <link rel="stylesheet" href="../../read.css" />
+  </head>
+  <body>
+    <a class="skip" href="#content">К содержанию</a>
+    <header class="site-header">
+      <div class="bar">
+        <a class="brand" href="../../?home=1">Full stack QA</a>
+        <button type="button" class="theme-toggle" data-theme-toggle>Тёмная</button>
+      </div>
+    </header>
+    <main id="content" class="page">
+      <nav class="crumbs" aria-label="Где вы находитесь">
+        <a href="../../?home=1">Full stack QA</a>
+        <span class="slash" aria-hidden="true">/</span>
+        <a href="./">Веб</a>
+      </nav>
+      <article class="note">
+        <h1>HTTP</h1>
+        <p>URL (Uniform Resource Locator) — адрес уникального ресурса в интернете. Рекомендуется не длиннее 2000 символов.</p>
+        <p><strong>HTTP (Hypertext Transfer Protocol)</strong> — протокол прикладного уровня. Им передают гипертекстовые документы, например HTML-страницы, между клиентом (браузером) и сервером.</p>
+        <p><strong>HTTPS (Hypertext Transfer Protocol Secure)</strong> — безопасная версия HTTP. Она шифрует данные через SSL/TLS.</p>
+        <p><strong>SSL-сертификат</strong> удостоверяет подлинность сайта и позволяет использовать зашифрованное соединение (HTTPS).</p>
+        <h2>Версии</h2>
+        <ul>
+          <li><strong>HTTP/1.0</strong> — заголовки, разные типы контента.</li>
+          <li><strong>HTTP/1.1</strong> — Keep-Alive, кэширование.</li>
+          <li>
+            <strong>HTTP/2</strong> — разработан на основе SPDY.
+            <ul>
+              <li>Мультиплексирование: множество запросов по одному соединению.</li>
+              <li>Сжатие заголовков (HPACK).</li>
+              <li>Приоритизация запросов.</li>
+              <li>Бинарный протокол вместо текстового.</li>
+            </ul>
+          </li>
+          <li>
+            <strong>HTTP/3</strong> — разработан на основе QUIC.
+            <ul>
+              <li>Переход с TCP на UDP, задержки ниже.</li>
+              <li>Независимость потоков: ошибка в одном потоке не влияет на другие.</li>
+              <li>Быстрая установка соединения (0-RTT handshake).</li>
+              <li>Мультиплексирование.</li>
+            </ul>
+          </li>
+        </ul>
+        <h2>Методы</h2>
+        <ul>
+          <li><strong>GET</strong> — получение данных с сервера.</li>
+          <li><strong>POST</strong> — создание новых данных или отправка информации на сервер.</li>
+          <li><strong>PUT</strong> — полное обновление ресурса: замена всех данных.</li>
+          <li><strong>PATCH</strong> — частичное обновление: меняются только указанные поля.</li>
+          <li><strong>DELETE</strong> — удаление ресурса.</li>
+          <li><strong>HEAD</strong> — метаданные (заголовки) без тела ответа. Как GET, но без данных. Им проверяют, что ресурс существует, и сверяют кэш.</li>
+          <li><strong>OPTIONS</strong> — список методов, которые ресурс поддерживает. Так ходят CORS-запросы.</li>
+          <li><strong>TRACE</strong> — отладка: сервер возвращает полученный запрос как есть. Им смотрят, изменили ли запрос прокси-серверы.</li>
+          <li><strong>CONNECT</strong> — установка туннеля, например HTTPS через прокси. В основном на прокси-серверах.</li>
+        </ul>
+        <h2>Свойства методов</h2>
+        <p>Идемпотентный метод при повторе с теми же данными не меняет итог сверх первого раза.</p>
+        <ul>
+          <li><strong>Идемпотентные:</strong> GET, PUT, DELETE.</li>
+          <li><strong>Неидемпотентные:</strong> POST.</li>
+          <li><strong>Кешируемые:</strong> GET, HEAD, OPTIONS.</li>
+          <li><strong>Безопасные:</strong> GET, HEAD, OPTIONS.</li>
+          <li><strong>Небезопасные:</strong> POST, PUT, DELETE, PATCH.</li>
+        </ul>
+        <h2>Структура запроса</h2>
+        <pre><code>GET /path HTTP/1.0
+Host: www.example.com
+User-Agent: Mozilla/5.0
+Accept: text/html</code></pre>
+        <h2>Структура ответа</h2>
+        <pre><code>HTTP/1.1 200 OK
+Content-Type: text/html
+Content-Length: 123
+Body</code></pre>
+        <h2>Коды состояния</h2>
+        <ul>
+          <li><strong>1xx</strong> — информационные. Пример: 100.</li>
+          <li><strong>2xx</strong> — успешные. Пример: 200.</li>
+          <li><strong>3xx</strong> — перенаправления. Пример: 301.</li>
+          <li><strong>4xx</strong> — ошибки клиента. Примеры: 404, 401.</li>
+          <li><strong>5xx</strong> — ошибки сервера. Пример: 500.</li>
+        </ul>
+        <h2>Заголовки</h2>
+        <ul>
+          <li><code>Host</code></li>
+          <li><code>User-Agent</code></li>
+          <li><code>Accept</code></li>
+          <li><code>Authorization</code></li>
+          <li><code>Content-Type</code></li>
+          <li><code>Cache-Control</code></li>
+          <li><code>Set-Cookie</code></li>
+        </ul>
+      </article>
+      <nav class="neighbors" aria-label="Соседние заметки">
+        <p><a href="servery.html"><svg class="chevron prev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg>Серверы и облако</a></p>
+        <p><a href="vhod.html">Вход и токен<svg class="chevron next" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></p>
+      </nav>
+    </main>
+    <script src="../../read.js"></script>
+  </body>
+</html>

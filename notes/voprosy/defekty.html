@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Вопросы по дефектам · Full stack QA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet" />
+    <script>
+      (function () {
+        var saved = localStorage.getItem("learnqa-theme");
+        var dark =
+          saved === "dark" ||
+          (!saved && matchMedia("(prefers-color-scheme: dark)").matches);
+        if (dark) document.documentElement.classList.add("dark");
+      })();
+    </script>
+    <link rel="stylesheet" href="../../read.css" />
+  </head>
+  <body>
+    <a class="skip" href="#content">К содержанию</a>
+    <header class="site-header">
+      <div class="bar">
+        <a class="brand" href="../../?home=1">Full stack QA</a>
+        <button type="button" class="theme-toggle" data-theme-toggle>Тёмная</button>
+      </div>
+    </header>
+    <main id="content" class="page">
+      <nav class="crumbs" aria-label="Где вы находитесь">
+        <a href="../../?home=1">Full stack QA</a>
+        <span class="slash" aria-hidden="true">/</span>
+        <a href="./">Собеседование</a>
+      </nav>
+      <article class="note">
+        <h1>Вопросы по дефектам</h1>
+        <p>Вопросы, которые задают на собеседовании по этой теме.</p>
+        <p class="q"><strong>Дефект воспроизводится только на твоём компьютере. Что будешь проверять?</strong></p>
+        <p>Сравнивают окружения:</p>
+        <ul>
+          <li>ОС и браузер.</li>
+          <li>Версию приложения.</li>
+          <li>Кэш и cookies.</li>
+          <li>Расширения.</li>
+          <li>Локальные настройки.</li>
+          <li>Сеть и прокси.</li>
+          <li>Тестовые данные.</li>
+          <li>Права пользователя.</li>
+        </ul>
+        <p>Пробуют чистый профиль и другое окружение.</p>
+        <p class="q"><strong>Дефект проявился один раз из двадцати. Как его оформить?</strong></p>
+        <p>В отчёте указывают частоту, точные условия, шаги, фактический результат, доказательства, логи и идентификаторы. Причину не утверждают, если она только предполагается.</p>
+        <p class="q"><strong>Пользователь сообщает: «После оплаты иногда исчезает заказ». Как расследовать?</strong></p>
+        <ol>
+          <li>Получить ID заказа и платежа.</li>
+          <li>Проверить статус платежа.</li>
+          <li>Проверить создание заказа.</li>
+          <li>Проверить сохранённые данные.</li>
+          <li>Проверить обработку платёжного события.</li>
+          <li>Проверить повторные запросы.</li>
+          <li>Сопоставить UI, API и хранилище.</li>
+        </ol>
+        <p>Главный риск: деньги списаны, а заказ не создан или недоступен.</p>
+        <p class="q"><strong>Разработчик закрыл дефект как Cannot Reproduce. Что делать?</strong></p>
+        <p>Сверяют окружение, сборку, данные и шаги. Добавляют видео, скриншоты, логи или сетевые запросы. Если нужно, воспроизводят проблему вместе с разработчиком.</p>
+        <p class="q"><strong>Исправление одного дефекта вызвало несколько новых. Как организовать проверку?</strong></p>
+        <ol>
+          <li>Проверить исходный дефект.</li>
+          <li>Зафиксировать новые проблемы.</li>
+          <li>Определить затронутые компоненты.</li>
+          <li>Проверить связанные сценарии.</li>
+          <li>Провести целевую регрессию.</li>
+        </ol>
+        <p class="q"><strong>Как отличить два самостоятельных дефекта от двух проявлений одной проблемы?</strong></p>
+        <p>Сравнивают предусловия, затронутые функции, фактические результаты, возможные причины и то, чинится ли одно без другого. Одинаковое сообщение об ошибке ещё не значит, что дефект один.</p>
+        <p class="q"><strong>После исправления дефект больше не воспроизводится. Достаточно ли этого для закрытия?</strong></p>
+        <p>Не всегда. Проверяют исходный сценарий, важные границы и связанные функции. Для нестабильного дефекта несколько успешных попыток не доказывают, что проблема ушла.</p>
+      </article>
+      <nav class="neighbors" aria-label="Соседние заметки">
+        <p><a href="dokumenty.html"><svg class="chevron prev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg>Вопросы по документам</a></p>
+        <p><a href="trebovaniya.html">Вопросы по требованиям<svg class="chevron next" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></p>
+      </nav>
+    </main>
+    <script src="../../read.js"></script>
+  </body>
+</html>

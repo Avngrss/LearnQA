@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Типичные баги · Full stack QA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet" />
+    <script>
+      (function () {
+        var saved = localStorage.getItem("learnqa-theme");
+        var dark =
+          saved === "dark" ||
+          (!saved && matchMedia("(prefers-color-scheme: dark)").matches);
+        if (dark) document.documentElement.classList.add("dark");
+      })();
+    </script>
+    <link rel="stylesheet" href="../../read.css" />
+  </head>
+  <body>
+    <a class="skip" href="#content">К содержанию</a>
+    <header class="site-header">
+      <div class="bar">
+        <a class="brand" href="../../?home=1">Full stack QA</a>
+        <button type="button" class="theme-toggle" data-theme-toggle>Тёмная</button>
+      </div>
+    </header>
+    <main id="content" class="page">
+      <nav class="crumbs" aria-label="Где вы находитесь">
+        <a href="../../?home=1">Full stack QA</a>
+        <span class="slash" aria-hidden="true">/</span>
+        <a href="./">Мобильное</a>
+      </nav>
+      <article class="note">
+        <h1>Типичные баги</h1>
+        <p>Это симптомы. Проверка из соседних заметок не прошла, если на экране видно одно из этого.</p>
+        <h2>Экран</h2>
+        <ul>
+          <li>Клавиатура закрывает поле, и страница к нему не прокручивается.</li>
+          <li>Вёрстка разъезжается на узком экране, в альбоме и под вырезом камеры.</li>
+          <li>В тёмной теме текст сливается с фоном: цвет зашит светлым.</li>
+        </ul>
+        <h2>Сеть</h2>
+        <ul>
+          <li>Обрыв связи показывает вечную загрузку. Сообщения об ошибке нет.</li>
+          <li>На медленной сети повторное нажатие отправляет форму или оплату дважды.</li>
+          <li>В офлайне старые данные выглядят как только что загруженные.</li>
+        </ul>
+        <h2>Жизненный цикл</h2>
+        <ul>
+          <li>После звонка или убийства процесса пропадает черновик.</li>
+          <li>Возврат в приложение открывает корень, а не экран, с которого ушли.</li>
+          <li>Плеер продолжает играть, когда приложение уже в фоне.</li>
+        </ul>
+        <h2>Разрешения и пуши</h2>
+        <ul>
+          <li>Отказ в камере или геолокации роняет экран или оставляет его пустым.</li>
+          <li>Пуш открывает не тот экран.</li>
+          <li>Одно событие приходит пачкой одинаковых уведомлений.</li>
+        </ul>
+        <h2>Обновление и оболочка</h2>
+        <ul>
+          <li>После обновления пропадают локальные данные: миграция их не перенесла.</li>
+          <li>На Samsung или Xiaomi энергосбережение убивает фон. На чистом Android тот же сценарий жив.</li>
+        </ul>
+      </article>
+      <nav class="neighbors" aria-label="Соседние заметки">
+        <p><a href="matrica.html"><svg class="chevron prev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg>Матрица устройств</a></p>
+        <p><a href="gajdy.html">Гайдлайны<svg class="chevron next" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></p>
+      </nav>
+    </main>
+    <script src="../../read.js"></script>
+  </body>
+</html>

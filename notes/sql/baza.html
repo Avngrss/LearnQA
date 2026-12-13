@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>База и СУБД · Full stack QA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet" />
+    <script>
+      (function () {
+        var saved = localStorage.getItem("learnqa-theme");
+        var dark =
+          saved === "dark" ||
+          (!saved && matchMedia("(prefers-color-scheme: dark)").matches);
+        if (dark) document.documentElement.classList.add("dark");
+      })();
+    </script>
+    <link rel="stylesheet" href="../../read.css" />
+  </head>
+  <body>
+    <a class="skip" href="#content">К содержанию</a>
+    <header class="site-header">
+      <div class="bar">
+        <a class="brand" href="../../?home=1">Full stack QA</a>
+        <button type="button" class="theme-toggle" data-theme-toggle>Тёмная</button>
+      </div>
+    </header>
+    <main id="content" class="page">
+      <nav class="crumbs" aria-label="Где вы находитесь">
+        <a href="../../?home=1">Full stack QA</a>
+        <span class="slash" aria-hidden="true">/</span>
+        <a href="./">SQL</a>
+      </nav>
+      <article class="note">
+        <h1>База и СУБД</h1>
+        <p><strong>База данных</strong> — упорядоченный набор структурированной информации или данных. Обычно их хранят в электронном виде.</p>
+        <p><strong>Система управления базами данных (СУБД)</strong> — комплекс программно-языковых средств, которым создают базы и управляют данными.</p>
+        <p><strong>Реляционная база данных</strong> — набор данных с заданными взаимосвязями. Табличный формат позволяет устанавливать связи между точками данных и получать информацию нужным способом.</p>
+        <p><strong>Нереляционная база данных</strong> не использует табличную схему строк и столбцов. Данные могут храниться как пары «ключ — значение», документы JSON или граф.</p>
+        <h2>Виды по модели</h2>
+        <ul>
+          <li>Объектно-ориентированные базы данных.</li>
+          <li>Документо-ориентированные базы данных.</li>
+          <li>Реляционные базы данных (RDBMS).</li>
+          <li>Облачные базы данных, например Amazon Web Services.</li>
+        </ul>
+      </article>
+      <nav class="neighbors" aria-label="Соседние заметки">
+        <p><a href="testirovanie.html"><svg class="chevron prev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg>Тестирование базы</a></p>
+        <p><a href="klyuchi.html">Ключи и термины<svg class="chevron next" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></p>
+      </nav>
+    </main>
+    <script src="../../read.js"></script>
+  </body>
+</html>

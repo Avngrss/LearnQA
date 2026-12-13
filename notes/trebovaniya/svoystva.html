@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Свойства хорошего требования · Full stack QA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet" />
+    <script>
+      (function () {
+        var saved = localStorage.getItem("learnqa-theme");
+        var dark =
+          saved === "dark" ||
+          (!saved && matchMedia("(prefers-color-scheme: dark)").matches);
+        if (dark) document.documentElement.classList.add("dark");
+      })();
+    </script>
+    <link rel="stylesheet" href="../../read.css" />
+  </head>
+  <body>
+    <a class="skip" href="#content">К содержанию</a>
+    <header class="site-header">
+      <div class="bar">
+        <a class="brand" href="../../?home=1">Full stack QA</a>
+        <button type="button" class="theme-toggle" data-theme-toggle>Тёмная</button>
+      </div>
+    </header>
+    <main id="content" class="page">
+      <nav class="crumbs" aria-label="Где вы находитесь">
+        <a href="../../?home=1">Full stack QA</a>
+        <span class="slash" aria-hidden="true">/</span>
+        <a href="./">Требования</a>
+      </nav>
+      <article class="note">
+        <h1>Свойства хорошего требования</h1>
+        <p>Одно требование проверяют по пяти свойствам. Набор требований — ещё по трём.</p>
+        <h2>Одно требование</h2>
+        <p><strong>Завершённость.</strong> Сказано, что система делает и как. Дыра часто в нефункциональной части: поведение есть, условий работы нет.</p>
+        <p><strong>Непротиворечивость.</strong> Пункт не спорит с другим пунктом, с таблицей, с текстом и с прототипом.</p>
+        <p><strong>Корректность.</strong> Нет опечатки, устаревшей формулировки и технически невыполнимого пункта.</p>
+        <p><strong>Недвусмысленность.</strong> Формулировку нельзя прочитать двумя способами. Если можно, её прочитают двумя способами.</p>
+        <p><strong>Проверяемость.</strong> Для требования можно придумать тест. Если тест не придумывается, требование проверить нельзя.</p>
+        <h2>Набор требований</h2>
+        <p><strong>Модифицируемость.</strong> После правки видно, какие другие пункты она задела. Иначе новое противоречие остаётся в тексте.</p>
+        <p><strong>Прослеживаемость.</strong> Есть номера, оглавление и перекрёстные ссылки. Без них набор превращается в кучу абзацев.</p>
+        <p><strong>Ранжирование.</strong> Пункты разложены по важности, стабильности и срочности.</p>
+      </article>
+      <nav class="neighbors" aria-label="Соседние заметки">
+        <p><a href="dokumenty.html"><svg class="chevron prev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg>Какую документацию проверяют</a></p>
+        <p><a href="rabota.html">Как с ними работают<svg class="chevron next" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></p>
+      </nav>
+    </main>
+    <script src="../../read.js"></script>
+  </body>
+</html>

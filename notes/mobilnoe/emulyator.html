@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Эмулятор и устройство · Full stack QA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet" />
+    <script>
+      (function () {
+        var saved = localStorage.getItem("learnqa-theme");
+        var dark =
+          saved === "dark" ||
+          (!saved && matchMedia("(prefers-color-scheme: dark)").matches);
+        if (dark) document.documentElement.classList.add("dark");
+      })();
+    </script>
+    <link rel="stylesheet" href="../../read.css" />
+  </head>
+  <body>
+    <a class="skip" href="#content">К содержанию</a>
+    <header class="site-header">
+      <div class="bar">
+        <a class="brand" href="../../?home=1">Full stack QA</a>
+        <button type="button" class="theme-toggle" data-theme-toggle>Тёмная</button>
+      </div>
+    </header>
+    <main id="content" class="page">
+      <nav class="crumbs" aria-label="Где вы находитесь">
+        <a href="../../?home=1">Full stack QA</a>
+        <span class="slash" aria-hidden="true">/</span>
+        <a href="./">Мобильное</a>
+      </nav>
+      <article class="note">
+        <h1>Эмулятор и устройство</h1>
+        <p>Эмулятор и живой телефон закрывают разные дыры. Черновик гоняют на эмуляторе. Релизный прогон идёт на телефонах.</p>
+        <p>На Android это эмулятор: он изображает и систему, и железо. На iOS это симулятор: он выполняет приложение на вашем компьютере и рисует экран телефона. Симулятор не воспроизводит чип, батарею и сенсоры.</p>
+        <h2>Что берёт эмулятор</h2>
+        <ul>
+          <li>Вёрстку и навигацию.</li>
+          <li>Несколько версий ОС на одной машине, в том числе бета-версию.</li>
+          <li>Разные размеры экрана и поворот.</li>
+          <li>Быстрый смоук после сборки.</li>
+          <li>Снимки экрана и смену локали.</li>
+        </ul>
+        <h2>Что берёт телефон</h2>
+        <ul>
+          <li>Батарею, нагрев и работу в фоне.</li>
+          <li>Камеру, GPS, отпечаток, лицо, гироскоп.</li>
+          <li>Жесты так, как их чувствует палец, а не мышь.</li>
+          <li>Push-уведомления через настоящие сервисы.</li>
+          <li>Сеть оператора, Wi‑Fi, обрыв и смену сети на ходу.</li>
+          <li>Оболочку производителя: Samsung, Xiaomi и остальные рисуют систему поверх Android.</li>
+          <li>Звонок, будильник и другие приложения, которые прерывают ваше.</li>
+        </ul>
+        <h2>Как делить прогон</h2>
+        <ul>
+          <li>Новый экран, текст, смена версии ОС в разработке — эмулятор.</li>
+          <li>Кандидат в релиз, оплата, камера, пуши, жесты, производительность — телефон.</li>
+          <li>Баг, который есть только на одном аппарате, повторяют на этом аппарате. На эмуляторе его может не быть.</li>
+        </ul>
+      </article>
+      <nav class="neighbors" aria-label="Соседние заметки">
+        <p><a href="osobennosti.html"><svg class="chevron prev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg>Особенности проверок</a></p>
+        <p><a href="cikl.html">Жизненный цикл<svg class="chevron next" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></p>
+      </nav>
+    </main>
+    <script src="../../read.js"></script>
+  </body>
+</html>

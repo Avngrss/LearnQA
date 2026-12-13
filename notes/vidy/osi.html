@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Запуск, доступ и форма · Full stack QA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet" />
+    <script>
+      (function () {
+        var saved = localStorage.getItem("learnqa-theme");
+        var dark =
+          saved === "dark" ||
+          (!saved && matchMedia("(prefers-color-scheme: dark)").matches);
+        if (dark) document.documentElement.classList.add("dark");
+      })();
+    </script>
+    <link rel="stylesheet" href="../../read.css" />
+  </head>
+  <body>
+    <a class="skip" href="#content">К содержанию</a>
+    <header class="site-header">
+      <div class="bar">
+        <a class="brand" href="../../?home=1">Full stack QA</a>
+        <button type="button" class="theme-toggle" data-theme-toggle>Тёмная</button>
+      </div>
+    </header>
+    <main id="content" class="page">
+      <nav class="crumbs" aria-label="Где вы находитесь">
+        <a href="../../?home=1">Full stack QA</a>
+        <span class="slash" aria-hidden="true">/</span>
+        <a href="./">Виды тестирования</a>
+      </nav>
+      <article class="note">
+        <h1>Запуск, доступ и форма</h1>
+        <h2>Позитивное и негативное</h2>
+        <p>Позитивная проверка идёт по корректным действиям пользователя. Негативная — по ошибкам: неверный ввод, действие не вовремя, данные не того типа.</p>
+        <h2>Запуск кода</h2>
+        <p>Статическая проверка смотрит требования, проект и код, не запуская программу. Динамическая запускает код и смотрит поведение.</p>
+        <h2>Доступ к коду</h2>
+        <p><strong>Белый ящик</strong> — видна внутренняя структура и код. <strong>Чёрный ящик</strong> — код не используют, смотрят систему снаружи. <strong>Серый ящик</strong> — снаружи, но с частью знания о внутреннем устройстве.</p>
+        <h2>Насколько расписано</h2>
+        <p>По тест-кейсам идут готовым сценарием. По чек-листу — коротким списком проверок. Исследовательское и хаотическое тестирование идёт без формального сценария, от опыта: смотрят продукт и решают следующий шаг по тому, что уже увидели.</p>
+      </article>
+      <nav class="neighbors" aria-label="Соседние заметки">
+        <p><a href="izmeneniya.html"><svg class="chevron prev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg>Изменения и приоритет</a></p>
+      </nav>
+    </main>
+    <script src="../../read.js"></script>
+  </body>
+</html>

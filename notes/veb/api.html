@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>API · Full stack QA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet" />
+    <script>
+      (function () {
+        var saved = localStorage.getItem("learnqa-theme");
+        var dark =
+          saved === "dark" ||
+          (!saved && matchMedia("(prefers-color-scheme: dark)").matches);
+        if (dark) document.documentElement.classList.add("dark");
+      })();
+    </script>
+    <link rel="stylesheet" href="../../read.css" />
+  </head>
+  <body>
+    <a class="skip" href="#content">К содержанию</a>
+    <header class="site-header">
+      <div class="bar">
+        <a class="brand" href="../../?home=1">Full stack QA</a>
+        <button type="button" class="theme-toggle" data-theme-toggle>Тёмная</button>
+      </div>
+    </header>
+    <main id="content" class="page">
+      <nav class="crumbs" aria-label="Где вы находитесь">
+        <a href="../../?home=1">Full stack QA</a>
+        <span class="slash" aria-hidden="true">/</span>
+        <a href="./">Веб</a>
+      </nav>
+      <article class="note">
+        <h1>API</h1>
+        <p><strong>API (Application Programming Interface)</strong> — набор правил и методов, с помощью которых одна программа взаимодействует с другой.</p>
+        <h2>Как идёт вызов</h2>
+        <ul>
+          <li>Клиент (браузер, мобильное приложение, другой сервер) отправляет запрос к API.</li>
+          <li>Сервер получает запрос и обрабатывает его.</li>
+          <li>Сервер формирует ответ, обычно JSON или XML.</li>
+          <li>Ответ уходит обратно клиенту.</li>
+        </ul>
+        <h2>Из чего состоит вызов</h2>
+        <ul>
+          <li><strong>Endpoint</strong> — URL ресурса. Пример: <code>/api/users</code>.</li>
+          <li><strong>Метод HTTP</strong> — GET, POST, PUT, DELETE и другие. Метод задаёт тип операции.</li>
+          <li><strong>Заголовки</strong> — метаданные: авторизация, тип данных и остальное.</li>
+          <li><strong>Параметры</strong> — данные запроса: query, path и body.</li>
+          <li><strong>Тело</strong> — данные запроса или ответа, например JSON или XML.</li>
+        </ul>
+        <h2>Виды</h2>
+        <ul>
+          <li><strong>REST API</strong> — архитектурный стиль, работает через HTTP, возвращает JSON или XML.</li>
+          <li><strong>SOAP API</strong> — XML и строгие стандарты, часто в корпоративных приложениях.</li>
+          <li><strong>GraphQL</strong> — язык запросов: клиент получает только те поля, которые назвал.</li>
+          <li><strong>WebSocket API</strong> — двусторонняя связь, чаты и онлайн-игры.</li>
+          <li><strong>gRPC API</strong> — высокопроизводительный RPC-протокол, данные в Protobuf.</li>
+        </ul>
+        <h2>REST</h2>
+        <p><strong>REST (Representational State Transfer)</strong> — архитектурный стиль для API. Он опирается на стандартные методы HTTP.</p>
+        <p>Плюсы:</p>
+        <ul>
+          <li>Простота.</li>
+          <li>Гибкость и универсальность.</li>
+          <li>Совместимость с браузерами.</li>
+          <li>Меньшая нагрузка на сервер.</li>
+        </ul>
+        <p>Минусы:</p>
+        <ul>
+          <li>Ограниченная стандартная спецификация.</li>
+          <li>Нет встроенных механизмов безопасности.</li>
+        </ul>
+        <h2>Принципы REST</h2>
+        <ul>
+          <li>
+            <strong>Отсутствие состояния (Stateless).</strong> Каждый HTTP-запрос содержит всю информацию, которая нужна для обработки.
+          </li>
+          <li>
+            <strong>Единообразие интерфейса (Uniform Interface).</strong> Интерфейс один и тот же, чтобы части говорили одинаково.
+            <ul>
+              <li>Идентификация ресурсов: всё имеет уникальный URI, например <code>/users/123</code>.</li>
+              <li>Представления: клиент и сервер обмениваются JSON, XML и другими форматами.</li>
+              <li>Самодостаточные сообщения: в запросе достаточно данных, чтобы его обработать.</li>
+              <li>Гипермедиа (HATEOAS): ответ может содержать ссылки на связанные ресурсы, например <code>next_page</code>.</li>
+            </ul>
+          </li>
+          <li>
+            <strong>Клиент и сервер разделены.</strong> Клиент — интерфейс, сервер — обработка и хранение. Они развиваются независимо.
+          </li>
+          <li>
+            <strong>Кешируемость.</strong> Ответы можно кэшировать.
+            <ul>
+              <li>Ответ указывает, можно ли его кэшировать.</li>
+              <li>Кэш держат клиент и промежуточные серверы: CDN и прокси. Нагрузка на исходный сервер падает.</li>
+            </ul>
+          </li>
+          <li>
+            <strong>Слоистая система.</strong> В цепочке несколько уровней: балансировщики, серверы приложений, базы.
+            <ul>
+              <li>Слой говорит только с соседним слоем и не знает, что находится за ним.</li>
+            </ul>
+          </li>
+        </ul>
+        <h2>Авторизация в API</h2>
+        <ul>
+          <li><strong>API Key</strong> — простой ключ в заголовке или в параметре.</li>
+          <li><strong>Basic Auth</strong> — логин и пароль в заголовке <code>Authorization</code>.</li>
+          <li><strong>Bearer Token</strong> — токен в заголовке: <code>Authorization: Bearer token</code>.</li>
+          <li><strong>OAuth 2.0</strong> — стандарт авторизации, часто в соцсетях.</li>
+          <li><strong>JWT (JSON Web Token)</strong> — самостоятельный токен, внутри уже лежит полезная нагрузка.</li>
+        </ul>
+        <h2>SOAP</h2>
+        <p><strong>SOAP</strong> передаёт данные в XML и может ехать поверх разных протоколов: HTTP, SMTP, TCP и других.</p>
+        <p>Плюсы:</p>
+        <ul>
+          <li>Строгая спецификация и стандарты.</li>
+          <li>Встроенные механизмы безопасности.</li>
+        </ul>
+        <p>Минусы:</p>
+        <ul>
+          <li>Сложность и объём сообщений.</li>
+          <li>Требовательность к ресурсам.</li>
+          <li>Меньшая гибкость.</li>
+          <li>Не всегда совместим с браузерами.</li>
+        </ul>
+        <p>Как проходит вызов:</p>
+        <ul>
+          <li>Клиент отправляет SOAP-запрос на сервер.</li>
+          <li>Сервер получает запрос, разбирает XML и выполняет операцию.</li>
+          <li>Сервер возвращает ответ XML-документом.</li>
+          <li>Клиент получает результат и обрабатывает его.</li>
+        </ul>
+        <h2>WSDL</h2>
+        <p><strong>WSDL (Web Services Description Language)</strong> — XML-документ, который описывает SOAP-сервис:</p>
+        <ul>
+          <li>какие операции доступны;</li>
+          <li>какие параметры они принимают;</li>
+          <li>какие данные возвращаются;</li>
+          <li>по какому URL сервис вызывается.</li>
+        </ul>
+        <h2>Веб-сервис</h2>
+        <p><strong>Веб-сервис</strong> — программа для взаимодействия приложений через интернет, со стандартными протоколами и форматами данных.</p>
+        <ul>
+          <li>Работает через сеть и доступен по HTTP или HTTPS.</li>
+          <li>Обмен данными стандартизирован: XML, JSON, SOAP, REST и другие форматы.</li>
+          <li>Не зависит от платформы и языка: клиент и сервер могут быть на Java, Python, C# и других языках.</li>
+          <li>Модульный: может быть частью более крупной системы, например микросервиса.</li>
+        </ul>
+        <p>Типы веб-сервисов:</p>
+        <ul>
+          <li><strong>SOAP (Simple Object Access Protocol)</strong> — XML для сообщений, жёсткие стандарты, сервис описан в WSDL.</li>
+          <li><strong>REST (Representational State Transfer)</strong> — HTTP-методы GET, POST, PUT, DELETE. Данные чаще в JSON, реже в XML.</li>
+          <li><strong>GraphQL</strong> — клиент запрашивает только нужные данные. Это альтернатива REST.</li>
+        </ul>
+        <p>Все веб-сервисы — это API. Не все API — веб-сервисы.</p>
+        <h2>JSON</h2>
+        <p><strong>JSON</strong> — текстовый формат обмена данными, основанный на записи объектов JavaScript.</p>
+      </article>
+      <nav class="neighbors" aria-label="Соседние заметки">
+        <p><a href="kesh.html"><svg class="chevron prev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg>Кэш и cookie</a></p>
+        <p><a href="set.html">Сеть<svg class="chevron next" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></p>
+      </nav>
+    </main>
+    <script src="../../read.js"></script>
+  </body>
+</html>

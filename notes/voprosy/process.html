@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Вопросы по процессу · Full stack QA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet" />
+    <script>
+      (function () {
+        var saved = localStorage.getItem("learnqa-theme");
+        var dark =
+          saved === "dark" ||
+          (!saved && matchMedia("(prefers-color-scheme: dark)").matches);
+        if (dark) document.documentElement.classList.add("dark");
+      })();
+    </script>
+    <link rel="stylesheet" href="../../read.css" />
+  </head>
+  <body>
+    <a class="skip" href="#content">К содержанию</a>
+    <header class="site-header">
+      <div class="bar">
+        <a class="brand" href="../../?home=1">Full stack QA</a>
+        <button type="button" class="theme-toggle" data-theme-toggle>Тёмная</button>
+      </div>
+    </header>
+    <main id="content" class="page">
+      <nav class="crumbs" aria-label="Где вы находитесь">
+        <a href="../../?home=1">Full stack QA</a>
+        <span class="slash" aria-hidden="true">/</span>
+        <a href="./">Собеседование</a>
+      </nav>
+      <article class="note">
+        <h1>Вопросы по процессу</h1>
+        <p>Вопросы, которые задают на собеседовании по этой теме.</p>
+        <p class="q"><strong>Какие методологии разработки программного обеспечения?</strong></p>
+        <ul>
+          <li><strong>Каскад.</strong> Этапы идут по очереди: требования, дизайн, код, тест, выпуск. К предыдущему этапу не возвращаются. Удобно, когда требования стабильны.</li>
+          <li><strong>V-модель.</strong> Каждому этапу разработки соответствует свой уровень проверки: требования — приёмка, архитектура — система, модули — модульные тесты.</li>
+          <li><strong>Итерационная.</strong> Продукт наращивают кусками. В каждой итерации есть свой цикл разработки и проверки.</li>
+          <li><strong>Спиральная.</strong> Итерации крутятся вокруг риска: оценили риск, сделали прототип, проверили, пошли на следующий виток.</li>
+          <li><strong>Agile.</strong> Короткие циклы, работающий инкремент в конце каждого, требования уточняют по ходу. Scrum и Kanban — способы эту работу организовать.</li>
+        </ul>
+        <p class="q"><strong>Что относится к этапам тестирования?</strong></p>
+        <p>Жизненный цикл тестирования (STLC) идёт рядом с разработкой, а не после неё.</p>
+        <ul>
+          <li>Анализ требований.</li>
+          <li>Планирование.</li>
+          <li>Разработка тест-кейсов.</li>
+          <li>Настройка окружения.</li>
+          <li>Выполнение.</li>
+          <li>Регистрация и анализ дефектов.</li>
+          <li>Закрытие: отчёт, что осталось незакрытым, что забрать в следующий цикл.</li>
+        </ul>
+      </article>
+      <nav class="neighbors" aria-label="Соседние заметки">
+        <p><a href="osnovy.html"><svg class="chevron prev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg>Вопросы по основам</a></p>
+        <p><a href="dokumenty.html">Вопросы по документам<svg class="chevron next" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></p>
+      </nav>
+    </main>
+    <script src="../../read.js"></script>
+  </body>
+</html>

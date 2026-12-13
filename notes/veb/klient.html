@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Клиент и сервер · Full stack QA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet" />
+    <script>
+      (function () {
+        var saved = localStorage.getItem("learnqa-theme");
+        var dark =
+          saved === "dark" ||
+          (!saved && matchMedia("(prefers-color-scheme: dark)").matches);
+        if (dark) document.documentElement.classList.add("dark");
+      })();
+    </script>
+    <link rel="stylesheet" href="../../read.css" />
+  </head>
+  <body>
+    <a class="skip" href="#content">К содержанию</a>
+    <header class="site-header">
+      <div class="bar">
+        <a class="brand" href="../../?home=1">Full stack QA</a>
+        <button type="button" class="theme-toggle" data-theme-toggle>Тёмная</button>
+      </div>
+    </header>
+    <main id="content" class="page">
+      <nav class="crumbs" aria-label="Где вы находитесь">
+        <a href="../../?home=1">Full stack QA</a>
+        <span class="slash" aria-hidden="true">/</span>
+        <a href="./">Веб</a>
+      </nav>
+      <article class="note">
+        <h1>Клиент и сервер</h1>
+        <p>Клиент-серверная архитектура — модель распределённой системы. Клиенты отправляют запросы серверам, чтобы получить информацию или выполнить задачу. Сервер запрос принимает, обрабатывает и возвращает результат.</p>
+        <p>Между клиентом и сервером всегда сетевой протокол. На прикладном уровне чаще HTTP и HTTPS, а также gRPC и WebSocket. На транспортном — TCP или UDP, включая QUIC.</p>
+        <figure>
+          <img src="../../img/Pasted-Graphic.png" alt="Браузеры шлют request на сервер приложения и получают response; сервер ходит в базу запросом" />
+          <figcaption>Клиент рисует страницу. Сервер приложения держит логику. База хранит данные.</figcaption>
+        </figure>
+        <h2>Сколько слоёв</h2>
+        <p><strong>Одноуровневая архитектура.</strong> Интерфейс, бизнес-логика и данные лежат в одном месте. Пример — простой редактор текста на компьютере: клиента и сервера по сети нет, они физически не разделены.</p>
+        <p><strong>Двухуровневая архитектура.</strong> Клиент и сервер разделены. На клиенте интерфейс и часть логики, на сервере данные.</p>
+        <ul>
+          <li>Толстый клиент выполняет бизнес-логику. Пример — программы на Delphi и Access.</li>
+          <li>Тонкий клиент только показывает данные. Пример — веб-браузер.</li>
+        </ul>
+        <p><strong>Трёхуровневая архитектура.</strong> К клиенту и серверу приложений добавляется сервер базы. Пример магазина: интерфейс на React, API на Express, данные в MySQL.</p>
+        <p><strong>Многоуровневая архитектура.</strong> К трём уровням добавляют ещё слои: микросервисы, кэш, балансировщики. Пример — Netflix, Amazon, Google: масштабируемые системы с микросервисами, балансировщиками, логированием и безопасностью.</p>
+        <h2>Толстый и тонкий клиент</h2>
+        <p><strong>Толстый клиент</strong> держит много логики у себя, нагрузка на сервер меньше. Пример — Excel на компьютере.</p>
+        <p><strong>Тонкий клиент</strong> держит минимум логики, остальное на сервере. Пример — Google Docs и онлайн-банкинг.</p>
+        <h2>Архитектура и технология</h2>
+        <p><strong>Архитектура</strong> — структура системы: как части устроены и как взаимодействуют. Это ответ на вопрос «как организована система».</p>
+        <ul>
+          <li>Структура компонентов: клиент, сервер, база, кэш.</li>
+          <li>Принципы взаимодействия: запросы, события, сообщения.</li>
+          <li>Масштабируемость и надёжность: монолит или микросервисы.</li>
+        </ul>
+        <p><strong>Технология</strong> — инструменты, которыми архитектуру реализуют. Это ответ на вопрос «чем реализована система».</p>
+        <ul>
+          <li>Языки: Python, JavaScript.</li>
+          <li>Фреймворки: React, Django, Spring.</li>
+          <li>Протоколы: HTTP/3, WebSocket.</li>
+          <li>Базы: PostgreSQL, Redis.</li>
+        </ul>
+        <p>Пример. Архитектура: браузер отправляет HTTP-запрос на сервер. Технология: протокол HTTP, сервер Nginx, данные в JSON.</p>
+      </article>
+      <nav class="neighbors" aria-label="Соседние заметки">
+        <p><a href="servery.html">Серверы и облако<svg class="chevron next" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></p>
+      </nav>
+    </main>
+    <script src="../../read.js"></script>
+  </body>
+</html>

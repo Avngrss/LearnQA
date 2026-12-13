@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Жизненный цикл бага · Full stack QA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet" />
+    <script>
+      (function () {
+        var saved = localStorage.getItem("learnqa-theme");
+        var dark =
+          saved === "dark" ||
+          (!saved && matchMedia("(prefers-color-scheme: dark)").matches);
+        if (dark) document.documentElement.classList.add("dark");
+      })();
+    </script>
+    <link rel="stylesheet" href="../../read.css" />
+  </head>
+  <body>
+    <a class="skip" href="#content">К содержанию</a>
+    <header class="site-header">
+      <div class="bar">
+        <a class="brand" href="../../?home=1">Full stack QA</a>
+        <button type="button" class="theme-toggle" data-theme-toggle>Тёмная</button>
+      </div>
+    </header>
+    <main id="content" class="page">
+      <nav class="crumbs" aria-label="Где вы находитесь">
+        <a href="../../?home=1">Full stack QA</a>
+        <span class="slash" aria-hidden="true">/</span>
+        <a href="./">Тестовые документы</a>
+      </nav>
+      <article class="note">
+        <h1>Жизненный цикл бага</h1>
+        <p>После регистрации баг не остаётся в одном статусе. Его назначают, чинят и проверяют заново. Закрывают, когда на повторном прогоне он больше не воспроизводится.</p>
+        <p>Прямая цепочка: новый → назначен → открыт → исправлен → ожидает повторной проверки → повторно тестируется → проверен → закрыт. С открытого бага уходят в сторону: его могут отклонить или отложить. Если на повторном тесте дефект жив, статус становится «повторно открыт», и баг возвращается в «открыт».</p>
+        <figure>
+          <img src="../../img/Жизненный-цикл-бага-1.webp" alt="Схема: новый, назначен, открыт, исправлен, повторное тестирование, проверен, закрыт; в сторону — отклонён, отложен и повторно открыт" />
+          <figcaption>Основной путь идёт вниз до «закрыт». Вбок — отклонение и откладывание. Влево — повторное открытие, если проверка не прошла.</figcaption>
+        </figure>
+        <h2>Что значит каждый статус</h2>
+        <ul>
+          <li><strong>Новый</strong> (New) — баг найден и записан.</li>
+          <li><strong>Назначен</strong> (Assigned) — отдан разработчику.</li>
+          <li><strong>Открыт</strong> — работу над ним ведут.</li>
+          <li><strong>Исправлен</strong> (Fixed) — правка сделана.</li>
+          <li><strong>Ожидает повторного</strong> — ждёт проверки тестировщиком.</li>
+          <li><strong>Повторно тестируется</strong> (Retest) — исправление проверяют.</li>
+          <li><strong>Проверен</strong> — на прогоне дефект не повторился.</li>
+          <li><strong>Закрыт</strong> (Closed) — баг закрыт.</li>
+          <li><strong>Повторно открыт</strong> (Reopened) — на проверке дефект снова есть.</li>
+          <li><strong>Отклонён</strong> (Rejected) — это не дефект, или чинить его не будут.</li>
+          <li><strong>Отложен</strong> (Deferred) — признали, но чинить позже.</li>
+        </ul>
+      </article>
+      <nav class="neighbors" aria-label="Соседние заметки">
+        <p><a href="bag.html"><svg class="chevron prev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg>Баг-репорт</a></p>
+        <p><a href="otchety.html">Отчёты и покрытие<svg class="chevron next" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></p>
+      </nav>
+    </main>
+    <script src="../../read.js"></script>
+  </body>
+</html>

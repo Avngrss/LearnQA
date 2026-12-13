@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Что проверяют · Full stack QA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet" />
+    <script>
+      (function () {
+        var saved = localStorage.getItem("learnqa-theme");
+        var dark =
+          saved === "dark" ||
+          (!saved && matchMedia("(prefers-color-scheme: dark)").matches);
+        if (dark) document.documentElement.classList.add("dark");
+      })();
+    </script>
+    <link rel="stylesheet" href="../../read.css" />
+  </head>
+  <body>
+    <a class="skip" href="#content">К содержанию</a>
+    <header class="site-header">
+      <div class="bar">
+        <a class="brand" href="../../?home=1">Full stack QA</a>
+        <button type="button" class="theme-toggle" data-theme-toggle>Тёмная</button>
+      </div>
+    </header>
+    <main id="content" class="page">
+      <nav class="crumbs" aria-label="Где вы находитесь">
+        <a href="../../?home=1">Full stack QA</a>
+        <span class="slash" aria-hidden="true">/</span>
+        <a href="./">Мобильное</a>
+      </nav>
+      <article class="note">
+        <h1>Что проверяют</h1>
+        <p><strong>Мобильное тестирование</strong> — проверка качества мобильных приложений на разных устройствах, операционных системах и версиях. Учитывают особенности платформ, взаимодействие с аппаратурой, производительность и безопасность.</p>
+        <ul>
+          <li>Интерфейс и юзабилити.</li>
+          <li>Производительность и энергопотребление.</li>
+          <li>Работа с сетью и офлайн-режим.</li>
+          <li>Безопасность и разрешения.</li>
+        </ul>
+        <h2>Как проверять</h2>
+        <ul>
+          <li>На разных устройствах и версиях ОС.</li>
+          <li>При плохом интернете.</li>
+          <li>На эмуляторах и на реальных устройствах.</li>
+          <li>Энергопотребление и работу в фоне.</li>
+        </ul>
+        <h2>Инструменты</h2>
+        <ul>
+          <li><strong>Appium</strong> — автоматизация мобильных тестов.</li>
+          <li><strong>Firebase Test Lab</strong> — облачное тестирование.</li>
+          <li><strong>Charles, Fiddler</strong> — анализ сетевого трафика.</li>
+        </ul>
+        <h2>Документация</h2>
+        <ul>
+          <li><a href="https://developer.android.com/guide">Android Developer Guide</a></li>
+          <li><a href="https://developer.apple.com/design/human-interface-guidelines/">Apple Human Interface Guidelines</a></li>
+          <li><a href="https://m3.material.io/">Material Design 3 (Google)</a></li>
+          <li><a href="https://developer.apple.com/documentation/">Apple Developer Docs</a></li>
+        </ul>
+      </article>
+      <nav class="neighbors" aria-label="Соседние заметки">
+        <p><a href="vidy.html">Виды приложений<svg class="chevron next" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></p>
+      </nav>
+    </main>
+    <script src="../../read.js"></script>
+  </body>
+</html>

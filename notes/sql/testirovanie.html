@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Тестирование базы · Full stack QA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet" />
+    <script>
+      (function () {
+        var saved = localStorage.getItem("learnqa-theme");
+        var dark =
+          saved === "dark" ||
+          (!saved && matchMedia("(prefers-color-scheme: dark)").matches);
+        if (dark) document.documentElement.classList.add("dark");
+      })();
+    </script>
+    <link rel="stylesheet" href="../../read.css" />
+  </head>
+  <body>
+    <a class="skip" href="#content">К содержанию</a>
+    <header class="site-header">
+      <div class="bar">
+        <a class="brand" href="../../?home=1">Full stack QA</a>
+        <button type="button" class="theme-toggle" data-theme-toggle>Тёмная</button>
+      </div>
+    </header>
+    <main id="content" class="page">
+      <nav class="crumbs" aria-label="Где вы находитесь">
+        <a href="../../?home=1">Full stack QA</a>
+        <span class="slash" aria-hidden="true">/</span>
+        <a href="./">SQL</a>
+      </nav>
+      <article class="note">
+        <h1>Тестирование базы</h1>
+        <p><strong>Тестирование баз данных</strong> — проверка корректности хранения, обработки и извлечения данных, а также работы SQL-запросов и целостности данных.</p>
+        <p>Что проверяют:</p>
+        <ul>
+          <li>Структуру и связи таблиц.</li>
+          <li>CRUD-операции: создание, чтение, обновление, удаление.</li>
+          <li>Ограничения: уникальность, внешние ключи.</li>
+          <li>Производительность запросов.</li>
+        </ul>
+        <h2>Пример запроса</h2>
+        <p>Список активных пользователей:</p>
+        <pre><code>SELECT name, email FROM users WHERE active = 1;</code></pre>
+        <p>Ожидаемый результат — строки пользователей, у которых <code>active</code> равен 1.</p>
+        <h2>На что смотреть</h2>
+        <ul>
+          <li>Граничные значения и NULL.</li>
+          <li>Индексы и производительность.</li>
+          <li>Целостность данных после операций.</li>
+          <li>Транзакции в тестах: группа операций проходит целиком или откатывается целиком.</li>
+        </ul>
+        <h2>Инструменты</h2>
+        <ul>
+          <li><strong>DataGrip, DBeaver</strong> — работа с базой.</li>
+          <li><strong>pgAdmin</strong> — администрирование PostgreSQL.</li>
+          <li><strong>SQLFiddle</strong> — онлайн-проверка SQL.</li>
+        </ul>
+        <h2>Документация</h2>
+        <ul>
+          <li><a href="https://www.postgresql.org/docs/">PostgreSQL Documentation</a></li>
+          <li><a href="https://dev.mysql.com/doc/">MySQL Documentation</a></li>
+          <li><a href="https://www.sqlite.org/docs.html">SQLite Docs</a></li>
+          <li><a href="https://sqlbolt.com/">SQLBolt</a> — интерактивные уроки.</li>
+          <li><a href="https://www.w3schools.com/sql/">W3Schools SQL Tutorial</a></li>
+        </ul>
+      </article>
+      <nav class="neighbors" aria-label="Соседние заметки">
+        <p><a href="baza.html">База и СУБД<svg class="chevron next" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></p>
+      </nav>
+    </main>
+    <script src="../../read.js"></script>
+  </body>
+</html>

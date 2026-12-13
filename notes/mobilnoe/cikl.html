@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Жизненный цикл · Full stack QA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet" />
+    <script>
+      (function () {
+        var saved = localStorage.getItem("learnqa-theme");
+        var dark =
+          saved === "dark" ||
+          (!saved && matchMedia("(prefers-color-scheme: dark)").matches);
+        if (dark) document.documentElement.classList.add("dark");
+      })();
+    </script>
+    <link rel="stylesheet" href="../../read.css" />
+  </head>
+  <body>
+    <a class="skip" href="#content">К содержанию</a>
+    <header class="site-header">
+      <div class="bar">
+        <a class="brand" href="../../?home=1">Full stack QA</a>
+        <button type="button" class="theme-toggle" data-theme-toggle>Тёмная</button>
+      </div>
+    </header>
+    <main id="content" class="page">
+      <nav class="crumbs" aria-label="Где вы находитесь">
+        <a href="../../?home=1">Full stack QA</a>
+        <span class="slash" aria-hidden="true">/</span>
+        <a href="./">Мобильное</a>
+      </nav>
+      <article class="note">
+        <h1>Жизненный цикл</h1>
+        <p>Приложение на телефоне то на экране, то в фоне, то его убивает система. После каждого такого шага сценарий должен продолжиться: экран тот же, данные на месте, повторной отправки нет.</p>
+        <h2>Запуск</h2>
+        <ul>
+          <li><strong>Холодный.</strong> Процесса в памяти нет. Система создаёт его с нуля: сплэш, загрузка, пустая оперативная память. Так открывается приложение после перезагрузки и после того, как его выкинули из списка недавних.</li>
+          <li><strong>Тёплый.</strong> Процесс ещё жив, а экран система уже уничтожила. Приложение поднимает экран заново и подтягивает сохранённое состояние.</li>
+          <li><strong>Горячий.</strong> И процесс, и экран в памяти. Приложение просто снова становится видимым. Это возврат из другого приложения, если систему не прижало по памяти.</li>
+        </ul>
+        <h2>Фон и смерть</h2>
+        <ul>
+          <li><strong>Фон.</strong> Приложения не видно. Код почти не работает, время в фоне ограничено. Музыка, геолокация и загрузка файла живут дольше, если приложению это явно разрешено.</li>
+          <li><strong>Система убила процесс.</strong> Мало памяти, пользователь смахнул карточку в недавних или нажал «остановить». Следующее открытие — холодный запуск. Всё, что лежало только в памяти, пропало.</li>
+        </ul>
+        <h2>Прерывание</h2>
+        <p>Звонок, будильник, шторка уведомлений и чужое приложение забирают экран. На Android в логе в этот момент видны <code>onPause</code> и <code>onStop</code>, при полном уничтожении — <code>onDestroy</code>. На iOS приложение проходит inactive и background, при нехватке памяти его снимают с выполнения.</p>
+        <p>Что смотреть после возврата:</p>
+        <ul>
+          <li>Открыт тот же экран, а не корень приложения.</li>
+          <li>Черновик формы на месте, если продукт обещает его хранить.</li>
+          <li>Кнопка «оплатить» или «отправить» не срабатывает второй раз.</li>
+          <li>Таймер, плеер и геолокация ведут себя как задумано: встали на паузу или продолжили.</li>
+          <li>Нет падения и нет вечной загрузки.</li>
+        </ul>
+      </article>
+      <nav class="neighbors" aria-label="Соседние заметки">
+        <p><a href="emulyator.html"><svg class="chevron prev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg>Эмулятор и устройство</a></p>
+        <p><a href="matrica.html">Матрица устройств<svg class="chevron next" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></p>
+      </nav>
+    </main>
+    <script src="../../read.js"></script>
+  </body>
+</html>

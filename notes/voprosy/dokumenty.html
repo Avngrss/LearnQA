@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Вопросы по документам · Full stack QA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet" />
+    <script>
+      (function () {
+        var saved = localStorage.getItem("learnqa-theme");
+        var dark =
+          saved === "dark" ||
+          (!saved && matchMedia("(prefers-color-scheme: dark)").matches);
+        if (dark) document.documentElement.classList.add("dark");
+      })();
+    </script>
+    <link rel="stylesheet" href="../../read.css" />
+  </head>
+  <body>
+    <a class="skip" href="#content">К содержанию</a>
+    <header class="site-header">
+      <div class="bar">
+        <a class="brand" href="../../?home=1">Full stack QA</a>
+        <button type="button" class="theme-toggle" data-theme-toggle>Тёмная</button>
+      </div>
+    </header>
+    <main id="content" class="page">
+      <nav class="crumbs" aria-label="Где вы находитесь">
+        <a href="../../?home=1">Full stack QA</a>
+        <span class="slash" aria-hidden="true">/</span>
+        <a href="./">Собеседование</a>
+      </nav>
+      <article class="note">
+        <h1>Вопросы по документам</h1>
+        <p>Вопросы, которые задают на собеседовании по этой теме.</p>
+        <p class="q"><strong>Что относится к высокоуровневой документации?</strong></p>
+        <p>Сверху вниз это политика тестирования, тестовая стратегия и мастер-план. Политика говорит, как компания относится к качеству. Стратегия — как тестируют продукт или линейку. План раскладывает стратегию на один проект: объём, люди, сроки.</p>
+        <p class="q"><strong>Что такое план тестирования и тестовая стратегия?</strong></p>
+        <p><strong>Стратегия</strong> задаёт общий подход: уровни и типы проверок, среду, инструменты, критерии входа и выхода, риски и метрики отчёта. <strong>План</strong> описывает один проект: цели, объекты и объём, методы, критерии начала и окончания, роли, расписание, риски. Состав таких документов описывает IEEE 829.</p>
+        <p class="q"><strong>Что такое чек-лист?</strong></p>
+        <p>Краткий список проверок. Подробных шагов нет: пункт называет, что смотреть.</p>
+        <p class="q"><strong>Что такое тест-кейс, какие у него атрибуты и зачем его составляют?</strong></p>
+        <p>Сценарий проверки одного поведения: условия, действия и ожидаемый результат. Кейсы составляют, чтобы прогон можно было повторить, передать другому человеку и связать с требованием.</p>
+        <p>Поля: ID, название, описание, модуль, предусловия, шаги, ожидаемый результат, фактический результат, приоритет, тип, статус (passed, failed, blocked, not run), связи с требованием и багами.</p>
+        <p class="q"><strong>Что такое набор тестов и по какому принципу его собирают?</strong></p>
+        <p>Набор (suite) — группа кейсов, которую запускают вместе. Собирают по задаче прогона, а не «все кейсы продукта»:</p>
+        <ul>
+          <li>дым — критичные функции сборки;</li>
+          <li>регрессия — то, что уже работало и могло сломаться от правки;</li>
+          <li>модуль или пользовательская история;</li>
+          <li>приоритет: сначала то, без чего выпуск нельзя закрыть.</li>
+        </ul>
+        <p class="q"><strong>Что такое баг, какие атрибуты у баг-репорта, какой жизненный цикл и чем severity отличается от priority?</strong></p>
+        <p><strong>Баг</strong> — неправильное или неожиданное поведение. <strong>Дефект</strong> — отклонение от требования. <strong>Ошибка</strong> — человеческий промах, из которого вырос дефект. <strong>Сбой</strong> — система не выполнила функцию.</p>
+        <p>В баг-репорте есть ID, заголовок, описание, шаги, фактический и ожидаемый результат, серьёзность, приоритет, вложения, среда, статус и связи с кейсами.</p>
+        <p><strong>Серьёзность</strong> — влияние на систему: Critical (система не работает), High (ключевая функция мертва), Medium (функция работает частично), Low (на основную работу не влияет). <strong>Приоритет</strong> — очередь починки: P1 сразу, P2 в ближайшей сборке, P3 в следующей версии, P4 можно отложить. Критичный дефект на редком экране может ждать, а опечатка на кнопке оплаты — нет.</p>
+        <p>Цепочка статусов: новый → назначен → открыт → исправлен → ожидает повторной проверки → повторно тестируется → проверен → закрыт. В сторону уходят отклонён и отложен. Если на повторном тесте дефект жив, его открывают снова.</p>
+        <p class="q"><strong>Что такое отчёт о тестировании, почему он важен, какая у него структура и кто им пользуется?</strong></p>
+        <p>Отчёт подводит итог прогона на этапе или перед выпуском. Им пользуются тест-лид, разработка, менеджер проекта и тот, кто решает, выпускать ли сборку. Без отчёта решение о выпуске опирается на память прогона, а не на объём, дефекты и критерии выхода.</p>
+        <p>Структура: цели и объём, метрики, список дефектов, критичные проблемы, покрытие, сверка с критериями выхода, вывод — можно выпускать или нет.</p>
+      </article>
+      <nav class="neighbors" aria-label="Соседние заметки">
+        <p><a href="process.html"><svg class="chevron prev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg>Вопросы по процессу</a></p>
+        <p><a href="defekty.html">Вопросы по дефектам<svg class="chevron next" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></p>
+      </nav>
+    </main>
+    <script src="../../read.js"></script>
+  </body>
+</html>

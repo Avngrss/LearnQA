@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Модели разработки · Full stack QA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet" />
+    <script>
+      (function () {
+        var saved = localStorage.getItem("learnqa-theme");
+        var dark =
+          saved === "dark" ||
+          (!saved && matchMedia("(prefers-color-scheme: dark)").matches);
+        if (dark) document.documentElement.classList.add("dark");
+      })();
+    </script>
+    <link rel="stylesheet" href="../../read.css" />
+  </head>
+  <body>
+    <a class="skip" href="#content">К содержанию</a>
+    <header class="site-header">
+      <div class="bar">
+        <a class="brand" href="../../?home=1">Full stack QA</a>
+        <button type="button" class="theme-toggle" data-theme-toggle>Тёмная</button>
+      </div>
+    </header>
+    <main id="content" class="page">
+      <nav class="crumbs" aria-label="Где вы находитесь">
+        <a href="../../?home=1">Full stack QA</a>
+        <span class="slash" aria-hidden="true">/</span>
+        <a href="./">STLC и SDLC</a>
+      </nav>
+      <article class="note">
+        <h1>Модели разработки</h1>
+        <p>Модель задаёт порядок этапов SDLC и место тестирования в этом порядке.</p>
+        <h2>Каскад</h2>
+        <p>В каскадной модели (Waterfall) этапы идут строго друг за другом: требования, анализ, дизайн, разработка, тестирование, внедрение, сопровождение. Вести такой порядок просто. Ошибку из требований видно поздно: тестирование стоит в конце очереди, а вернуться на предыдущий этап модель не предполагает.</p>
+        <figure>
+          <img src="../../img/waterfall.webp" alt="Каскад: планирование, анализ требований, проектирование, разработка, тестирование, интеграция, поддержка" />
+          <figcaption>Каскад: следующий этап начинается, когда закончен предыдущий.</figcaption>
+        </figure>
+        <h2>V-модель</h2>
+        <p>Тестирование планируют параллельно с разработкой. Каждому этапу слева соответствует свой уровень проверки справа. Качество контролируют на каждом шаге. По порядку работ модель такая же жёсткая, как каскад: следующий этап ждёт окончания предыдущего.</p>
+        <h2>Итерационная</h2>
+        <p>Разработка и тестирование идут циклами. С каждой итерацией продукт становится полнее, обратная связь приходит раньше. Изменениями при этом сложнее управлять: каждая петля может сдвинуть то, что уже считали готовым.</p>
+        <figure>
+          <img src="../../img/iterative.png" alt="Цикл итерации: требования, анализ и проектирование, реализация, развёртывание, тестирование" />
+          <figcaption>Итерация повторяет требования, реализацию, развёртывание и тестирование.</figcaption>
+        </figure>
+        <h2>Спиральная</h2>
+        <p>Спираль крутится вокруг риска. Каждый виток — планирование, анализ, разработка и тестирование. Риски видны до большой траты. Вести модель сложно и дорого.</p>
+        <h2>Agile</h2>
+        <p>Agile — короткие циклы, обычно Scrum или Kanban, и постоянная обратная связь. Тестирование встроено в цикл. Команде нужна зрелость: иначе изменения копятся быстрее, чем их успевают закрыть.</p>
+        <figure>
+          <img src="../../img/agile.jpg" alt="Цикл Agile: план, дизайн, разработка, тест, выкладка, обзор" />
+          <figcaption>Короткий цикл: план, дизайн, разработка, тест и выкладка, затем обзор.</figcaption>
+        </figure>
+      </article>
+      <nav class="neighbors" aria-label="Соседние заметки">
+        <p><a href="sdlc.html"><svg class="chevron prev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg>Жизненный цикл разработки</a></p>
+      </nav>
+    </main>
+    <script src="../../read.js"></script>
+  </body>
+</html>

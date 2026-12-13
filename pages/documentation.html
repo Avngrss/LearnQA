@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Тестирование требований и документации</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"
+    />
+    <style>
+      .fade-in {
+        opacity: 0;
+        animation: fadeIn 1s ease forwards;
+      }
+      .fade-in.delay-1 {
+        animation-delay: 0.2s;
+      }
+      .fade-in.delay-2 {
+        animation-delay: 0.4s;
+      }
+      .fade-in.delay-3 {
+        animation-delay: 0.6s;
+      }
+      .fade-in.delay-4 {
+        animation-delay: 0.8s;
+      }
+      .fade-in.delay-5 {
+        animation-delay: 1s;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .accent-block {
+        background: linear-gradient(90deg, #f3f6fa 70%, #e0e7ff 100%);
+        border-left: 6px solid #6c3fc5;
+        border-radius: 12px;
+        padding: 20px 24px;
+        margin-bottom: 24px;
+        box-shadow: 0 2px 16px rgba(108, 63, 197, 0.07);
+      }
+      .code-block {
+        background: #23272f;
+        color: #fff;
+        border-radius: 10px;
+        padding: 16px 18px;
+        font-family: "Fira Mono", "Consolas", monospace;
+        font-size: 1rem;
+        margin-bottom: 18px;
+        overflow-x: auto;
+      }
+      .icon-list li {
+        list-style: none;
+        margin-bottom: 10px;
+      }
+      .icon-list li i {
+        color: #6c3fc5;
+        margin-right: 8px;
+        font-size: 1.2em;
+      }
+      .big-img {
+        width: 100%;
+        max-width: 600px;
+        border-radius: 18px;
+        box-shadow: 0 6px 32px rgba(108, 63, 197, 0.13);
+        margin: 24px auto 32px auto;
+        display: block;
+      }
+      .accent-title {
+        color: #3a2e6c;
+        font-weight: 700;
+        margin-bottom: 18px;
+        font-size: 2rem;
+      }
+      @media (max-width: 700px) {
+        .accent-title {
+          font-size: 1.2rem;
+        }
+        .big-img {
+          max-width: 98vw;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="../index.html">LearnQA</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="../index.html">Главная</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="sobesedovanie.html"
+                >Мобильное тестирование</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="testingtypes.html">Виды тестирования</a>
+            </li>
+            <li class="nav-item">
+              <a
+                class="nav-link active"
+                aria-current="page"
+                href="documentation.html"
+                >Документация</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="testdisain.html">Тест-дизайн</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="web.html">Веб-тестирование</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="sql.html">SQL</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="automatedtesting.html">Автоматизация</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="testdocs.html">Тестовая документация</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="aqainterview.html"
+                >Playwright interview</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <div class="container">
+      <section class="section-block fade-in" style="background: #f3f6fa">
+        <div class="accent-title">
+          Что такое тестирование требований и документации?
+        </div>
+        <div class="accent-block mb-3">
+          <b>Тестирование требований</b> — это анализ и проверка полноты,
+          корректности и реализуемости требований к продукту. Качественная
+          документация — залог успешного тестирования и разработки.
+        </div>
+        <ul class="accent-list">
+          <li>Проверка полноты и непротиворечивости требований</li>
+          <li>Анализ реализуемости и тестируемости</li>
+          <li>Работа с различными видами документации</li>
+        </ul>
+      </section>
+      <section class="section-block fade-in" style="background: #fff">
+        <div class="accent-title">Советы по работе с документацией</div>
+        <ul class="accent-list">
+          <li>Задавайте уточняющие вопросы</li>
+          <li>Используйте чек-листы для проверки требований</li>
+          <li>Документируйте все изменения</li>
+        </ul>
+      </section>
+      <section class="section-block fade-in" style="background: #f3f6fa">
+        <div class="accent-title">
+          <i class="bi bi-link-45deg"></i> Полезные ресурсы
+        </div>
+        <ul class="icon-list">
+          <li>
+            <i class="bi bi-link-45deg"></i>
+            <a href="https://confluence.atlassian.com/" target="_blank"
+              >Atlassian Confluence Docs</a
+            >
+          </li>
+          <li>
+            <i class="bi bi-link-45deg"></i>
+            <a
+              href="https://iso25000.com/index.php/en/iso-25000-standards/iso-25010"
+              target="_blank"
+              >ISO/IEC 25010 Standard</a
+            >
+          </li>
+          <li>
+            <i class="bi bi-link-45deg"></i>
+            <a
+              href="https://www.incose.org/products-and-publications/se-handbook"
+              target="_blank"
+              >INCOSE SE Handbook (Requirements Engineering)</a
+            >
+          </li>
+        </ul>
+      </section>
+      <section class="section-block fade-in" style="background: #fff">
+        <div class="accent-title">Что такое требование?</div>
+        <div class="accent-block mb-3">
+          <b>Требование (requirement)</b> — это спецификация того, что должно
+          быть реализовано. В нем описывается поведение и атрибуты системы.
+        </div>
+      </section>
+      <section class="section-block fade-in" style="background: #f3f6fa">
+        <div class="accent-title">Какую документацию нужно тестировать?</div>
+        <div class="accent-block mb-2">
+          <b>Проектная документация:</b>
+        </div>
+        <ul class="accent-list">
+          <li>требования к программному продукту (product requirements)</li>
+          <li>функциональные спецификации (functional specifications)</li>
+          <li>архитектура и дизайн</li>
+          <li>план проекта и тестовый план</li>
+          <li>тест кейсы и сценарии</li>
+        </ul>
+        <div class="accent-block mb-2">
+          <b>Сопроводительная документация:</b>
+        </div>
+        <ul class="accent-list">
+          <li>интерактивная помощь (on-line help)</li>
+          <li>руководства по установке и использованию</li>
+        </ul>
+      </section>
+      <section class="section-block fade-in" style="background: #fff">
+        <div class="accent-title">Типы требований</div>
+        <div class="accent-block mb-2">
+          <b>Функциональные требования</b> — что система должна делать<br />
+          <b>Нефункциональные требования</b> — как система должна это делать
+          (надежность, эффективность, сопровождаемость, переносимость и др.)
+        </div>
+      </section>
+      <section class="section-block fade-in" style="background: #f3f6fa">
+        <div class="accent-title">Уровни требований</div>
+        <img
+          class="big-img"
+          src="../img/scale_1200.png"
+          alt="Уровни требований"
+        />
+      </section>
+      <section class="section-block fade-in" style="background: #fff">
+        <div class="accent-title">Пути выявления требований</div>
+        <ul class="accent-list">
+          <li>Интервью</li>
+          <li>Семинары</li>
+          <li>Наблюдение</li>
+          <li>Анкетирование</li>
+          <li>Прототипирование</li>
+          <li>Самостоятельное описание</li>
+        </ul>
+      </section>
+      <section class="section-block fade-in" style="background: #f3f6fa">
+        <div class="accent-title">Свойства хорошего требования</div>
+        <div class="accent-block mb-2">Каждое требование должно быть:</div>
+        <ul class="accent-list">
+          <li>Завершённым (complete)</li>
+          <li>Непротиворечивым (consistent)</li>
+          <li>Корректным (correct)</li>
+          <li>Недвусмысленным (unambiguous)</li>
+          <li>Проверяемым (verifiable)</li>
+        </ul>
+        <div class="accent-block mb-2">Наборы требований должны быть:</div>
+        <ul class="accent-list">
+          <li>Модифицируемыми (modifiable)</li>
+          <li>Прослеживаемыми (traceable)</li>
+          <li>Проранжированными по важности, стабильности и срочности</li>
+        </ul>
+        <div class="accent-block mb-2">
+          <b>Завершённость:</b> Проблемы незавершённости — отсутствие
+          нефункциональных требований, неясно КАК система должна работать.<br />
+          <b>Непротиворечивость:</b> Противоречия между требованиями, таблицами,
+          текстом, прототипом.<br />
+          <b>Корректность:</b> Ошибки из-за опечаток, устаревших требований,
+          технически невыполнимых требований.<br />
+          <b>Недвусмысленность:</b> Если требование можно понять по-разному, его
+          поймут по-разному.<br />
+          <b>Проверяемость:</b> Если не удаётся придумать тесты для требования —
+          оно непроверяемо.<br />
+          <b>Модифицируемость:</b> После обновления требований сложно отследить
+          все противоречия.<br />
+          <b>Прослеживаемость:</b> Нет нумерации, оглавления, перекрёстных
+          ссылок — хаос.
+        </div>
+      </section>
+      <section class="section-block fade-in" style="background: #fff">
+        <div class="accent-title">Техники тестирования требований</div>
+        <ul class="accent-list">
+          <li>Взаимный просмотр (peer review)</li>
+          <li>Вопросы</li>
+          <li>Тест кейсы</li>
+          <li>Рисунки, схемы и т.д.</li>
+        </ul>
+        <div class="accent-block mb-2">
+          <b>Взаимный просмотр:</b> Неформальный, технический, формальная
+          инспекция.<br />
+          <b>Вопросы:</b> Задавайте как можно больше вопросов, уточняйте
+          детали.<br />
+          <b>Тест кейсы:</b> Как будете тестировать требование? Какие тесты
+          покажут, что оно реализовано правильно?<br />
+          <b>Рисунки, схемы:</b> Визуализируйте требования для лучшего
+          понимания.
+        </div>
+      </section>
+      <section class="section-block fade-in" style="background: #f3f6fa">
+        <div class="accent-title">Форматы представления требований</div>
+        <ul class="accent-list">
+          <li>Общая концепция (Vision)</li>
+          <li>Варианты использования (Use cases)</li>
+          <li>Истории использования (User Stories)</li>
+          <li>Функциональные спецификации (Functional specs)</li>
+          <li>Технические изменения (Technical change)</li>
+          <li>Готовое приложение (legacy system, конкурентный продукт)</li>
+        </ul>
+      </section>
+      <section class="section-block fade-in" style="background: #fff">
+        <div class="accent-title">Проблемы спецификаций</div>
+        <ul class="accent-list">
+          <li>Противоречия между картинкой и текстом</li>
+          <li>Противоречия между новой и старой картинкой</li>
+          <li>Противоречия внутри одной картинки</li>
+          <li>Непонятная логика работы функций</li>
+          <li>
+            Длинные спецификации, сложно редактировать и отслеживать изменения
+          </li>
+          <li>Много страниц, трудно читать и работать с документом</li>
+        </ul>
+      </section>
+      <section class="section-block fade-in" style="background: #f3f6fa">
+        <div class="accent-title">
+          Что важно выяснить при работе с требованиями?
+        </div>
+        <ul class="accent-list">
+          <li>Где хранятся требования?</li>
+          <li>Какие источники требований у нас есть?</li>
+          <li>Кто помещает требования в официальное хранилище?</li>
+          <li>Как мы узнаем об изменениях в требованиях?</li>
+          <li>
+            Что более правильно — изначальные спецификации, письма, прототип?
+          </li>
+          <li>Кто утверждает окончательные требования?</li>
+          <li>Как найти новые/изменённые требования?</li>
+          <li>Как предложить изменения?</li>
+          <li>Кому задавать вопросы?</li>
+          <li>Кому и как сообщать о проблемах с требованиями?</li>
+          <li>Если не отвечают — кого спрашивать дальше?</li>
+        </ul>
+      </section>
+    </div>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+      crossorigin="anonymous"
+    ></script>
+  </body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Серверы и облако · Full stack QA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet" />
+    <script>
+      (function () {
+        var saved = localStorage.getItem("learnqa-theme");
+        var dark =
+          saved === "dark" ||
+          (!saved && matchMedia("(prefers-color-scheme: dark)").matches);
+        if (dark) document.documentElement.classList.add("dark");
+      })();
+    </script>
+    <link rel="stylesheet" href="../../read.css" />
+  </head>
+  <body>
+    <a class="skip" href="#content">К содержанию</a>
+    <header class="site-header">
+      <div class="bar">
+        <a class="brand" href="../../?home=1">Full stack QA</a>
+        <button type="button" class="theme-toggle" data-theme-toggle>Тёмная</button>
+      </div>
+    </header>
+    <main id="content" class="page">
+      <nav class="crumbs" aria-label="Где вы находитесь">
+        <a href="../../?home=1">Full stack QA</a>
+        <span class="slash" aria-hidden="true">/</span>
+        <a href="./">Веб</a>
+      </nav>
+      <article class="note">
+        <h1>Серверы и облако</h1>
+        <h2>Кто что делает</h2>
+        <ul>
+          <li><strong>Веб-сервер</strong> отдаёт веб-страницы по HTTP или HTTPS. Nginx, Apache.</li>
+          <li><strong>Сервер приложений</strong> выполняет бизнес-логику, обрабатывает запросы клиентов и работает с базами. Java Spring, Node.js.</li>
+          <li><strong>База данных</strong> хранит данные и управляет ими. MySQL, PostgreSQL.</li>
+          <li><strong>Файловый сервер</strong> даёт доступ к файлам по сети. FTP, SMB.</li>
+          <li><strong>Почтовый</strong> отправляет, принимает и хранит почту. Пример — Gmail.</li>
+          <li><strong>DNS</strong> превращает доменное имя в IP-адрес. Пример — Google DNS, 8.8.8.8.</li>
+          <li><strong>Прокси</strong> — посредник между клиентом и другими серверами.</li>
+          <li><strong>Игровой</strong> поддерживает сетевую многопользовательскую игру.</li>
+        </ul>
+        <h2>Как они разговаривают</h2>
+        <ul>
+          <li><strong>Request-Response</strong> — клиент отправляет запрос, сервер отвечает. Сайты и REST API.</li>
+          <li><strong>Persistent Connection</strong> — постоянное соединение. WebSocket, чаты.</li>
+          <li><strong>Server-Sent Events</strong> — односторонняя передача: сервер шлёт данные клиенту, клиент в ответ не пишет. Пример — статус заказа.</li>
+          <li><strong>Publish-Subscribe</strong> — подписка на события. Kafka, Firebase.</li>
+          <li><strong>Peer-to-Peer</strong> — клиенты общаются напрямую. Торренты, криптовалюты.</li>
+        </ul>
+        <h2>Облако</h2>
+        <p>Облачные серверы — виртуальные или физические машины облачных платформ: AWS, Google Cloud, Azure и другие. Приложение разворачивают без покупки своего железа. Арендуют процессор, память, хранилище и остальное у провайдера.</p>
+        <p><strong>IaaS (Infrastructure as a Service)</strong> — аренда инфраструктуры: серверы, диски, сеть, операционная система. Дальше всё на вас: выбираете ОС (Linux или Windows), ставите приложения, настраиваете безопасность. Примеры — AWS EC2 и Google Compute Engine.</p>
+        <p><strong>PaaS (Platform as a Service)</strong> — аренда платформы, среды выполнения. Инфраструктура спрятана. Загружаете код и настраиваете конфигурацию приложения.</p>
+        <p><strong>SaaS (Software as a Service)</strong> — готовая программа через интернет. Устанавливать ничего не нужно, вы просто работаете как пользователь. Примеры — Gmail и Google Drive.</p>
+        <p>За что берут облако:</p>
+        <ul>
+          <li>Масштабируемость.</li>
+          <li>Гибкость и скорость развёртывания.</li>
+          <li>Отказоустойчивость.</li>
+          <li>Доступность и надёжность.</li>
+          <li>Своё железо не нужно.</li>
+        </ul>
+        <h2>Монолит и микросервисы</h2>
+        <p><strong>Монолит</strong> — единое приложение. Интерфейс, бизнес-логика и база работают в одном процессе и выкладываются как одно целое.</p>
+        <ul>
+          <li>Плюс: проще разрабатывать и разворачивать.</li>
+          <li>Плюс: производительность.</li>
+          <li>Плюс: меньше инфраструктурных сложностей.</li>
+          <li>Минус: сложно масштабировать.</li>
+          <li>Минус: компоненты зависят друг от друга.</li>
+          <li>Минус: гибкость ограничена.</li>
+        </ul>
+        <p><strong>Микросервисы</strong> — приложение разбито на много небольших независимых сервисов. У каждого своя задача. Между собой они говорят через API: HTTP, gRPC, очередь сообщений.</p>
+        <ul>
+          <li>Плюс: масштабируемость.</li>
+          <li>Плюс: гибкость разработки.</li>
+          <li>Плюс: независимое внедрение.</li>
+          <li>Плюс: устойчивость.</li>
+          <li>Минус: сложнее управлять.</li>
+          <li>Минус: взаимодействие между сервисами.</li>
+        </ul>
+      </article>
+      <nav class="neighbors" aria-label="Соседние заметки">
+        <p><a href="klient.html"><svg class="chevron prev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg>Клиент и сервер</a></p>
+        <p><a href="http.html">HTTP<svg class="chevron next" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></p>
+      </nav>
+    </main>
+    <script src="../../read.js"></script>
+  </body>
+</html>

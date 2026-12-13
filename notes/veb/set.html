@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Сеть · Full stack QA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet" />
+    <script>
+      (function () {
+        var saved = localStorage.getItem("learnqa-theme");
+        var dark =
+          saved === "dark" ||
+          (!saved && matchMedia("(prefers-color-scheme: dark)").matches);
+        if (dark) document.documentElement.classList.add("dark");
+      })();
+    </script>
+    <link rel="stylesheet" href="../../read.css" />
+  </head>
+  <body>
+    <a class="skip" href="#content">К содержанию</a>
+    <header class="site-header">
+      <div class="bar">
+        <a class="brand" href="../../?home=1">Full stack QA</a>
+        <button type="button" class="theme-toggle" data-theme-toggle>Тёмная</button>
+      </div>
+    </header>
+    <main id="content" class="page">
+      <nav class="crumbs" aria-label="Где вы находитесь">
+        <a href="../../?home=1">Full stack QA</a>
+        <span class="slash" aria-hidden="true">/</span>
+        <a href="./">Веб</a>
+      </nav>
+      <article class="note">
+        <h1>Сеть</h1>
+        <p>Данные разбивают на пакеты. На каждом уровне к пакету добавляют заголовок: MAC, IP, TCP. Пакет идёт по сети через маршрутизаторы и коммутаторы. На приёме заголовки снимают.</p>
+        <ul>
+          <li><strong>MAC</strong> — уникальный адрес устройства, канальный уровень.</li>
+          <li><strong>IP</strong> — адрес в сети, сетевой уровень.</li>
+          <li><strong>Порт</strong> — номер сервиса, транспортный уровень.</li>
+        </ul>
+        <h2>OSI</h2>
+        <p><strong>OSI</strong> — семиуровневая модель взаимодействия сетевых устройств.</p>
+        <figure>
+          <img src="../../img/OSI.jpg" alt="Семь уровней OSI снизу вверх: физический, канальный, сетевой, транспортный, сеансовый, представительский, прикладной" />
+          <figcaption>Снизу кабель и кадр. Сверху то, что видит программа: HTTP, FTP, DNS.</figcaption>
+        </figure>
+        <ul>
+          <li><strong>Физический</strong> — передача через среду: кабели и беспроводные каналы.</li>
+          <li><strong>Канальный</strong> — передача между устройствами в локальной сети. MAC-адреса, кадры Ethernet.</li>
+          <li><strong>Сетевой</strong> — маршрутизация и адресация. IP-адреса.</li>
+          <li><strong>Транспортный</strong> — контроль передачи, надёжность. TCP и UDP, управление соединением.</li>
+          <li><strong>Сеансовый</strong> — управление сессиями связи.</li>
+          <li><strong>Представительный</strong> — преобразование, шифрование, сжатие.</li>
+          <li><strong>Прикладной</strong> — доступ приложений к сети. HTTP, FTP, DNS.</li>
+        </ul>
+        <h2>TCP/IP</h2>
+        <p><strong>TCP/IP</strong> описывает, как данные идут через сеть. На этой модели стоит интернет, она задаёт стандарты взаимодействия устройств. Уровней четыре.</p>
+        <ul>
+          <li><strong>Прикладной</strong> — приложения работают с сетью. Протоколы HTTP, HTTPS, FTP, SMTP, DNS, SSH.</li>
+          <li><strong>Транспортный</strong> — передача между хостами, контроль ошибок, потока и доставки. Протоколы TCP и UDP.</li>
+          <li><strong>Интернет</strong> — маршрутизация пакетов между сетями по IP. Протоколы IP, ICMP, ARP, IGMP.</li>
+          <li><strong>Канальный (доступ к сети)</strong> — передача внутри одной сети по MAC. Протоколы Ethernet, Wi-Fi, PPP, MAC.</li>
+        </ul>
+        <h2>TCP</h2>
+        <p><strong>TCP (Transmission Control Protocol)</strong> — надёжная доставка с установкой соединения.</p>
+        <ul>
+          <li>Гарантированная доставка: потерянный пакет отправляют заново.</li>
+          <li>Контроль перегрузок: скорость сама снижается, чтобы не перегрузить сеть.</li>
+          <li>Порядок пакетов: данные приходят в том порядке, в котором их отправили.</li>
+          <li>Высокие накладные расходы из-за подтверждений и контроля.</li>
+          <li>Задержки: для реального времени, видеозвонков и игр, протокол тяжёлый.</li>
+        </ul>
+        <h2>UDP</h2>
+        <p><strong>UDP (User Datagram Protocol)</strong> — быстрая передача без установки соединения и без гарантии доставки.</p>
+        <ul>
+          <li>Минимальные задержки: нет подтверждений и повторных отправок.</li>
+          <li>Низкие накладные расходы: в заголовках меньше служебных данных.</li>
+          <li>Нет гарантии доставки: потерянные пакеты не восстанавливают.</li>
+          <li>Нет контроля порядка: пакеты могут прийти в другой последовательности.</li>
+        </ul>
+        <figure>
+          <img src="../../img/Tablitsa.png" alt="Сравнение TCP и UDP: соединение, гарантия доставки, повтор, проверка ошибок и где их применяют" />
+          <figcaption>Слева соединение и повтор потери. Справа датаграмма без гарантии.</figcaption>
+        </figure>
+        <h2>QUIC</h2>
+        <p><strong>QUIC (Quick UDP Internet Connections)</strong> — протокол на основе UDP. У него выше скорость и защита: мультипоточность, приоритизация, сквозное шифрование. На QUIC стоит HTTP/3.</p>
+        <ul>
+          <li>Быстрое соединение: 0-RTT или 1-RTT вместо трёхшагового рукопожатия TCP.</li>
+          <li>Шифрование встроено: по умолчанию TLS 1.3.</li>
+          <li>Соединение переживает смену сети, например переход с Wi-Fi на мобильный интернет.</li>
+          <li>Мультиплексирование: несколько потоков данных в одном соединении, как в HTTP/2.</li>
+          <li>Не все сети его пропускают: часть межсетевых экранов QUIC блокирует.</li>
+        </ul>
+      </article>
+      <nav class="neighbors" aria-label="Соседние заметки">
+        <p><a href="api.html"><svg class="chevron prev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg>API</a></p>
+        <p><a href="nablyudenie.html">Трафик и логи<svg class="chevron next" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></p>
+      </nav>
+    </main>
+    <script src="../../read.js"></script>
+  </body>
+</html>

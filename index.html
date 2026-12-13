@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Full stack QA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet" />
+    <script>
+      (function () {
+        var saved = localStorage.getItem("learnqa-theme");
+        var dark =
+          saved === "dark" ||
+          (!saved && matchMedia("(prefers-color-scheme: dark)").matches);
+        if (dark) document.documentElement.classList.add("dark");
+      })();
+    </script>
+    <link rel="stylesheet" href="read.css" />
+  </head>
+  <body>
+    <a class="skip" href="#content">К содержанию</a>
+    <header class="site-header">
+      <div class="bar">
+        <a class="brand" href="./?home=1">Full stack QA</a>
+        <button type="button" class="theme-toggle" data-theme-toggle>Тёмная</button>
+      </div>
+    </header>
+    <main id="content" class="page">
+      <h1 class="sr-only">Full stack QA</h1>
+      <ul class="cards">
+      <li>
+        <a class="card" href="notes/osnovy/">
+          <span class="mark" aria-hidden="true">Ос</span>
+          <span class="card-text">
+            <span class="card-title">Основы</span>
+            <span class="card-summary">Что такое тестирование, зачем оно нужно, семь принципов, верификация и валидация.</span>
+          </span>
+          <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="notes/stlc/">
+          <span class="mark" aria-hidden="true">ЖЦ</span>
+          <span class="card-text">
+            <span class="card-title">STLC и SDLC</span>
+            <span class="card-summary">Этапы тестирования и модели жизненного цикла разработки.</span>
+          </span>
+          <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="notes/trebovaniya/">
+          <span class="mark" aria-hidden="true">Тр</span>
+          <span class="card-text">
+            <span class="card-title">Требования</span>
+            <span class="card-summary">Что считать требованием, какими они бывают и как их проверяют.</span>
+          </span>
+          <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="notes/dokumenty/">
+          <span class="mark" aria-hidden="true">Док</span>
+          <span class="card-text">
+            <span class="card-title">Тестовые документы</span>
+            <span class="card-summary">План, стратегия, чек-лист, тест-кейс, баг-репорт и отчёт.</span>
+          </span>
+          <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="notes/vidy/">
+          <span class="mark" aria-hidden="true">Вид</span>
+          <span class="card-text">
+            <span class="card-title">Виды тестирования</span>
+            <span class="card-summary">Уровни, цели, доступ к коду и деление по запуску программы.</span>
+          </span>
+          <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="notes/test-dizajn/">
+          <span class="mark" aria-hidden="true">ТД</span>
+          <span class="card-text">
+            <span class="card-title">Тест-дизайн</span>
+            <span class="card-summary">Классы эквивалентности, границы, попарное тестирование и таблицы решений.</span>
+          </span>
+          <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="notes/veb/">
+          <span class="mark" aria-hidden="true">Web</span>
+          <span class="card-text">
+            <span class="card-title">Веб</span>
+            <span class="card-summary">Клиент и сервер, HTTP, сессия, API и устройство веб-приложения.</span>
+          </span>
+          <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="notes/sql/">
+          <span class="mark" aria-hidden="true">SQL</span>
+          <span class="card-text">
+            <span class="card-title">SQL</span>
+            <span class="card-summary">Базы, ключи, нормализация и запросы, которые нужны тестировщику.</span>
+          </span>
+          <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="notes/mobilnoe/">
+          <span class="mark" aria-hidden="true">Моб</span>
+          <span class="card-text">
+            <span class="card-title">Мобильное</span>
+            <span class="card-summary">Что проверяют на телефоне, эмулятор и устройство, жизненный цикл, матрица и типичные баги.</span>
+          </span>
+          <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="notes/avtomatizaciya/">
+          <span class="mark" aria-hidden="true">Авт</span>
+          <span class="card-text">
+            <span class="card-title">Автоматизация</span>
+            <span class="card-summary">JavaScript, TypeScript и Playwright — на aqa-notes.</span>
+          </span>
+          <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="notes/voprosy/">
+          <span class="mark" aria-hidden="true">Соб</span>
+          <span class="card-text">
+            <span class="card-title">Собеседование</span>
+            <span class="card-summary">Вопросы, которые задают на собеседовании, разложенные по темам.</span>
+          </span>
+          <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </a>
+      </li>
+      </ul>
+    </main>
+    <script src="read.js"></script>
+  </body>
+</html>
