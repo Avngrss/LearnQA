@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Группы и множества · Full stack QA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet" />
+    <script>
+      (function () {
+        var saved = localStorage.getItem("learnqa-theme");
+        var dark =
+          saved === "dark" ||
+          (!saved && matchMedia("(prefers-color-scheme: dark)").matches);
+        if (dark) document.documentElement.classList.add("dark");
+      })();
+    </script>
+    <link rel="stylesheet" href="../../read.css" />
+  </head>
+  <body>
+    <a class="skip" href="#content">К содержанию</a>
+    <header class="site-header">
+      <div class="bar">
+        <a class="brand" href="../../">Full stack QA</a>
+        <button type="button" class="theme-toggle" data-theme-toggle>Тёмная</button>
+      </div>
+    </header>
+    <main id="content" class="page">
+      <nav class="crumbs" aria-label="Где вы находитесь">
+        <a href="../../">Full stack QA</a>
+        <span class="slash" aria-hidden="true">/</span>
+        <a href="./">SQL</a>
+      </nav>
+      <article class="note">
+        <h1>Группы и множества</h1>
+        <p>Один запрос может свернуть строки в итоги, вложить другой запрос внутрь условия или сложить два результата как множества.</p>
+        <figure>
+          <img src="../../img/SQL2.jpg" alt="Шпаргалка: GROUP BY и агрегаты, подзапросы, UNION, INTERSECT и EXCEPT" />
+          <figcaption>Слева свёртка по группе. В центре вложенный запрос. Справа операции над двумя наборами строк.</figcaption>
+        </figure>
+        <h2>Агрегаты</h2>
+        <ul>
+          <li><code>AVG(expr)</code> — среднее значение.</li>
+          <li><code>COUNT(expr)</code> — число непустых значений.</li>
+          <li><code>COUNT(*)</code> — число строк.</li>
+          <li><code>COUNT(DISTINCT expr)</code> — число разных значений.</li>
+          <li><code>MAX(expr)</code> — максимум.</li>
+          <li><code>MIN(expr)</code> — минимум.</li>
+          <li><code>SUM(expr)</code> — сумма.</li>
+        </ul>
+        <pre><code>SELECT COUNT(*) FROM city;
+
+SELECT COUNT(rating) FROM city;
+
+SELECT COUNT(DISTINCT country_id) FROM city;
+
+SELECT MIN(population), MAX(population) FROM country;</code></pre>
+        <h2>GROUP BY и HAVING</h2>
+        <p><code>GROUP BY</code> собирает строки с одинаковым значением колонки в одну группу. Агрегат считается внутри группы.</p>
+        <pre><code>SELECT country_id, SUM(population)
+FROM city
+GROUP BY country_id;</code></pre>
+        <p><code>WHERE</code> отбрасывает строки до группировки. <code>HAVING</code> отбрасывает уже готовые группы.</p>
+        <pre><code>SELECT country_id, AVG(rating)
+FROM city
+GROUP BY country_id
+HAVING AVG(rating) &gt; 3;</code></pre>
+        <h2>Подзапросы</h2>
+        <p>Подзапрос — запрос внутри другого запроса.</p>
+        <p><strong>Одно значение.</strong> Вложенный запрос возвращает одну ячейку. Её сравнивают через <code>=</code>, <code>&lt;</code>, <code>&gt;</code>.</p>
+        <pre><code>SELECT name
+FROM city
+WHERE rating = (
+  SELECT rating
+  FROM city
+  WHERE name = 'Paris'
+);</code></pre>
+        <p><strong>Несколько значений.</strong> Вложенный запрос возвращает столбец. Его ставят в <code>IN</code>, <code>EXISTS</code>, <code>ANY</code> или <code>ALL</code>.</p>
+        <ul>
+          <li><code>IN</code> — значение есть в списке подзапроса.</li>
+          <li><code>EXISTS</code> — подзапрос вернул хотя бы одну строку.</li>
+          <li><code>ANY</code> — сравнение истинно хотя бы для одного значения из подзапроса.</li>
+          <li><code>ALL</code> — сравнение истинно для каждого значения из подзапроса.</li>
+        </ul>
+        <pre><code>SELECT name
+FROM city
+WHERE country_id IN (
+  SELECT country_id
+  FROM country
+  WHERE population &gt; 20000000
+);</code></pre>
+        <p><strong>Коррелированный подзапрос</strong> ссылается на строку внешнего запроса. Сам по себе, без внешнего, он не выполняется.</p>
+        <pre><code>SELECT name
+FROM city AS main_city
+WHERE population &gt; (
+  SELECT AVG(population)
+  FROM city AS average_city
+  WHERE average_city.country_id = main_city.country_id
+);</code></pre>
+        <pre><code>SELECT name
+FROM country
+WHERE EXISTS (
+  SELECT *
+  FROM city
+  WHERE city.country_id = country.id
+);</code></pre>
+        <h2>Операции над множествами</h2>
+        <p>Два запроса складывают в один результат. Число колонок и их типы должны совпадать. Имена колонок могут различаться: в ответе остаются имена первого запроса.</p>
+        <ul>
+          <li><strong>UNION</strong> объединяет строки и удаляет дубликаты.</li>
+          <li><strong>UNION ALL</strong> объединяет строки и дубликаты оставляет.</li>
+          <li><strong>INTERSECT</strong> оставляет строки, которые есть в обоих результатах.</li>
+          <li><strong>EXCEPT</strong> (в некоторых СУБД — <code>MINUS</code>) оставляет строки первого результата, которых нет во втором.</li>
+        </ul>
+        <pre><code>SELECT name FROM cycling WHERE country = 'DE'
+UNION
+SELECT name FROM skating WHERE country = 'DE';
+
+SELECT name FROM cycling WHERE country = 'DE'
+UNION ALL
+SELECT name FROM skating WHERE country = 'DE';
+
+SELECT name FROM cycling WHERE country = 'DE'
+INTERSECT
+SELECT name FROM skating WHERE country = 'DE';
+
+SELECT name FROM cycling WHERE country = 'DE'
+EXCEPT
+SELECT name FROM skating WHERE country = 'DE';</code></pre>
+      </article>
+      <nav class="neighbors" aria-label="Соседние заметки">
+        <p><a href="join.html"><svg class="chevron prev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg>Соединения</a></p>
+      </nav>
+    </main>
+    <script src="../../read.js"></script>
+  </body>
+</html>

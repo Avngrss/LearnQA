@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Переходы состояний · Full stack QA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet" />
+    <script>
+      (function () {
+        var saved = localStorage.getItem("learnqa-theme");
+        var dark =
+          saved === "dark" ||
+          (!saved && matchMedia("(prefers-color-scheme: dark)").matches);
+        if (dark) document.documentElement.classList.add("dark");
+      })();
+    </script>
+    <link rel="stylesheet" href="../../read.css" />
+  </head>
+  <body>
+    <a class="skip" href="#content">К содержанию</a>
+    <header class="site-header">
+      <div class="bar">
+        <a class="brand" href="../../">Full stack QA</a>
+        <button type="button" class="theme-toggle" data-theme-toggle>Тёмная</button>
+      </div>
+    </header>
+    <main id="content" class="page">
+      <nav class="crumbs" aria-label="Где вы находитесь">
+        <a href="../../">Full stack QA</a>
+        <span class="slash" aria-hidden="true">/</span>
+        <a href="./">Тест-дизайн</a>
+      </nav>
+      <article class="note">
+        <h1>Переходы состояний</h1>
+        <p>Диаграмма состояний показывает, в каких состояниях бывает объект, какое событие его двигает и куда он попадает. Кейс — это один переход: из какого состояния, по какому действию, в какое состояние. Отдельно проверяют переход, которого на схеме нет.</p>
+        <figure>
+          <img src="../../img/2baa5fb9eb8c0cfa2dcba495154dca46.png" alt="Состояния рецепта: не существует, личная книга, модерация, общая база, редактирование, удалён" />
+          <figcaption>Стрелка подписана действием. Оранжевый блок — рецепта ещё нет.</figcaption>
+        </figure>
+        <p>Рецепта нет, пока его не опубликовали: тогда он попадает в личную книгу. Оттуда система сама отправляет его на модерацию. Одобрение кладёт рецепт в общую базу. Отказ возвращает его в личную книгу.</p>
+        <p>Правка из личной книги или из общей базы уводит рецепт в редактирование, а повторная публикация — снова на модерацию. Удалить можно и из личной книги, и из общей базы.</p>
+      </article>
+      <nav class="neighbors" aria-label="Соседние заметки">
+        <p><a href="tablica.html"><svg class="chevron prev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg>Таблица решений</a></p>
+      </nav>
+    </main>
+    <script src="../../read.js"></script>
+  </body>
+</html>

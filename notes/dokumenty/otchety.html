@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Отчёты и покрытие · Full stack QA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet" />
+    <script>
+      (function () {
+        var saved = localStorage.getItem("learnqa-theme");
+        var dark =
+          saved === "dark" ||
+          (!saved && matchMedia("(prefers-color-scheme: dark)").matches);
+        if (dark) document.documentElement.classList.add("dark");
+      })();
+    </script>
+    <link rel="stylesheet" href="../../read.css" />
+  </head>
+  <body>
+    <a class="skip" href="#content">К содержанию</a>
+    <header class="site-header">
+      <div class="bar">
+        <a class="brand" href="../../">Full stack QA</a>
+        <button type="button" class="theme-toggle" data-theme-toggle>Тёмная</button>
+      </div>
+    </header>
+    <main id="content" class="page">
+      <nav class="crumbs" aria-label="Где вы находитесь">
+        <a href="../../">Full stack QA</a>
+        <span class="slash" aria-hidden="true">/</span>
+        <a href="./">Тестовые документы</a>
+      </nav>
+      <article class="note">
+        <h1>Отчёты и покрытие</h1>
+        <h2>Отчёт о результатах</h2>
+        <p>Отчёт подводит итог прогона на этапе или перед выпуском: что сделано, какие дефекты найдены, насколько покрыты требования и можно ли выпускать. Внутри — цели и объём, метрики, список дефектов, критичные проблемы, покрытие, сверка с критериями выхода и вывод.</p>
+        <h2>Метрики</h2>
+        <p>Метрика — число о прогоне: доля выполненных тестов, плотность дефектов, время на исправление.</p>
+        <h2>Тест-анализ</h2>
+        <p>Тест-анализ смотрит на продукт до прогона: описание системы, ясность и полнота требований, риски, приоритеты и какие виды проверки нужны — дым, регресс, нагрузка.</p>
+        <h2>Данные и тест-дизайн</h2>
+        <p>Документ по данным описывает тестовые данные, их источник и способ получить. Спецификация тест-дизайна описывает, как тестировать: цель, техники, критерии покрытия, данные и окружение, включая моки и заглушки.</p>
+        <h2>Матрица трассируемости</h2>
+        <p>Таблица связывает требование с кейсом. По ней видно, какое требование ещё без проверки.</p>
+        <h2>Карта покрытия</h2>
+        <p>Карта показывает, какие части системы уже проверены. Считают по требованиям, по коду (какие строки и ветки выполнились, для этого нужен инструмент вроде JaCoCo) и по пользовательским сценариям. Смотрят перед релизом: «проверено 95% функций», «покрыто 80% строк», «пройдены все критичные сценарии».</p>
+        <h2>Ещё артефакты</h2>
+        <ul>
+          <li>интеллект-карта сценариев;</li>
+          <li>критерии приёмки пользовательской истории;</li>
+          <li>оценка рисков, по которой расставляют приоритет тестов;</li>
+          <li>хартия исследовательской сессии: миссия и время, а не пошаговый кейс.</li>
+        </ul>
+      </article>
+      <nav class="neighbors" aria-label="Соседние заметки">
+        <p><a href="cikl.html"><svg class="chevron prev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg>Жизненный цикл бага</a></p>
+      </nav>
+    </main>
+    <script src="../../read.js"></script>
+  </body>
+</html>

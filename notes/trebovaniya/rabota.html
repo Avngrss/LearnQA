@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Как с ними работают · Full stack QA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet" />
+    <script>
+      (function () {
+        var saved = localStorage.getItem("learnqa-theme");
+        var dark =
+          saved === "dark" ||
+          (!saved && matchMedia("(prefers-color-scheme: dark)").matches);
+        if (dark) document.documentElement.classList.add("dark");
+      })();
+    </script>
+    <link rel="stylesheet" href="../../read.css" />
+  </head>
+  <body>
+    <a class="skip" href="#content">К содержанию</a>
+    <header class="site-header">
+      <div class="bar">
+        <a class="brand" href="../../">Full stack QA</a>
+        <button type="button" class="theme-toggle" data-theme-toggle>Тёмная</button>
+      </div>
+    </header>
+    <main id="content" class="page">
+      <nav class="crumbs" aria-label="Где вы находитесь">
+        <a href="../../">Full stack QA</a>
+        <span class="slash" aria-hidden="true">/</span>
+        <a href="./">Требования</a>
+      </nav>
+      <article class="note">
+        <h1>Как с ними работают</h1>
+        <h2>Откуда их берут</h2>
+        <ul>
+          <li>интервью с тем, кто знает задачу;</li>
+          <li>семинар с группой;</li>
+          <li>наблюдение за текущей работой;</li>
+          <li>анкета;</li>
+          <li>прототип, на который смотрят и говорят, чего не хватает;</li>
+          <li>самостоятельное описание: автор пишет требования сам.</li>
+        </ul>
+        <h2>В каком виде они лежат</h2>
+        <ul>
+          <li>общая концепция (vision);</li>
+          <li>варианты использования (use cases);</li>
+          <li>пользовательские истории (user stories);</li>
+          <li>функциональные спецификации;</li>
+          <li>описание технического изменения;</li>
+          <li>готовое приложение: старая система или продукт конкурента.</li>
+        </ul>
+        <h2>Как проверяют</h2>
+        <p><strong>Взаимный просмотр</strong> бывает неформальным, техническим и формальной инспекцией. <strong>Вопросы</strong> уточняют детали, пока формулировка не стала одной. <strong>Тест-кейсы</strong> отвечают, какой прогон покажет, что требование выполнено. <strong>Схемы</strong> вытаскивают дыру, которую абзац прячет.</p>
+        <p>Изменения в требованиях записывают. Для прохода по свойствам удобен чек-лист: завершённость, непротиворечивость, корректность, однозначность, проверяемость.</p>
+        <h2>Где спецификация обычно ломается</h2>
+        <ul>
+          <li>картинка спорит с текстом;</li>
+          <li>новая картинка спорит со старой;</li>
+          <li>противоречие внутри одной картинки;</li>
+          <li>логика функции не читается;</li>
+          <li>спецификация такая длинная, что правку и её след уже не найти;</li>
+          <li>страниц столько, что документ перестают читать.</li>
+        </ul>
+        <h2>Что выяснить в начале</h2>
+        <ul>
+          <li>Где хранятся требования?</li>
+          <li>Какие у них источники?</li>
+          <li>Кто кладёт требование в официальное хранилище?</li>
+          <li>Как узнают об изменении?</li>
+          <li>Что главнее, если расходятся спецификация, письмо и прототип?</li>
+          <li>Кто утверждает окончательную версию?</li>
+          <li>Как найти новое и изменённое?</li>
+          <li>Как предложить правку?</li>
+          <li>Кому задавать вопросы?</li>
+          <li>Кому сообщать о проблеме в требовании?</li>
+          <li>Кого спрашивать дальше, если не ответили?</li>
+        </ul>
+      </article>
+      <nav class="neighbors" aria-label="Соседние заметки">
+        <p><a href="svoystva.html"><svg class="chevron prev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg>Свойства хорошего требования</a></p>
+      </nav>
+    </main>
+    <script src="../../read.js"></script>
+  </body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Кэш и cookie · Full stack QA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet" />
+    <script>
+      (function () {
+        var saved = localStorage.getItem("learnqa-theme");
+        var dark =
+          saved === "dark" ||
+          (!saved && matchMedia("(prefers-color-scheme: dark)").matches);
+        if (dark) document.documentElement.classList.add("dark");
+      })();
+    </script>
+    <link rel="stylesheet" href="../../read.css" />
+  </head>
+  <body>
+    <a class="skip" href="#content">К содержанию</a>
+    <header class="site-header">
+      <div class="bar">
+        <a class="brand" href="../../">Full stack QA</a>
+        <button type="button" class="theme-toggle" data-theme-toggle>Тёмная</button>
+      </div>
+    </header>
+    <main id="content" class="page">
+      <nav class="crumbs" aria-label="Где вы находитесь">
+        <a href="../../">Full stack QA</a>
+        <span class="slash" aria-hidden="true">/</span>
+        <a href="./">Веб</a>
+      </nav>
+      <article class="note">
+        <h1>Кэш и cookie</h1>
+        <p><strong>Кэш</strong> хранит копии ресурсов — HTML, CSS, JS, изображения и другие — локально в браузере или на промежуточных серверах (CDN), чтобы страницы открывались быстрее.</p>
+        <p>Зачем его держат:</p>
+        <ul>
+          <li>Снизить нагрузку на сервер.</li>
+          <li>Ускорить загрузку страниц.</li>
+          <li>Уменьшить объём передаваемых данных.</li>
+        </ul>
+        <h2>Виды кэша</h2>
+        <ul>
+          <li><strong>Browser cache</strong> — в браузере. Самый распространённый вид.</li>
+          <li><strong>Memory cache</strong> — в оперативной памяти. Быстрее, очищается при перезагрузке.</li>
+          <li><strong>Disk cache</strong> — на диске. Медленнее, сохраняется между сессиями.</li>
+          <li><strong>Service Worker cache</strong> — им управляет JS-скрипт. Так делают PWA.</li>
+          <li><strong>CDN cache</strong> — на серверах сети доставки контента.</li>
+        </ul>
+        <h2>Cookie</h2>
+        <p><strong>Cookie</strong> — небольшие фрагменты данных. Сервер отправляет их клиенту заголовком <code>Set-Cookie</code>. Браузер сохраняет данные и отправляет их обратно на сервер при следующих запросах.</p>
+        <p>Зачем их ставят:</p>
+        <ul>
+          <li>Идентификация пользователя.</li>
+          <li>Управление сессией: вход и выход.</li>
+          <li>Персонализация содержимого.</li>
+          <li>Трекинг активности.</li>
+        </ul>
+        <h2>Виды cookie</h2>
+        <ul>
+          <li><strong>Сессионные</strong> живут только сеанс браузера и удаляются, когда браузер закрывают.</li>
+          <li><strong>Постоянные</strong> остаются на устройстве после закрытия браузера. Их удаляют по сроку в <code>Expires</code> или <code>Max-Age</code>.</li>
+          <li><strong>Первичные</strong> ставит тот сайт, который открыт сейчас: домен в адресной строке совпадает с доменом, который ставит куку.</li>
+        </ul>
+        <h2>Флаги</h2>
+        <ul>
+          <li><code>Secure</code> — передавать только по HTTPS.</li>
+          <li><code>HttpOnly</code> — недоступны из JavaScript.</li>
+          <li><code>SameSite</code> со значениями Strict, Lax или None — защита от CSRF.</li>
+        </ul>
+      </article>
+      <nav class="neighbors" aria-label="Соседние заметки">
+        <p><a href="vhod.html"><svg class="chevron prev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg>Вход и токен</a></p>
+        <p><a href="api.html">API<svg class="chevron next" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></p>
+      </nav>
+    </main>
+    <script src="../../read.js"></script>
+  </body>
+</html>

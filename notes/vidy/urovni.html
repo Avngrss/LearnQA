@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Уровни · Full stack QA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet" />
+    <script>
+      (function () {
+        var saved = localStorage.getItem("learnqa-theme");
+        var dark =
+          saved === "dark" ||
+          (!saved && matchMedia("(prefers-color-scheme: dark)").matches);
+        if (dark) document.documentElement.classList.add("dark");
+      })();
+    </script>
+    <link rel="stylesheet" href="../../read.css" />
+  </head>
+  <body>
+    <a class="skip" href="#content">К содержанию</a>
+    <header class="site-header">
+      <div class="bar">
+        <a class="brand" href="../../">Full stack QA</a>
+        <button type="button" class="theme-toggle" data-theme-toggle>Тёмная</button>
+      </div>
+    </header>
+    <main id="content" class="page">
+      <nav class="crumbs" aria-label="Где вы находитесь">
+        <a href="../../">Full stack QA</a>
+        <span class="slash" aria-hidden="true">/</span>
+        <a href="./">Виды тестирования</a>
+      </nav>
+      <article class="note">
+        <h1>Уровни</h1>
+        <p>Уровень говорит, какой кусок системы под проверкой. Снизу много быстрых проверок мелких частей. Сверху мало медленных проверок всего пути пользователя. На схеме важность, сложность и стоимость растут к вершине. Скорость и доля успешных прогонов растут к основанию.</p>
+        <figure>
+          <img src="../../img/pyramid.png" alt="Пирамида: юнит-тесты в основании, затем интеграция, системное тестирование и E2E на вершине" />
+          <figcaption>Основание — юнит-тесты. Вершина — сквозные сценарии.</figcaption>
+        </figure>
+        <h2>Модульное</h2>
+        <p>Юнит-тест проверяет функцию, метод или класс в изоляции. Его пишут на этапе кода, соседние части подменяют моками. Имеет смысл закрывать расчёты, ветвления и крайние значения. Ориентир по покрытию — 70–90%.</p>
+        <h2>Компонентное</h2>
+        <p>Компонент — автономная часть системы. Его проверяют отдельно от остальных модулей, уже как кусок функциональности, а не как одну функцию.</p>
+        <h2>Интеграционное</h2>
+        <p>Смотрят стыки: модуль с модулем, API с базой, платёжный шлюз, почта. Ориентир — 50–70%. Снизу вверх сначала проверяют нижние модули, потом их связь. Сверху вниз начинают с верхних, а нижние заменяют заглушками.</p>
+        <h2>Системное</h2>
+        <p>Вся система против требований: сквозной сценарий внутри неё, конфигурации, права. Ориентир — 30–50%. Сверяют и со спецификацией требований.</p>
+        <h2>Сквозное</h2>
+        <p>E2E проходит путь пользователя целиком, близко к боевой среде: регистрация, корзина, оплата, чек. В прогоне участвуют интерфейс, сервер, база и внешние API. Таких сценариев мало, 10–20%, и это ключевые пути плюс основные ошибки.</p>
+        <h2>Приёмочное</h2>
+        <p>Систему смотрит заказчик или пользователь. UAT сверяет продукт с бизнес-требованиями. Альфа и бета — то же глазами людей до и во время открытия наружу. Успех здесь — требования выполнены и человеку с продуктом можно работать.</p>
+      </article>
+      <nav class="neighbors" aria-label="Соседние заметки">
+        <p><a href="karta.html"><svg class="chevron prev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg>Карта видов</a></p>
+        <p><a href="sdvig.html">Сдвиг влево и вправо<svg class="chevron next" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></p>
+      </nav>
+    </main>
+    <script src="../../read.js"></script>
+  </body>
+</html>

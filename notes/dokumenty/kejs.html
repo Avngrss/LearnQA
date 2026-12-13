@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Чек-лист и тест-кейс · Full stack QA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet" />
+    <script>
+      (function () {
+        var saved = localStorage.getItem("learnqa-theme");
+        var dark =
+          saved === "dark" ||
+          (!saved && matchMedia("(prefers-color-scheme: dark)").matches);
+        if (dark) document.documentElement.classList.add("dark");
+      })();
+    </script>
+    <link rel="stylesheet" href="../../read.css" />
+  </head>
+  <body>
+    <a class="skip" href="#content">К содержанию</a>
+    <header class="site-header">
+      <div class="bar">
+        <a class="brand" href="../../">Full stack QA</a>
+        <button type="button" class="theme-toggle" data-theme-toggle>Тёмная</button>
+      </div>
+    </header>
+    <main id="content" class="page">
+      <nav class="crumbs" aria-label="Где вы находитесь">
+        <a href="../../">Full stack QA</a>
+        <span class="slash" aria-hidden="true">/</span>
+        <a href="./">Тестовые документы</a>
+      </nav>
+      <article class="note">
+        <h1>Чек-лист и тест-кейс</h1>
+        <p><strong>Чек-лист</strong> — краткий список проверок. Подробных шагов в нём нет: пункт называет, что смотреть, и на этом останавливается.</p>
+        <p><strong>Тест-кейс</strong> — сценарий проверки одного поведения. В нём есть условия, действия и ожидаемый результат, по которому видно, что система ведёт себя как задумано.</p>
+        <h2>Поля кейса</h2>
+        <ul>
+          <li><strong>ID</strong> — номер, например TC-001.</li>
+          <li><strong>Название</strong> — зачем этот тест.</li>
+          <li><strong>Описание</strong> — какой сценарий проверяется.</li>
+          <li><strong>Модуль</strong> — какая часть системы.</li>
+          <li><strong>Предусловия</strong> — что уже должно быть сделано.</li>
+          <li><strong>Шаги</strong> — последовательность действий.</li>
+          <li><strong>Ожидаемый результат</strong> — что должно произойти.</li>
+          <li><strong>Фактический результат</strong> — что произошло, заполняют на прогоне.</li>
+          <li><strong>Приоритет</strong> — насколько этот тест важен.</li>
+          <li><strong>Тип</strong> — функциональный, регрессионный, интерфейс и так далее.</li>
+          <li><strong>Статус</strong> — passed, failed, blocked или not run.</li>
+          <li><strong>Связи</strong> — какое требование закрывает кейс и какие баги он поймал.</li>
+        </ul>
+      </article>
+      <nav class="neighbors" aria-label="Соседние заметки">
+        <p><a href="plan.html"><svg class="chevron prev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg>План и стратегия</a></p>
+        <p><a href="bag.html">Баг-репорт<svg class="chevron next" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></p>
+      </nav>
+    </main>
+    <script src="../../read.js"></script>
+  </body>
+</html>

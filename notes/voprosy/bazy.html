@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Вопросы по базам · Full stack QA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet" />
+    <script>
+      (function () {
+        var saved = localStorage.getItem("learnqa-theme");
+        var dark =
+          saved === "dark" ||
+          (!saved && matchMedia("(prefers-color-scheme: dark)").matches);
+        if (dark) document.documentElement.classList.add("dark");
+      })();
+    </script>
+    <link rel="stylesheet" href="../../read.css" />
+  </head>
+  <body>
+    <a class="skip" href="#content">К содержанию</a>
+    <header class="site-header">
+      <div class="bar">
+        <a class="brand" href="../../">Full stack QA</a>
+        <button type="button" class="theme-toggle" data-theme-toggle>Тёмная</button>
+      </div>
+    </header>
+    <main id="content" class="page">
+      <nav class="crumbs" aria-label="Где вы находитесь">
+        <a href="../../">Full stack QA</a>
+        <span class="slash" aria-hidden="true">/</span>
+        <a href="./">Собеседование</a>
+      </nav>
+      <article class="note">
+        <h1>Вопросы по базам</h1>
+        <p>Вопросы, которые задают на собеседовании по этой теме.</p>
+        <p class="q"><strong>Что такое БД, СУБД, реляционная база и какие виды баз бывают по модели данных?</strong></p>
+        <p><strong>База данных</strong> — упорядоченный набор структурированной информации, обычно в электронном виде. <strong>СУБД</strong> — программы и язык, которыми базу создают и управляют данными.</p>
+        <p><strong>Реляционная база</strong> хранит данные в таблицах со заданными связями. <strong>Нереляционная</strong> табличную схему не использует: пары «ключ — значение», документы JSON или граф.</p>
+        <p>По модели данных бывают объектно-ориентированные, документо-ориентированные, реляционные и облачные базы.</p>
+        <p class="q"><strong>Что такое первичный ключ и внешний ключ?</strong></p>
+        <p><strong>Первичный ключ</strong> — столбец или набор столбцов, который уникально идентифицирует каждую запись. <strong>Внешний ключ</strong> связывает две таблицы: значение во второй ссылается на первичный ключ первой.</p>
+        <p class="q"><strong>Что такое нормализация, первая, вторая и третья нормальные формы?</strong></p>
+        <p>Нормализация — организация данных в таблицы и связи между ними, чтобы данные не дублировались зря и базу было проще менять.</p>
+        <ul>
+          <li><strong>Первая форма.</strong> В ячейке одно значение, в колонке один тип, записи отличаются друг от друга, в столбцах одинаковое число строк.</li>
+          <li><strong>Вторая форма.</strong> Уже первая, и все неключевые атрибуты зависят от первичного ключа целиком, а не от его части.</li>
+          <li><strong>Третья форма.</strong> Уже вторая, и колонки зависят от первичного ключа и не зависят друг от друга.</li>
+        </ul>
+        <p class="q"><strong>UI показывает новое значение, но база содержит старое. Какие возможные причины?</strong></p>
+        <ul>
+          <li>Оптимистичное обновление UI.</li>
+          <li>Ошибка сохранения.</li>
+          <li>Откат транзакции.</li>
+          <li>Асинхронная обработка.</li>
+          <li>Кэширование.</li>
+          <li>Чтение из другой базы или реплики.</li>
+        </ul>
+        <p>Сопоставляют идентификаторы, время и фактическое состояние операции.</p>
+        <p class="q"><strong>Оплата прошла, но заказ остался неоплаченным. Где искать проблему?</strong></p>
+        <ol>
+          <li>Статус платежа.</li>
+          <li>Платёжный callback или webhook.</li>
+          <li>Получение события системой заказов.</li>
+          <li>Обработку события.</li>
+          <li>Обновление статуса заказа.</li>
+          <li>Повторную доставку события.</li>
+          <li>Логи по идентификатору операции.</li>
+        </ol>
+        <p class="q"><strong>Как проверить повторную обработку одного и того же события?</strong></p>
+        <p>Событие отправляют повторно и смотрят итоговое состояние. Если операция должна быть идемпотентной, повтор не создаёт ещё один платёж, заказ или другой лишний эффект.</p>
+        <p class="q"><strong>Один сервис завершил операцию успешно, а следующий завершился ошибкой. Что проверять?</strong></p>
+        <ul>
+          <li>Итоговое состояние бизнес-операции.</li>
+          <li>Частично сохранённые данные.</li>
+          <li>Повторную обработку.</li>
+          <li>Компенсирующие действия.</li>
+          <li>Возможность восстановления.</li>
+          <li>Уведомление пользователя.</li>
+        </ul>
+        <p>Успех одного сервиса не означает успех всей операции.</p>
+        <p class="q"><strong>Почему прямое изменение данных в БД может исказить результаты тестирования?</strong></p>
+        <p>Прямая правка обходит бизнес-валидацию, проверки прав, события, аудит и обновление связанных данных. Получается состояние, которого обычный пользовательский сценарий не создаёт.</p>
+        <p class="q"><strong>Как протестировать обработку дат и часовых поясов?</strong></p>
+        <ul>
+          <li>Разные часовые пояса.</li>
+          <li>Границы суток.</li>
+          <li>Переход на летнее и зимнее время.</li>
+          <li>Високосные годы.</li>
+          <li>Формат хранения.</li>
+          <li>Преобразование UTC в локальное время.</li>
+          <li>Сортировку и фильтрацию по датам.</li>
+        </ul>
+      </article>
+      <nav class="neighbors" aria-label="Соседние заметки">
+        <p><a href="veb.html"><svg class="chevron prev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg>Вопросы по вебу</a></p>
+        <p><a href="avto.html">Вопросы по автоматизации<svg class="chevron next" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></p>
+      </nav>
+    </main>
+    <script src="../../read.js"></script>
+  </body>
+</html>

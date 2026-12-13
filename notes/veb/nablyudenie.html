@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Трафик и логи · Full stack QA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet" />
+    <script>
+      (function () {
+        var saved = localStorage.getItem("learnqa-theme");
+        var dark =
+          saved === "dark" ||
+          (!saved && matchMedia("(prefers-color-scheme: dark)").matches);
+        if (dark) document.documentElement.classList.add("dark");
+      })();
+    </script>
+    <link rel="stylesheet" href="../../read.css" />
+  </head>
+  <body>
+    <a class="skip" href="#content">К содержанию</a>
+    <header class="site-header">
+      <div class="bar">
+        <a class="brand" href="../../">Full stack QA</a>
+        <button type="button" class="theme-toggle" data-theme-toggle>Тёмная</button>
+      </div>
+    </header>
+    <main id="content" class="page">
+      <nav class="crumbs" aria-label="Где вы находитесь">
+        <a href="../../">Full stack QA</a>
+        <span class="slash" aria-hidden="true">/</span>
+        <a href="./">Веб</a>
+      </nav>
+      <article class="note">
+        <h1>Трафик и логи</h1>
+        <p><strong>Сниффер</strong> — программа или прибор, который перехватывает, разбирает, записывает и иногда меняет трафик на сетевом интерфейсе или в сегменте сети. Он показывает передачу в сыром виде: заголовки протоколов, полезную нагрузку, MAC-адреса, IP-адреса, порты.</p>
+        <p>Зачем его открывают:</p>
+        <ul>
+          <li>Перехват данных.</li>
+          <li>Анализ трафика.</li>
+          <li>Мониторинг безопасности: утечки данных и вредоносный трафик.</li>
+          <li>Диагностика сети.</li>
+          <li>Отладка API.</li>
+          <li>Анализ времени отклика.</li>
+          <li>Проверка заголовков, кук и тела запросов.</li>
+        </ul>
+        <figure>
+          <img src="../../img/Designer.png" alt="Слева уровни OSI, справа сниффер смотрит пакет между отправителем и получателем" />
+          <figcaption>Пакет несёт заголовок и данные. Сниффер смотрит копию на пути.</figcaption>
+        </figure>
+        <p>Сниффер видит пакет на разных уровнях:</p>
+        <ul>
+          <li>Ethernet — MAC-адреса.</li>
+          <li>IP — маршруты.</li>
+          <li>TCP и UDP — порты и флаги.</li>
+          <li>HTTP — сами запросы, если они не зашифрованы.</li>
+        </ul>
+        <p>В обычном режиме сетевая карта принимает только кадры, адресованные ей по MAC, и широковещательные. Сниффер переводит интерфейс в promiscuous mode: карта принимает все пакеты, которые физически слышит, независимо от адреса назначения.</p>
+        <p>Где копия трафика уже есть сама:</p>
+        <ul>
+          <li>На хабе каждый пакет уходит на все порты, поэтому слушать сегмент просто.</li>
+          <li>На коммутаторе кадр идёт только на порт адресата. Законная копия — зеркало порта (SPAN): администратор копирует трафик нужных портов на порт, где стоит сниффер.</li>
+          <li>В Wi-Fi в пределах радиовидимости слышны пакеты эфира.</li>
+        </ul>
+        <h2>Что видно в пакете</h2>
+        <p>Без шифрования читается содержимое:</p>
+        <ul>
+          <li>HTTP-запросы и ответы: логины, пароли, сессии, cookie.</li>
+          <li>Пароли и данные FTP, Telnet, SMTP, POP3.</li>
+          <li>DNS-запросы, по ним видна история обращений.</li>
+          <li>Голосовой трафик VoIP.</li>
+          <li>Метаданные любых протоколов.</li>
+        </ul>
+        <p>Шифрованный трафик (TLS/HTTPS, SSH, VPN) само содержимое прячет. Снаружи остаются метаданные: IP-адреса, порты, имя сервера (SNI в TLS), объём и время соединения. Исключение: сниффер стоит на самой машине или в канал подставлен свой сертификат, тогда трафик расшифровывается.</p>
+        <h2>Чем закрывают содержимое</h2>
+        <ul>
+          <li>HTTPS (TLS/SSL) вместо открытого HTTP.</li>
+          <li>SSH вместо Telnet и FTP.</li>
+          <li>VPN (IPSec, OpenVPN, WireGuard) шифрует трафик до выхода в публичную сеть.</li>
+          <li>Защищённые протоколы: SFTP, SMTPS, IMAPS.</li>
+          <li>Сегментация сети: меньше хостов в одном широковещательном домене.</li>
+          <li>Port Security на коммутаторе: MAC закрепляют за портом и ограничивают их число.</li>
+          <li>IPv6 вместе с IPSec.</li>
+        </ul>
+        <h2>Какие бывают снифферы</h2>
+        <p>По среде:</p>
+        <ul>
+          <li><strong>Сетевые</strong> разбирают Ethernet и похожие среды. Wireshark, tcpdump.</li>
+          <li><strong>Беспроводные</strong> слушают Wi-Fi в режиме мониторинга.</li>
+          <li><strong>Телефонные</strong> разбирают мобильные сети и VoIP, например протокол SIP.</li>
+        </ul>
+        <p>По подключению:</p>
+        <ul>
+          <li><strong>Программные</strong> — программа на компьютере.</li>
+          <li><strong>Аппаратные</strong> — отдельный прибор для диагностики сети.</li>
+          <li><strong>Пассивные</strong> только слушают и на сеть не влияют. Их трудно заметить.</li>
+          <li><strong>Активные</strong> сами создают трафик или меняют его поток.</li>
+        </ul>
+        <h2>Очередь сообщений</h2>
+        <p><strong>Apache Kafka</strong> — распределённая платформа: передаёт, хранит и анализирует сообщения в реальном времени.</p>
+        <ul>
+          <li><strong>Продюсер</strong> отправляет сообщения.</li>
+          <li><strong>Потребитель</strong> получает сообщения.</li>
+          <li><strong>Брокер</strong> передаёт сообщения.</li>
+          <li><strong>Топик</strong> — виртуальное хранилище сообщений.</li>
+        </ul>
+        <p>Где Kafka используют:</p>
+        <ul>
+          <li>Аналитика в реальном времени.</li>
+          <li>Сбор логов.</li>
+          <li>Интеграция микросервисов.</li>
+          <li>Системы очередей.</li>
+          <li>Мониторинг и алертинг.</li>
+        </ul>
+        <h2>Логи</h2>
+        <p><strong>Логи</strong> — записи о событиях, ошибках, действиях пользователей и состоянии системы.</p>
+        <p>Виды:</p>
+        <ul>
+          <li>Логи ошибок.</li>
+          <li>Логи производительности.</li>
+          <li>Логи доступа.</li>
+          <li>Логи тестирования.</li>
+          <li>Логи событий.</li>
+        </ul>
+        <p>Уровни:</p>
+        <ul>
+          <li><strong>DEBUG</strong> — для отладки.</li>
+          <li><strong>INFO</strong> — обычные события.</li>
+          <li><strong>WARNING</strong> — потенциальные проблемы.</li>
+          <li><strong>ERROR</strong> — ошибки, которые приложение не останавливают.</li>
+          <li><strong>CRITICAL / FATAL</strong> — критические ошибки.</li>
+        </ul>
+      </article>
+      <nav class="neighbors" aria-label="Соседние заметки">
+        <p><a href="set.html"><svg class="chevron prev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg>Сеть</a></p>
+      </nav>
+    </main>
+    <script src="../../read.js"></script>
+  </body>
+</html>

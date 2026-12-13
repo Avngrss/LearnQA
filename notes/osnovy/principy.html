@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Семь принципов · Full stack QA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet" />
+    <script>
+      (function () {
+        var saved = localStorage.getItem("learnqa-theme");
+        var dark =
+          saved === "dark" ||
+          (!saved && matchMedia("(prefers-color-scheme: dark)").matches);
+        if (dark) document.documentElement.classList.add("dark");
+      })();
+    </script>
+    <link rel="stylesheet" href="../../read.css" />
+  </head>
+  <body>
+    <a class="skip" href="#content">К содержанию</a>
+    <header class="site-header">
+      <div class="bar">
+        <a class="brand" href="../../">Full stack QA</a>
+        <button type="button" class="theme-toggle" data-theme-toggle>Тёмная</button>
+      </div>
+    </header>
+    <main id="content" class="page">
+      <nav class="crumbs" aria-label="Где вы находитесь">
+        <a href="../../">Full stack QA</a>
+        <span class="slash" aria-hidden="true">/</span>
+        <a href="./">Основы</a>
+      </nav>
+      <article class="note">
+        <h1>Семь принципов</h1>
+        <p>Семь принципов из ISTQB задают границы проверки: чего от тестов ждать нельзя.</p>
+        <h2>Тестирование показывает наличие дефектов</h2>
+        <p>Найденный дефект — факт. Отсутствие находок значит только то, что эти тесты ничего не поймали. Доказать, что дефектов нет, таким прогоном нельзя.</p>
+        <h2>Исчерпывающее тестирование невозможно</h2>
+        <p>Перебрать все данные, пути и окружения удаётся только у крошечной программы. На обычном продукте выбирают проверки по риску и по тому, что чаще ломается.</p>
+        <h2>Раннее тестирование экономит время и деньги</h2>
+        <p>Ошибку в требовании дешевле поймать на ревью, чем после разработки. Чем позже дефект всплывает, тем дороже его чинить.</p>
+        <h2>Скопление дефектов</h2>
+        <p>Дефекты редко размазаны ровно. Небольшая часть модулей обычно собирает большую часть проблем, и следующие проверки имеет смысл начинать оттуда.</p>
+        <h2>Парадокс пестицида</h2>
+        <p>Один и тот же набор со временем перестаёт находить новое: продукт подстраивается под эти проверки. Тесты пересматривают и меняют, иначе они подтверждают только вчерашнее.</p>
+        <h2>Тестирование зависит от контекста</h2>
+        <p>Медицинский прибор и лендинг проверяют по-разному. Глубина, виды проверок и документы следуют из риска продукта, а не из одного общего шаблона.</p>
+        <h2>Заблуждение об отсутствии ошибок</h2>
+        <p>Продукт без известных дефектов всё равно может быть бесполезным, если он не решает задачу пользователя. Зелёный прогон не заменяет вопрос, тот ли продукт сделали.</p>
+      </article>
+      <nav class="neighbors" aria-label="Соседние заметки">
+        <p><a href="celi.html"><svg class="chevron prev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg>Зачем тестируют</a></p>
+        <p><a href="verifikaciya.html">Верификация и валидация<svg class="chevron next" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></p>
+      </nav>
+    </main>
+    <script src="../../read.js"></script>
+  </body>
+</html>

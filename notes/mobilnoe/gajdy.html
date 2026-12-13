@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Гайдлайны · Full stack QA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet" />
+    <script>
+      (function () {
+        var saved = localStorage.getItem("learnqa-theme");
+        var dark =
+          saved === "dark" ||
+          (!saved && matchMedia("(prefers-color-scheme: dark)").matches);
+        if (dark) document.documentElement.classList.add("dark");
+      })();
+    </script>
+    <link rel="stylesheet" href="../../read.css" />
+  </head>
+  <body>
+    <a class="skip" href="#content">К содержанию</a>
+    <header class="site-header">
+      <div class="bar">
+        <a class="brand" href="../../">Full stack QA</a>
+        <button type="button" class="theme-toggle" data-theme-toggle>Тёмная</button>
+      </div>
+    </header>
+    <main id="content" class="page">
+      <nav class="crumbs" aria-label="Где вы находитесь">
+        <a href="../../">Full stack QA</a>
+        <span class="slash" aria-hidden="true">/</span>
+        <a href="./">Мобильное</a>
+      </nav>
+      <article class="note">
+        <h1>Гайдлайны</h1>
+        <p>У Android и iOS свои правила интерфейса. Приложение сверяют с гайдлайном своей платформы.</p>
+        <h2>Android</h2>
+        <p>Для Android используют Material Design от Google.</p>
+        <ul>
+          <li>Цветовые схемы (Color System).</li>
+          <li>Типографика (Typography).</li>
+          <li>Компоненты: кнопки, карточки, списки и остальные.</li>
+          <li>Шаблоны поведения: Motion, Interaction Design.</li>
+        </ul>
+        <p><a href="https://m3.material.io/">Material Design 3</a></p>
+        <h2>iOS</h2>
+        <p>Для iOS используют Human Interface Guidelines (HIG) от Apple.</p>
+        <ul>
+          <li>Композиция интерфейса (Layout).</li>
+          <li>Жесты (Gestures).</li>
+          <li>Анимация (Motion).</li>
+          <li>Светлая и тёмная тема (Dark Mode).</li>
+        </ul>
+        <p><a href="https://developer.apple.com/design/human-interface-guidelines/">Apple Human Interface Guidelines</a></p>
+      </article>
+      <nav class="neighbors" aria-label="Соседние заметки">
+        <p><a href="bagi.html"><svg class="chevron prev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg>Типичные баги</a></p>
+      </nav>
+    </main>
+    <script src="../../read.js"></script>
+  </body>
+</html>

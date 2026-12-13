@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Соединения · Full stack QA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet" />
+    <script>
+      (function () {
+        var saved = localStorage.getItem("learnqa-theme");
+        var dark =
+          saved === "dark" ||
+          (!saved && matchMedia("(prefers-color-scheme: dark)").matches);
+        if (dark) document.documentElement.classList.add("dark");
+      })();
+    </script>
+    <link rel="stylesheet" href="../../read.css" />
+  </head>
+  <body>
+    <a class="skip" href="#content">К содержанию</a>
+    <header class="site-header">
+      <div class="bar">
+        <a class="brand" href="../../">Full stack QA</a>
+        <button type="button" class="theme-toggle" data-theme-toggle>Тёмная</button>
+      </div>
+    </header>
+    <main id="content" class="page">
+      <nav class="crumbs" aria-label="Где вы находитесь">
+        <a href="../../">Full stack QA</a>
+        <span class="slash" aria-hidden="true">/</span>
+        <a href="./">SQL</a>
+      </nav>
+      <article class="note">
+        <h1>Соединения</h1>
+        <p><strong>JOIN</strong> склеивает строки двух таблиц по условию. На схеме города соединены со странами по <code>city.country_id = country.id</code>. Где пары нет, в результате стоит NULL.</p>
+        <figure>
+          <img src="../../img/SQl1.jpg" alt="Шпаргалка: выборка, фильтры и результаты INNER, LEFT, RIGHT, FULL, CROSS и NATURAL JOIN на таблицах city и country" />
+          <figcaption>Слева фильтры одной таблицы. Справа шесть соединений и какие строки в каждом остаются.</figcaption>
+        </figure>
+        <h2>INNER JOIN</h2>
+        <p>Только строки, у которых нашлась пара в обеих таблицах.</p>
+        <pre><code>SELECT city.name, country.name
+FROM city
+INNER JOIN country
+  ON city.country_id = country.id;</code></pre>
+        <h2>LEFT JOIN</h2>
+        <p>Все строки левой таблицы и совпавшие строки правой. Если пары справа нет, колонки правой таблицы пустые.</p>
+        <pre><code>SELECT city.name, country.name
+FROM city
+LEFT JOIN country
+  ON city.country_id = country.id;</code></pre>
+        <h2>RIGHT JOIN</h2>
+        <p>Все строки правой таблицы и совпавшие строки левой. Если пары слева нет, колонки левой таблицы пустые.</p>
+        <pre><code>SELECT city.name, country.name
+FROM city
+RIGHT JOIN country
+  ON city.country_id = country.id;</code></pre>
+        <h2>FULL JOIN</h2>
+        <p>Строки из обеих таблиц. Совпавшие склеены, несовпавшие приходят с NULL на другой стороне. То же делает <code>FULL OUTER JOIN</code>.</p>
+        <pre><code>SELECT city.name, country.name
+FROM city
+FULL JOIN country
+  ON city.country_id = country.id;</code></pre>
+        <h2>CROSS JOIN</h2>
+        <p>Каждая строка первой таблицы с каждой строкой второй. Условие <code>ON</code> не нужно.</p>
+        <pre><code>SELECT city.name, country.name
+FROM city
+CROSS JOIN country;</code></pre>
+        <h2>NATURAL JOIN</h2>
+        <p>Соединение по всем колонкам с одинаковыми именами. Если такие колонки — <code>id</code> в обеих таблицах, склейка идёт по <code>id</code>, а не по задуманному внешнему ключу. На практике его берут редко.</p>
+        <pre><code>SELECT city.name, country.name
+FROM city
+NATURAL JOIN country;</code></pre>
+        <h2>Псевдонимы таблиц</h2>
+        <pre><code>SELECT co.name, ci.name
+FROM country AS co
+JOIN city AS ci
+  ON ci.country_id = co.id;</code></pre>
+      </article>
+      <nav class="neighbors" aria-label="Соседние заметки">
+        <p><a href="vyborka.html"><svg class="chevron prev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg>Выборка</a></p>
+        <p><a href="gruppy.html">Группы и множества<svg class="chevron next" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></p>
+      </nav>
+    </main>
+    <script src="../../read.js"></script>
+  </body>
+</html>

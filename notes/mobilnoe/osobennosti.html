@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Особенности проверок · Full stack QA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet" />
+    <script>
+      (function () {
+        var saved = localStorage.getItem("learnqa-theme");
+        var dark =
+          saved === "dark" ||
+          (!saved && matchMedia("(prefers-color-scheme: dark)").matches);
+        if (dark) document.documentElement.classList.add("dark");
+      })();
+    </script>
+    <link rel="stylesheet" href="../../read.css" />
+  </head>
+  <body>
+    <a class="skip" href="#content">К содержанию</a>
+    <header class="site-header">
+      <div class="bar">
+        <a class="brand" href="../../">Full stack QA</a>
+        <button type="button" class="theme-toggle" data-theme-toggle>Тёмная</button>
+      </div>
+    </header>
+    <main id="content" class="page">
+      <nav class="crumbs" aria-label="Где вы находитесь">
+        <a href="../../">Full stack QA</a>
+        <span class="slash" aria-hidden="true">/</span>
+        <a href="./">Мобильное</a>
+      </nav>
+      <article class="note">
+        <h1>Особенности проверок</h1>
+        <p>У мобильного приложения кроме обычных сценариев есть проверки, которых нет у страницы в браузере на компьютере.</p>
+        <ul>
+          <li><strong>Установка, удаление, обновление.</strong> Приложение ставится, снимается и обновляется. После обновления данные на месте.</li>
+          <li><strong>Размеры экрана.</strong> Вёрстка на узком и широком экране, в портрете и в альбоме.</li>
+          <li><strong>Версия Android и iOS.</strong> Поведение на старой и новой версии системы.</li>
+          <li><strong>Работа с интернетом.</strong> Быстрая сеть, медленная сеть, обрыв и офлайн.</li>
+          <li><strong>Жесты.</strong> Нажатие, долгое нажатие, свайп, щипок.</li>
+          <li><strong>Push-уведомления.</strong> Приходят, открывают нужный экран, не дублируются.</li>
+          <li><strong>Обработка ошибок.</strong> Сбой сети, пустой ответ, отказ сервера показаны человеку, а не сырым кодом.</li>
+          <li><strong>Разрешения и функции телефона.</strong> Камера, геолокация, контакты: запрос разрешения, согласие и отказ.</li>
+          <li><strong>Прерывание.</strong> Входящий звонок, сообщение, будильник, сворачивание приложения. После возврата сценарий продолжается.</li>
+          <li><strong>Доступность.</strong> Приложением можно пользоваться со скринридером и без мелких неподписанных целей.</li>
+          <li><strong>Производительность.</strong> Скорость отклика, расход батареи, работа в фоне.</li>
+        </ul>
+      </article>
+      <nav class="neighbors" aria-label="Соседние заметки">
+        <p><a href="vidy.html"><svg class="chevron prev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg>Виды приложений</a></p>
+        <p><a href="emulyator.html">Эмулятор и устройство<svg class="chevron next" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></p>
+      </nav>
+    </main>
+    <script src="../../read.js"></script>
+  </body>
+</html>

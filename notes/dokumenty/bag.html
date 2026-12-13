@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Баг-репорт · Full stack QA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet" />
+    <script>
+      (function () {
+        var saved = localStorage.getItem("learnqa-theme");
+        var dark =
+          saved === "dark" ||
+          (!saved && matchMedia("(prefers-color-scheme: dark)").matches);
+        if (dark) document.documentElement.classList.add("dark");
+      })();
+    </script>
+    <link rel="stylesheet" href="../../read.css" />
+  </head>
+  <body>
+    <a class="skip" href="#content">К содержанию</a>
+    <header class="site-header">
+      <div class="bar">
+        <a class="brand" href="../../">Full stack QA</a>
+        <button type="button" class="theme-toggle" data-theme-toggle>Тёмная</button>
+      </div>
+    </header>
+    <main id="content" class="page">
+      <nav class="crumbs" aria-label="Где вы находитесь">
+        <a href="../../">Full stack QA</a>
+        <span class="slash" aria-hidden="true">/</span>
+        <a href="./">Тестовые документы</a>
+      </nav>
+      <article class="note">
+        <h1>Баг-репорт</h1>
+        <p>Баг-репорт описывает дефект так, чтобы его можно было повторить и оценить. В нём обязательны шаги, ожидаемый и фактический результат, окружение.</p>
+        <h2>Поля</h2>
+        <ul>
+          <li><strong>ID</strong> — номер, например BUG-001.</li>
+          <li><strong>Заголовок</strong> — коротко, что сломано.</li>
+          <li><strong>Описание</strong> — сценарий и суть ошибки.</li>
+          <li><strong>Шаги</strong> — как повторить.</li>
+          <li><strong>Фактический результат</strong> — что произошло.</li>
+          <li><strong>Ожидаемый результат</strong> — что должно было произойти.</li>
+          <li><strong>Серьёзность</strong> — насколько это ломает систему.</li>
+          <li><strong>Приоритет</strong> — в какой очереди это чинить.</li>
+          <li><strong>Вложения</strong> — скриншот, видео, лог.</li>
+          <li><strong>Среда</strong> — браузер, ОС, версия.</li>
+          <li><strong>Статус</strong> — открыт, в работе, решён, проверен, закрыт.</li>
+          <li><strong>Связи</strong> — какие кейсы и части системы затронуты.</li>
+        </ul>
+        <h2>Серьёзность и приоритет</h2>
+        <p><strong>Серьёзность</strong> измеряет влияние на систему.</p>
+        <ul>
+          <li><strong>Critical</strong> — система не работает. Пример: падение при запуске.</li>
+          <li><strong>High</strong> — ключевая функция не работает, система при этом жива. Пример: нельзя оформить заказ.</li>
+          <li><strong>Medium</strong> — функция работает частично. Пример: «Сохранить» не обновляет данные сразу.</li>
+          <li><strong>Low</strong> — на основную работу не влияет. Пример: опечатка.</li>
+        </ul>
+        <p><strong>Приоритет</strong> задаёт очередь исправления.</p>
+        <ul>
+          <li><strong>Immediate, P1</strong> — блокер, чинить сразу.</li>
+          <li><strong>High, P2</strong> — в ближайшей сборке.</li>
+          <li><strong>Medium, P3</strong> — в следующей версии.</li>
+          <li><strong>Low, P4</strong> — косметика, можно отложить.</li>
+        </ul>
+        <p>Критичный дефект на редком экране может ждать, а опечатка на кнопке оплаты — нет. Серьёзность говорит о поломке, приоритет — о сроке.</p>
+        <h2>Баг, дефект, ошибка, сбой</h2>
+        <p><strong>Баг</strong> — неправильное или неожиданное поведение. Кнопка «Сохранить» не сохраняет файл.</p>
+        <p><strong>Дефект</strong> — отклонение от требования. В спецификации поле числовое, а оно принимает текст.</p>
+        <p><strong>Ошибка</strong> — человеческий промах, из которого вырос дефект. В коде написали <em>x + 1</em> вместо <em>x − 1</em>.</p>
+        <p><strong>Сбой</strong> — система не выполнила функцию. Приложение закрывается при открытии файла.</p>
+      </article>
+      <nav class="neighbors" aria-label="Соседние заметки">
+        <p><a href="kejs.html"><svg class="chevron prev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg>Чек-лист и тест-кейс</a></p>
+        <p><a href="cikl.html">Жизненный цикл бага<svg class="chevron next" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></p>
+      </nav>
+    </main>
+    <script src="../../read.js"></script>
+  </body>
+</html>

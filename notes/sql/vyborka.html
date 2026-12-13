@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Выборка · Full stack QA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet" />
+    <script>
+      (function () {
+        var saved = localStorage.getItem("learnqa-theme");
+        var dark =
+          saved === "dark" ||
+          (!saved && matchMedia("(prefers-color-scheme: dark)").matches);
+        if (dark) document.documentElement.classList.add("dark");
+      })();
+    </script>
+    <link rel="stylesheet" href="../../read.css" />
+  </head>
+  <body>
+    <a class="skip" href="#content">К содержанию</a>
+    <header class="site-header">
+      <div class="bar">
+        <a class="brand" href="../../">Full stack QA</a>
+        <button type="button" class="theme-toggle" data-theme-toggle>Тёмная</button>
+      </div>
+    </header>
+    <main id="content" class="page">
+      <nav class="crumbs" aria-label="Где вы находитесь">
+        <a href="../../">Full stack QA</a>
+        <span class="slash" aria-hidden="true">/</span>
+        <a href="./">SQL</a>
+      </nav>
+      <article class="note">
+        <h1>Выборка</h1>
+        <p>SQL — язык запросов к базе. Им выбирают строки, фильтруют их и собирают отчёты. Запрос читают сверху вниз: что взять, откуда, при каком условии, в каком порядке.</p>
+        <h2>Что взять и откуда</h2>
+        <pre><code>SELECT * FROM country;
+
+SELECT id, name FROM city;
+
+SELECT name AS city_name FROM city;
+
+SELECT DISTINCT country_id FROM city;</code></pre>
+        <ul>
+          <li><code>SELECT *</code> — все колонки.</li>
+          <li>Список имён — только эти колонки.</li>
+          <li><code>AS</code> даёт колонке или таблице другое имя в результате.</li>
+          <li><code>DISTINCT</code> убирает повторяющиеся значения.</li>
+        </ul>
+        <h2>Сравнение</h2>
+        <pre><code>SELECT name FROM city WHERE rating &gt; 3;
+
+SELECT name
+FROM city
+WHERE name != 'Berlin'
+  AND name != 'Madrid';</code></pre>
+        <ul>
+          <li>Операторы: <code>=</code>, <code>!=</code>, <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code>.</li>
+          <li><code>AND</code> — оба условия сразу.</li>
+          <li><code>OR</code> — достаточно одного.</li>
+        </ul>
+        <h2>Текст, диапазон, список, пустота</h2>
+        <pre><code>SELECT name FROM city WHERE name LIKE 'P%';
+
+SELECT name FROM city WHERE name NOT LIKE '%ublin';
+
+SELECT name
+FROM city
+WHERE population BETWEEN 500000 AND 5000000;
+
+SELECT name
+FROM city
+WHERE country_id IN (1, 4, 7, 8);
+
+SELECT name FROM city WHERE rating IS NULL;
+
+SELECT name FROM city WHERE rating IS NOT NULL;</code></pre>
+        <ul>
+          <li><code>LIKE</code> — шаблон. <code>%</code> — любая последовательность, <code>_</code> — один символ.</li>
+          <li><code>NOT LIKE</code> — строки, которые шаблону не подходят.</li>
+          <li><code>BETWEEN a AND b</code> — значение внутри границ, границы включены.</li>
+          <li><code>IN (...)</code> — значение входит в список.</li>
+          <li><code>IS NULL</code> и <code>IS NOT NULL</code> — пустая ячейка. С NULL не сравнивают через <code>=</code>.</li>
+        </ul>
+        <h2>Порядок и предел</h2>
+        <pre><code>SELECT name FROM city ORDER BY rating ASC;
+
+SELECT name FROM city ORDER BY rating DESC;
+
+SELECT name FROM city ORDER BY rating DESC LIMIT 10;</code></pre>
+        <ul>
+          <li><code>ORDER BY ... ASC</code> — по возрастанию.</li>
+          <li><code>ORDER BY ... DESC</code> — по убыванию.</li>
+          <li><code>LIMIT</code> обрезает число строк в ответе.</li>
+        </ul>
+      </article>
+      <nav class="neighbors" aria-label="Соседние заметки">
+        <p><a href="tablicy.html"><svg class="chevron prev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg>Таблицы и ограничения</a></p>
+        <p><a href="join.html">Соединения<svg class="chevron next" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></p>
+      </nav>
+    </main>
+    <script src="../../read.js"></script>
+  </body>
+</html>

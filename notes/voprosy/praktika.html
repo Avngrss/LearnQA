@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Практические задачи · Full stack QA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet" />
+    <script>
+      (function () {
+        var saved = localStorage.getItem("learnqa-theme");
+        var dark =
+          saved === "dark" ||
+          (!saved && matchMedia("(prefers-color-scheme: dark)").matches);
+        if (dark) document.documentElement.classList.add("dark");
+      })();
+    </script>
+    <link rel="stylesheet" href="../../read.css" />
+  </head>
+  <body>
+    <a class="skip" href="#content">К содержанию</a>
+    <header class="site-header">
+      <div class="bar">
+        <a class="brand" href="../../">Full stack QA</a>
+        <button type="button" class="theme-toggle" data-theme-toggle>Тёмная</button>
+      </div>
+    </header>
+    <main id="content" class="page">
+      <nav class="crumbs" aria-label="Где вы находитесь">
+        <a href="../../">Full stack QA</a>
+        <span class="slash" aria-hidden="true">/</span>
+        <a href="./">Собеседование</a>
+      </nav>
+      <article class="note">
+        <h1>Практические задачи</h1>
+        <p>Вопросы, которые задают на собеседовании: как проверить конкретную функцию.</p>
+        <p class="q"><strong>Как протестировать банкомат?</strong></p>
+        <ul>
+          <li>Успешное снятие.</li>
+          <li>Недостаточный баланс.</li>
+          <li>Дневной лимит.</li>
+          <li>Недоступные номиналы.</li>
+          <li>Неверный PIN.</li>
+          <li>Отмену операции.</li>
+          <li>Потерю соединения.</li>
+          <li>Отсутствие наличных.</li>
+          <li>Корректность списания.</li>
+          <li>Повторную операцию.</li>
+        </ul>
+        <p>Критический сценарий: деньги списаны, но наличные не выданы.</p>
+        <p class="q"><strong>Как протестировать корзину интернет-магазина?</strong></p>
+        <ul>
+          <li>Добавление товара.</li>
+          <li>Повторное добавление.</li>
+          <li>Изменение количества.</li>
+          <li>Удаление.</li>
+          <li>Недоступный товар.</li>
+          <li>Изменение цены.</li>
+          <li>Применение скидки.</li>
+          <li>Пересчёт суммы.</li>
+          <li>Сохранение корзины.</li>
+          <li>Одновременное изменение в разных вкладках.</li>
+        </ul>
+        <p class="q"><strong>Два пользователя одновременно бронируют последнее свободное место. Что проверять?</strong></p>
+        <p>Запросы выполняют конкурентно. Место не должно оказаться забронированным у двоих, если правило допускает только одно бронирование.</p>
+        <p>Дополнительно: блокировки, тайм-ауты, откат, повторные попытки, уведомления.</p>
+        <p class="q"><strong>Как протестировать импорт CSV с ошибками в отдельных строках?</strong></p>
+        <ul>
+          <li>Валидный файл.</li>
+          <li>Неверную кодировку.</li>
+          <li>Отсутствующие колонки.</li>
+          <li>Неверные типы данных.</li>
+          <li>Дубли.</li>
+          <li>Пустые строки.</li>
+          <li>Ошибки в отдельных записях.</li>
+          <li>Частичный импорт.</li>
+          <li>Отчёт об ошибках.</li>
+          <li>Повторный импорт.</li>
+        </ul>
+        <p>Заранее фиксируют, атомарный ли импорт или допускается частичный успех.</p>
+        <p class="q"><strong>Как протестировать автоматическое продление подписки?</strong></p>
+        <ul>
+          <li>Успешное продление.</li>
+          <li>Недостаток средств.</li>
+          <li>Истёкшую карту.</li>
+          <li>Отмену подписки.</li>
+          <li>Повторное списание.</li>
+          <li>Изменение тарифа.</li>
+          <li>Окончание оплаченного периода.</li>
+          <li>Уведомления.</li>
+          <li>Часовые пояса.</li>
+          <li>Повторную обработку платежа.</li>
+        </ul>
+        <p class="q"><strong>Как протестировать систему с ролями Admin, Manager и User?</strong></p>
+        <p>Составляют матрицу разрешений. Для каждой роли проверяют доступные страницы, разрешённые и запрещённые действия, доступ к чужим объектам, прямые API-запросы, смену роли и доступ после изменения прав.</p>
+        <p>Скрытая кнопка защитой не считается.</p>
+        <p class="q"><strong>Как протестировать чат при нестабильном соединении?</strong></p>
+        <ul>
+          <li>Отправку сообщения.</li>
+          <li>Потерю соединения во время отправки.</li>
+          <li>Повторную отправку.</li>
+          <li>Дубли сообщений.</li>
+          <li>Порядок сообщений.</li>
+          <li>Доставку после восстановления сети.</li>
+          <li>Статусы отправки и прочтения.</li>
+          <li>Синхронизацию между устройствами.</li>
+        </ul>
+        <p class="q"><strong>Как протестировать удаление аккаунта с активными заказами и подписками?</strong></p>
+        <p>Сначала уточняют правила удаления. Затем проверяют саму возможность, активные заказы, подписки и будущие списания, связанные данные, завершение сессий, доступ после удаления, анонимизацию или хранение по правилам и повторный запрос удаления.</p>
+      </article>
+      <nav class="neighbors" aria-label="Соседние заметки">
+        <p><a href="avto.html"><svg class="chevron prev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg>Вопросы по автоматизации</a></p>
+        <p><a href="situacionnye.html">Ситуационные вопросы<svg class="chevron next" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></p>
+      </nav>
+    </main>
+    <script src="../../read.js"></script>
+  </body>
+</html>

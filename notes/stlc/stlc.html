@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Жизненный цикл тестирования · Full stack QA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet" />
+    <script>
+      (function () {
+        var saved = localStorage.getItem("learnqa-theme");
+        var dark =
+          saved === "dark" ||
+          (!saved && matchMedia("(prefers-color-scheme: dark)").matches);
+        if (dark) document.documentElement.classList.add("dark");
+      })();
+    </script>
+    <link rel="stylesheet" href="../../read.css" />
+  </head>
+  <body>
+    <a class="skip" href="#content">К содержанию</a>
+    <header class="site-header">
+      <div class="bar">
+        <a class="brand" href="../../">Full stack QA</a>
+        <button type="button" class="theme-toggle" data-theme-toggle>Тёмная</button>
+      </div>
+    </header>
+    <main id="content" class="page">
+      <nav class="crumbs" aria-label="Где вы находитесь">
+        <a href="../../">Full stack QA</a>
+        <span class="slash" aria-hidden="true">/</span>
+        <a href="./">STLC и SDLC</a>
+      </nav>
+      <article class="note">
+        <h1>Жизненный цикл тестирования</h1>
+        <p>Жизненный цикл тестирования (STLC) — последовательность этапов, через которые проходит проверка продукта. У каждого этапа своя цель и свой результат.</p>
+        <h2>Анализ требований</h2>
+        <p>По требованиям решают, что именно тестировать.</p>
+        <h2>Планирование</h2>
+        <p>Определяют стратегию, ресурсы и сроки. На выходе — тест-план.</p>
+        <h2>Разработка тест-кейсов</h2>
+        <p>Пишут сценарии, которыми будут проверять функциональность.</p>
+        <h2>Настройка окружения</h2>
+        <p>Готовят среду, в которой тесты можно выполнить: стенд, данные, доступы.</p>
+        <h2>Выполнение</h2>
+        <p>Тесты запускают и фиксируют результат каждого прогона.</p>
+        <h2>Регистрация и анализ дефектов</h2>
+        <p>У найденного дефекта смотрят причину и то, как он влияет на систему.</p>
+        <h2>Закрытие</h2>
+        <p>Подводят итог тестирования: что проверено, какие дефекты открыты, что осталось.</p>
+      </article>
+      <nav class="neighbors" aria-label="Соседние заметки">
+        <p><a href="sdlc.html">Жизненный цикл разработки<svg class="chevron next" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></p>
+      </nav>
+    </main>
+    <script src="../../read.js"></script>
+  </body>
+</html>

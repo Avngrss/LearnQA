@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Вопросы по автоматизации · Full stack QA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet" />
+    <script>
+      (function () {
+        var saved = localStorage.getItem("learnqa-theme");
+        var dark =
+          saved === "dark" ||
+          (!saved && matchMedia("(prefers-color-scheme: dark)").matches);
+        if (dark) document.documentElement.classList.add("dark");
+      })();
+    </script>
+    <link rel="stylesheet" href="../../read.css" />
+  </head>
+  <body>
+    <a class="skip" href="#content">К содержанию</a>
+    <header class="site-header">
+      <div class="bar">
+        <a class="brand" href="../../">Full stack QA</a>
+        <button type="button" class="theme-toggle" data-theme-toggle>Тёмная</button>
+      </div>
+    </header>
+    <main id="content" class="page">
+      <nav class="crumbs" aria-label="Где вы находитесь">
+        <a href="../../">Full stack QA</a>
+        <span class="slash" aria-hidden="true">/</span>
+        <a href="./">Собеседование</a>
+      </nav>
+      <article class="note">
+        <h1>Вопросы по автоматизации</h1>
+        <p>Вопросы, которые задают на собеседовании по этой теме.</p>
+        <p class="q"><strong>Что можно автоматизировать и какие у автоматизации плюсы и минусы?</strong></p>
+        <p>Автоматизируют то, что повторяется и имеет однозначный ожидаемый результат: регрессию, дым стабильных сценариев, API, проверки базы, нагрузку и стресс, часть локализации и безопасности.</p>
+        <p>Плюсы: прогон быстрее ручного, меньше ошибок от усталости, один и тот же набор запускают много раз, дефект всплывает в CI/CD раньше, нагрузку руками не собрать, сценарий остаётся записанным.</p>
+        <p>Минусы: нужны навыки программирования, старт дорогой, частые изменения ломают тесты, одноразовые и мелкие правки автоматизировать невыгодно, набор приходится пересматривать.</p>
+        <p>Руками оставляют юзабилити, оценку внешнего вида, одноразовые проверки, функции с низкой ценой ошибки и короткие проекты, которые закроются раньше, чем тест окупится.</p>
+      </article>
+      <nav class="neighbors" aria-label="Соседние заметки">
+        <p><a href="bazy.html"><svg class="chevron prev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg>Вопросы по базам</a></p>
+        <p><a href="praktika.html">Практические задачи<svg class="chevron next" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></p>
+      </nav>
+    </main>
+    <script src="../../read.js"></script>
+  </body>
+</html>

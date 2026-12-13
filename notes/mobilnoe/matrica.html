@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Матрица устройств · Full stack QA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet" />
+    <script>
+      (function () {
+        var saved = localStorage.getItem("learnqa-theme");
+        var dark =
+          saved === "dark" ||
+          (!saved && matchMedia("(prefers-color-scheme: dark)").matches);
+        if (dark) document.documentElement.classList.add("dark");
+      })();
+    </script>
+    <link rel="stylesheet" href="../../read.css" />
+  </head>
+  <body>
+    <a class="skip" href="#content">К содержанию</a>
+    <header class="site-header">
+      <div class="bar">
+        <a class="brand" href="../../">Full stack QA</a>
+        <button type="button" class="theme-toggle" data-theme-toggle>Тёмная</button>
+      </div>
+    </header>
+    <main id="content" class="page">
+      <nav class="crumbs" aria-label="Где вы находитесь">
+        <a href="../../">Full stack QA</a>
+        <span class="slash" aria-hidden="true">/</span>
+        <a href="./">Мобильное</a>
+      </nav>
+      <article class="note">
+        <h1>Матрица устройств</h1>
+        <p>Матрица — короткий список аппаратов и версий ОС, на которых прогон обязателен. Полный парк телефонов в него не входит.</p>
+        <h2>Почему списки разные</h2>
+        <p>Android ставят на чужие корпуса. У Samsung, Xiaomi и остальных своя оболочка, свои размеры экрана и своя сборка системы поверх одной и той же версии Android. Баг может жить только в одной оболочке.</p>
+        <p>iOS стоит на устройствах Apple. Классов экрана меньше, новую систему ставят плотнее. Симулятор закрывает вёрстку. Железо, батарею и пуши он не закрывает.</p>
+        <h2>Что оставляют в прогоне</h2>
+        <ul>
+          <li>Минимальную версию ОС, которую продукт ещё обещает.</li>
+          <li>Текущую версию ОС.</li>
+          <li>Предыдущую крупную версию, если на ней ещё сидит заметная доля людей.</li>
+          <li>Самый маленький поддерживаемый телефон и один большой.</li>
+          <li>На Android — чистую систему (Pixel или образ эмулятора) и одну популярную оболочку, чаще Samsung.</li>
+          <li>Планшет, если продукт его поддерживает.</li>
+        </ul>
+        <h2>Что снимают первым, когда времени мало</h2>
+        <ul>
+          <li>Промежуточные версии ОС между минимумом и текущей.</li>
+          <li>Вторую и третью оболочку производителя, если чистая система и одна популярная уже прошли.</li>
+          <li>Редкие разрешения экрана, если вёрстка сидит на тех же брейкпоинтах.</li>
+          <li>Второй планшет.</li>
+        </ul>
+        <p>Смоук черновика можно закрыть эмулятором. Сборку, которая идёт людям, этот список проходят на живых телефонах.</p>
+      </article>
+      <nav class="neighbors" aria-label="Соседние заметки">
+        <p><a href="cikl.html"><svg class="chevron prev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg>Жизненный цикл</a></p>
+        <p><a href="bagi.html">Типичные баги<svg class="chevron next" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></p>
+      </nav>
+    </main>
+    <script src="../../read.js"></script>
+  </body>
+</html>

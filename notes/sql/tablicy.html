@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Таблицы и ограничения · Full stack QA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet" />
+    <script>
+      (function () {
+        var saved = localStorage.getItem("learnqa-theme");
+        var dark =
+          saved === "dark" ||
+          (!saved && matchMedia("(prefers-color-scheme: dark)").matches);
+        if (dark) document.documentElement.classList.add("dark");
+      })();
+    </script>
+    <link rel="stylesheet" href="../../read.css" />
+  </head>
+  <body>
+    <a class="skip" href="#content">К содержанию</a>
+    <header class="site-header">
+      <div class="bar">
+        <a class="brand" href="../../">Full stack QA</a>
+        <button type="button" class="theme-toggle" data-theme-toggle>Тёмная</button>
+      </div>
+    </header>
+    <main id="content" class="page">
+      <nav class="crumbs" aria-label="Где вы находитесь">
+        <a href="../../">Full stack QA</a>
+        <span class="slash" aria-hidden="true">/</span>
+        <a href="./">SQL</a>
+      </nav>
+      <article class="note">
+        <h1>Таблицы и ограничения</h1>
+        <p>Команды ниже создают таблицу, меняют её структуру, пишут и стирают строки. Справа на схеме — выборка, соединения и представления: они разобраны в следующих заметках.</p>
+        <figure>
+          <img src="../../img/SQLCHEATSHEET.png" alt="Шпаргалка SQL: таблицы, поля, ограничения, записи, индексы, триггеры, выборка, агрегаты, соединения, представления" />
+          <figcaption>Слева структура и строки. Справа запросы, которые эту структуру читают.</figcaption>
+        </figure>
+        <h2>Таблица</h2>
+        <pre><code>CREATE TABLE table1 (
+  id INT PRIMARY KEY,
+  name VARCHAR(50) NOT NULL,
+  price INT DEFAULT 0
+);</code></pre>
+        <ul>
+          <li><code>CREATE TABLE</code> создаёт таблицу с перечнем колонок.</li>
+          <li><code>ALTER TABLE table1 RENAME TO table2</code> переименовывает таблицу.</li>
+          <li><code>DROP TABLE table1</code> удаляет таблицу и её данные.</li>
+          <li><code>TRUNCATE TABLE table1</code> удаляет все строки, сама таблица остаётся.</li>
+        </ul>
+        <h2>Колонки</h2>
+        <ul>
+          <li><code>ALTER TABLE table1 ADD column_name type</code> — добавить колонку.</li>
+          <li><code>ALTER TABLE table1 RENAME COLUMN column1 TO column2</code> — переименовать колонку.</li>
+          <li><code>ALTER TABLE table1 DROP COLUMN column_name</code> — удалить колонку.</li>
+        </ul>
+        <h2>Ограничения</h2>
+        <ul>
+          <li><code>ALTER TABLE table1 ADD CONSTRAINT ...</code> — добавить ограничение.</li>
+          <li><code>ALTER TABLE table1 DROP CONSTRAINT name</code> — снять ограничение.</li>
+          <li><strong>NOT NULL</strong> — ячейка не может быть пустой.</li>
+          <li><strong>UNIQUE</strong> — значения в колонке не повторяются.</li>
+          <li><strong>PRIMARY KEY</strong> — первичный ключ, уникальная запись.</li>
+          <li><strong>CHECK</strong> — условие на значение, например цена больше нуля.</li>
+          <li><strong>DEFAULT</strong> — значение, если при вставке колонку не указали.</li>
+          <li><strong>FOREIGN KEY</strong> — внешний ключ на другую таблицу.</li>
+        </ul>
+        <pre><code>CREATE TABLE orders (
+  id INT PRIMARY KEY,
+  user_id INT NOT NULL,
+  total INT CHECK (total &gt;= 0),
+  FOREIGN KEY (user_id) REFERENCES users(id)
+);</code></pre>
+        <h2>Строки</h2>
+        <pre><code>INSERT INTO table1 (column1, column2)
+VALUES (value1, value2);
+
+INSERT INTO table1 (column1, column2)
+SELECT column1, column2 FROM table2;
+
+UPDATE table1
+SET column1 = new_value
+WHERE condition;
+
+DELETE FROM table1
+WHERE condition;</code></pre>
+        <ul>
+          <li><code>INSERT</code> добавляет одну строку или строки из другого запроса.</li>
+          <li><code>UPDATE</code> меняет значения в строках, которые прошли <code>WHERE</code>. Без условия обновятся все строки.</li>
+          <li><code>DELETE</code> удаляет строки по условию. Без условия удалятся все строки.</li>
+        </ul>
+        <h2>Индексы</h2>
+        <ul>
+          <li><code>CREATE INDEX index_name ON table1(column1, column2)</code> — индекс по одной или двум колонкам, поиск быстрее.</li>
+          <li><code>CREATE UNIQUE INDEX index_name ON table1(column1, column2)</code> — уникальный индекс: повторы запрещены.</li>
+          <li><code>DROP INDEX index_name</code> — удалить индекс.</li>
+        </ul>
+        <h2>Триггеры</h2>
+        <p>Триггер — процедура, которая сама запускается на событие таблицы.</p>
+        <ul>
+          <li>Момент: <code>BEFORE</code>, <code>AFTER</code> или <code>INSTEAD OF</code>.</li>
+          <li>Событие: <code>INSERT</code>, <code>UPDATE</code> или <code>DELETE</code>.</li>
+          <li><code>FOR EACH ROW</code> — сработать на каждую затронутую строку.</li>
+          <li><code>DROP TRIGGER trigger_name</code> — удалить триггер.</li>
+        </ul>
+        <h2>Представления</h2>
+        <p>Представление — сохранённый запрос. Читают его как таблицу.</p>
+        <pre><code>CREATE VIEW view_name AS
+SELECT column1, column2 FROM table1;
+
+CREATE TEMPORARY VIEW view_name AS
+SELECT column1 FROM table1;
+
+DROP VIEW view_name;</code></pre>
+        <ul>
+          <li>Внутри представления может быть выборка из одной таблицы или соединение нескольких.</li>
+          <li>Временное представление живёт, пока открыта сессия.</li>
+        </ul>
+      </article>
+      <nav class="neighbors" aria-label="Соседние заметки">
+        <p><a href="normalizaciya.html"><svg class="chevron prev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg>Нормализация</a></p>
+        <p><a href="vyborka.html">Выборка<svg class="chevron next" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></p>
+      </nav>
+    </main>
+    <script src="../../read.js"></script>
+  </body>
+</html>
